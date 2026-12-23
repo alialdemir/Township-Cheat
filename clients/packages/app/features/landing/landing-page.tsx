@@ -20,16 +20,16 @@ type Method = 'desktop' | 'browser'
 type UploadStatus = 'idle' | 'uploading' | 'success' | 'error'
 
 const C = {
-  primary: '#EFAE32',
-  primaryDark: '#B97916',
-  hero: '#F8E8B9',
+  primary: '#2F8F4E',
+  primaryDark: '#1F6B39',
+  hero: '#EAF7EE',
   background: '#FFFDF7',
   surface: '#FFFFFF',
-  band: '#F8F4E9',
-  text: '#302C20',
-  muted: '#777263',
-  border: '#E7E0D1',
-  success: '#39834D',
+  band: '#F5FAF6',
+  text: '#1F3326',
+  muted: '#5E7267',
+  border: '#DCE8E0',
+  success: '#2F8F4E',
   danger: '#A33B2C',
 }
 
@@ -163,10 +163,14 @@ function Header() {
       flexWrap="wrap"
       gap="$3"
     >
-      <XStack alignItems="center" gap="$2">
-        <Text fontSize="$7">🌾</Text>
-        <Text color={C.text} fontWeight="900" fontSize="$5">
-          KASABA PAZARI
+      <XStack alignItems="center" gap="$3">
+        <img
+          src="/icons/logo.jpeg"
+          alt="Township Market"
+          style={{ width: 44, height: 44, borderRadius: 10, objectFit: 'cover' }}
+        />
+        <Text fontWeight="900" fontSize="$5" color={C.text} letterSpacing={0.5}>
+          TOWNSHIP MARKET
         </Text>
       </XStack>
 
@@ -213,12 +217,12 @@ function Hero() {
             >
               <Text>🌾</Text>
               <Text color={C.text} fontWeight="800" fontSize="$2">
-                KASABA PAZARI
+                TOWNSHIP MARKET
               </Text>
             </XStack>
 
             <H1 color={C.text} fontSize="$10" lineHeight={54}>
-              Kasabanız için ihtiyacınız olan her şey!
+              Township için ihtiyacınız olan her şey!
             </H1>
 
             <Paragraph color={C.text} fontSize="$5" lineHeight={28}>
@@ -335,7 +339,7 @@ function HowItWorks() {
               <XStack justifyContent="space-between">
                 <Text
                   backgroundColor={C.primary}
-                  color={C.text}
+                  color="white"
                   borderRadius="$10"
                   paddingHorizontal="$3"
                   paddingVertical="$2"
@@ -553,7 +557,7 @@ function ConnectionWizard() {
                 flex={1}
                 minWidth={180}
                 backgroundColor={linked === true ? C.primary : C.band}
-                color={C.text}
+                color={linked === true ? 'white' : C.text}
                 onPress={() => {
                   setLinked(true)
                   scrollTo('bilgisayar')
@@ -566,7 +570,7 @@ function ConnectionWizard() {
                 flex={1}
                 minWidth={180}
                 backgroundColor={linked === false ? C.primary : C.band}
-                color={C.text}
+                color={linked === false ? 'white' : C.text}
                 onPress={() => {
                   setLinked(false)
                   scrollTo('telefon-adimlari')
@@ -668,7 +672,7 @@ function ConnectionWizard() {
                 </Paragraph>
                 <Button
                   backgroundColor={method === 'desktop' ? C.primary : C.band}
-                  color={C.text}
+                  color={method === 'desktop' ? 'white' : C.text}
                   onPress={() => selectMethod('desktop')}
                 >
                   Uygulamayı kullan →
@@ -692,7 +696,7 @@ function ConnectionWizard() {
                 </Paragraph>
                 <Button
                   backgroundColor={method === 'browser' ? C.primary : C.band}
-                  color={C.text}
+                  color={method === 'browser' ? 'white' : C.text}
                   onPress={() => selectMethod('browser')}
                 >
                   Tarayıcıdan devam et →
@@ -718,7 +722,7 @@ function ConnectionWizard() {
                       key={item}
                       flex={1}
                       backgroundColor={platform === item ? C.primary : C.band}
-                      color={C.text}
+                      color={platform === item ? 'white' : C.text}
                       onPress={() => {
                         setPlatform(item)
                         setFile(null)
@@ -883,17 +887,21 @@ function Footer() {
     <YStack backgroundColor={C.band} paddingVertical="$6">
       <PageContainer>
         <YStack alignItems="center" gap="$3">
-          <Text color={C.text} fontWeight="900" fontSize="$5">
-            🌾 KASABA PAZARI
-          </Text>
+          <XStack items="center" gap="$2">
+            <img
+              src="/icons/logo.jpeg"
+              alt="Township Market"
+              style={{ width: 36, height: 36, borderRadius: 8, objectFit: 'cover' }}
+            />
+            <Text color={C.text} fontWeight="900" fontSize="$5">
+              TOWNSHIP MARKET
+            </Text>
+          </XStack>
           <Paragraph color={C.muted} textAlign="center">
             Yardıma ihtiyacınız mı var? Destek ekibimizle iletişime geçin.
           </Paragraph>
           <Text color={C.muted} fontSize="$2">
-            © {new Date().getFullYear()} Kasaba Pazarı
-          </Text>
-          <Text color={C.muted} fontSize="$2" textAlign="center">
-            Township ve Playrix ile bağlantılı olmayan bağımsız bir hizmettir.
+            © {new Date().getFullYear()} Township Market
           </Text>
         </YStack>
       </PageContainer>

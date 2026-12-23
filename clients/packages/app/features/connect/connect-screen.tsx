@@ -140,24 +140,15 @@ export function ConnectScreen({ onConnected }: Props) {
         <YStack flex={1} minHeight="100vh" px="$4" py="$6" $sm={{ px: '$8', py: '$8' }}>
           <YStack width="100%" maxWidth={760} alignSelf="center" gap="$5" flex={1} justify="center">
             <XStack items="center" gap="$3">
-              <YStack
-                width={52}
-                height={52}
-                borderRadius="$5"
-                bg="$green9"
-                items="center"
-                justify="center"
-                shadowColor="$shadowColor"
-                shadowOpacity={0.12}
-                shadowRadius={8}
-                shadowOffset={{ width: 0, height: 2 }}
-              >
-                <Text fontSize={24} color="white">🏡</Text>
-              </YStack>
+              <img
+                src="/icons/logo.jpeg"
+                alt={catalog?.brand.name ?? 'Township Market'}
+                style={{ width: 52, height: 52, borderRadius: 12, objectFit: 'cover', display: 'block' }}
+              />
               <YStack gap="$1">
                 <XStack items="center" gap="$2" flexWrap="wrap">
                   <H1 fontFamily="$heading" size="$9" color="$green10" letterSpacing={-0.5}>
-                    {catalog?.brand.name ?? 'Kasaba Pazarı'}
+                    {catalog?.brand.name ?? 'Township Market'}
                   </H1>
                   <XStack
                     px="$2"
@@ -204,7 +195,7 @@ export function ConnectScreen({ onConnected }: Props) {
                 </YStack>
                 <XStack px="$3" py="$1.5" borderRadius="$10" bg="$color4">
                   <Text fontSize={12} fontWeight="700" color="$green10" letterSpacing={0.3}>
-                    {catalog?.brand.name?.toUpperCase() ?? 'KASABA PAZARI'}
+                    {(catalog?.brand.name ?? 'TOWNSHIP MARKET').toUpperCase()}
                   </Text>
                 </XStack>
                 <YStack gap="$2" items="center" maxWidth={520}>

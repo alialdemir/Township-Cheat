@@ -6,6 +6,8 @@ export * from './CustomToast'
 export * from './SwitchThemeButton'
 export * from './SwitchRouterButton'
 export * from './GalleryImage'
+export * from './BrandButton'
+export * from './BrandLogo'
 // type augmentation for tamagui custom config
 import type { Conf } from '@my/config'
 declare module 'tamagui' {
