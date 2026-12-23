@@ -1,0 +1,824 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Township Kasaba Pazarı — Ürün Satın Alma</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'meadow-top': '#EBF1EC',
+        'on-meadow-top': '#1E1C11',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#00521B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E6B2E',
+        'light-on-primary-container': '#9BE99D',
+        'light-secondary': '#845400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEAE39',
+        'light-on-secondary-container': '#6D4400',
+        'light-tertiary': '#004973',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006297',
+        'light-on-tertiary-container': '#B6DBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF9EC',
+        'light-on-background': '#1E1C11',
+        'light-surface': '#FFF9EC',
+        'light-surface-dim': '#E0DAC8',
+        'light-surface-bright': '#FFF9EC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF3E1',
+        'light-surface-container': '#F4EDDC',
+        'light-surface-container-high': '#EEE8D6',
+        'light-surface-container-highest': '#E9E2D1',
+        'light-on-surface': '#1E1C11',
+        'light-surface-variant': '#DBE5D7',
+        'light-on-surface-variant': '#40493E',
+        'light-outline': '#707A6E',
+        'light-outline-variant': '#BFC9BB',
+        'light-inverse-surface': '#333025',
+        'light-inverse-on-surface': '#F7F0DF',
+        'light-inverse-primary': '#8BD88E',
+        'light-gold': '#785A00',
+        'light-on-gold': '#FFFFFF',
+        'light-gold-container': '#FFDF9A',
+        'light-on-gold-container': '#251A00',
+        'light-tcash': '#006E2D',
+        'light-on-tcash': '#FFFFFF',
+        'light-tcash-container': '#7FFC97',
+        'light-on-tcash-container': '#002109',
+        'light-population': '#006398',
+        'light-on-population': '#FFFFFF',
+        'light-population-container': '#CCE5FF',
+        'light-on-population-container': '#001D31',
+        'light-xp': '#732EE4',
+        'light-on-xp': '#FFFFFF',
+        'light-xp-container': '#EADDFF',
+        'light-on-xp-container': '#25005A',
+        'light-joker': '#BA0060',
+        'light-on-joker': '#FFFFFF',
+        'light-joker-container': '#FFD9E2',
+        'light-on-joker-container': '#3F001C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Karla"', 'sans-serif'],
+        'body': ['"Karla"', 'sans-serif'],
+        'label': ['"Karla"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .scallop-badge {
+      clip-path: polygon(0% 10%, 10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%);
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Meadow Band: Emblem Header + Player Town Tag Verification -->
+  <header class="bg-meadow-top border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+      <!-- Brand Emblem -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 13L14 5L24 13V23C24 23.5523 23.5523 24 23 24H5C4.44772 24 4 23.5523 4 23V13Z" fill="#FFDF9A" stroke="#FFFFFF" stroke-width="1.75" stroke-linejoin="round"></path>
+            <path d="M11 24V17C11 16.4477 11.4477 16 12 16H16C16.5523 16 17 16.4477 17 17V24" fill="#845400"></path>
+            <circle cx="14" cy="11" r="2.2" fill="#00521B"></circle>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-gutter-sm">
+            <h1 class="font-headline text-display-lg-mobile md:text-headline-lg text-light-primary" data-design-text-token="headline-lg">Kasaba Pazarı</h1>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm uppercase">Township</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Altın, yeşil para, nüfus, XP ve joker kaynaklarını paketle veya özel miktarla seç.
+          </p>
+        </div>
+      </div>
+
+      <!-- Player ID / Town Tag Bar -->
+      <div class="flex flex-wrap items-center gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-sm shadow-sm">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex items-center gap-gutter-sm">
+          <span class="sr-only">Oyuncu ID veya Şehir Etiketi</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">tag</span>
+            <input id="town-tag-input" type="text" value="KSP842" placeholder="Örn. KSP842" aria-label="Şehir Etiketi veya Oyuncu ID" class="w-40 rounded-full border border-light-outline-variant bg-light-surface-container-low pl-9 pr-gutter-md py-gutter-xs min-h-[40px] font-title text-title-md text-light-on-surface uppercase tracking-wide focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+        </label>
+
+        <button id="verify-town-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[40px] rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Doğrula</span>
+        </button>
+
+        <div id="verified-town-badge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[40px] rounded-full bg-light-surface-variant text-light-primary">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_city</span>
+          <span id="verified-town-name" class="font-label text-label-lg" data-design-text-token="label-lg">Güneşköy · Sv. 64</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resource Category Tabs -->
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-gutter-md">
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+        <div id="resource-tablist" role="tablist" aria-label="Township kaynak kategorileri" class="flex flex-wrap items-center gap-gutter-sm">
+          <button role="tab" data-category="gold" aria-selected="true" tabindex="0" class="resource-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Altın</span>
+          </button>
+
+          <button role="tab" data-category="tcash" aria-selected="false" tabindex="-1" class="resource-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Yeşil Para</span>
+          </button>
+
+          <button role="tab" data-category="population" aria-selected="false" tabindex="-1" class="resource-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Nüfus</span>
+          </button>
+
+          <button role="tab" data-category="xp" aria-selected="false" tabindex="-1" class="resource-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">star</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">XP</span>
+          </button>
+
+          <button role="tab" data-category="joker" aria-selected="false" tabindex="-1" class="resource-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">style</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Joker</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Connected Banner + Direct Packages + Optional Custom Amount -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-lg pb-28 flex flex-col gap-gutter-lg">
+
+    <!-- Eye-Catching Connected Spotlight & Test Gift Actions -->
+    <section id="connected-spotlight" aria-label="Bağlantı durumu ve test hediye butonları" class="rounded-lg bg-light-surface-container-lowest border-2 border-light-primary/30 p-gutter-lg shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+      <div class="flex items-start sm:items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 shadow-sm">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary/10 text-light-primary font-label text-label-sm uppercase">
+              Bağlantı Aktif
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">#KSP842 · Güneşköy</span>
+          </div>
+          <h2 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">
+            Township Hesabına Bağlanıldı!
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Aşağıdan doğrudan paket seçebilir veya test için anında hediye kaynak alabilirsin.
+          </p>
+        </div>
+      </div>
+
+      <!-- Test Gift Buttons: 100.000 Altın & 100.000 Yeşil Para -->
+      <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+        <button id="gift-gold-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center text-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-12 rounded-full bg-light-gold-container text-light-on-gold-container border border-light-gold/30 hover:brightness-95 active:scale-[0.98] transition-all duration-state-change ease-state-change shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[20px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">card_giftcard</span>
+          <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">Test Et: Hediye 100.000 Altın Al</span>
+        </button>
+
+        <button id="gift-tcash-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center text-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-12 rounded-full bg-light-tcash-container text-light-on-tcash-container border border-light-tcash/30 hover:brightness-95 active:scale-[0.98] transition-all duration-state-change ease-state-change shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[20px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">payments</span>
+          <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">Test Et: Hediye 100.000 Yeşil Para Al</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Direct Packages Section (Full Width) -->
+    <section aria-labelledby="packages-heading" class="flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div>
+          <span id="active-resource-eyebrow" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-gold-container text-light-on-gold-container font-label text-label-sm uppercase">
+            Seçili Kaynak: Altın
+          </span>
+          <h2 id="packages-heading" class="font-headline text-headline-lg text-light-on-surface mt-gutter-xs" data-design-text-token="headline-lg">
+            Hazır Paketler
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">
+            Ekstra bonuslu kasaba sandıklarından birini doğrudan seç.
+          </p>
+        </div>
+
+        <!-- Optional Custom Amount Toggle Button -->
+        <button id="toggle-custom-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-expanded="false" aria-controls="custom-amount-section" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-11 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+          <span id="toggle-custom-label" class="font-label text-label-lg" data-design-text-token="label-lg">Özel Miktar Ekle (Opsiyonel)</span>
+        </button>
+      </div>
+
+      <!-- Packages Grid -->
+      <div id="packages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+        <!-- Populated dynamically for each category -->
+      </div>
+    </section>
+
+    <!-- Optional Collapsible Custom Amount Section -->
+    <section id="custom-amount-section" hidden aria-labelledby="custom-heading" class="w-full max-w-2xl">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+        <header class="flex items-start justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-primary">İsteğe Bağlı · Özel Giriş</span>
+            <h2 id="custom-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              Özel Miktar Belirle
+            </h2>
+            <p id="custom-subtitle" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              İstediğin Altın miktarını kendin yaz veya 1.000&#39;er artır.
+            </p>
+          </div>
+          <div id="custom-resource-badge" class="w-12 h-12 rounded-md bg-light-gold-container text-light-on-gold-container flex items-center justify-center shrink-0">
+            <span id="custom-resource-icon" class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+          </div>
+        </header>
+
+        <!-- Direct Number Input + +/- Steppers -->
+        <div class="flex flex-col gap-gutter-sm">
+          <label for="custom-amount-input" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+            Miktarı Gir veya Artır
+          </label>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="step-minus-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Miktarı azalt" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-[22px]">remove</span>
+            </button>
+
+            <div class="relative flex-1">
+              <input id="custom-amount-input" type="number" value="1000" min="100" max="500000" step="100" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm min-h-12 text-center font-headline text-headline-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+
+            <button id="step-plus-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Miktarı artır" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-[22px]">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Range Slider -->
+        <div class="flex flex-col gap-gutter-xs">
+          <input id="custom-amount-slider" type="range" min="100" max="250000" step="100" value="1000" aria-label="Özel miktar kaydırıcısı" class="w-full accent-light-primary cursor-pointer">
+          <div class="flex items-center justify-between font-label text-label-sm text-light-on-surface-variant tabular-nums">
+            <span id="slider-min-label">100</span>
+            <span id="slider-mid-label">125.000</span>
+            <span id="slider-max-label">250.000</span>
+          </div>
+        </div>
+
+        <!-- Quick Increment Pills (+100, +1000, +5000, +10000) -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">
+            Hızlı Ekleme Adımları
+          </span>
+          <div id="quick-step-buttons" class="grid grid-cols-4 gap-gutter-sm">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Live Calculation Box -->
+        <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Hesaplanan Tutar</span>
+            <span id="custom-unit-rate" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">1.000 Altın = ₺1,90</span>
+          </div>
+          <span id="custom-price-display" class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">
+            ₺1,90
+          </span>
+        </div>
+
+        <!-- Apply Custom Amount Button -->
+        <button id="apply-custom-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-12 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+          <span id="apply-custom-label" class="font-label text-label-lg" data-design-text-token="label-lg">1.000 Altın Özel Miktarı Seç</span>
+        </button>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Sticky Bottom Selection Summary Bar -->
+  <footer class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant shadow-sm">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+          <span id="summary-town-tag" class="font-label text-label-lg tabular-nums">#KSP842</span>
+        </div>
+        <div class="flex flex-col">
+          <span id="summary-selection-title" class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">
+            Henüz seçim yapılmadı — paket veya özel miktar seçin
+          </span>
+          <span id="summary-selection-detail" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Anında şehir hesabına teslimat
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-gutter-lg">
+        <div class="text-right">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant block">Toplam</span>
+          <span id="summary-total-price" class="font-headline text-headline-md text-light-primary tabular-nums">₺0,00</span>
+        </div>
+        <button id="confirm-selection-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm min-h-[48px] rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change shadow-sm">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Seçimi Onayla</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Confirmation -->
+  <div id="order-toast" hidden role="status" aria-live="polite" class="fixed top-6 right-6 z-30 rounded-lg bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+    <span id="order-toast-text" class="font-label text-label-lg">Seçim şehir hesabına hazırlandı!</span>
+  </div>
+
+  <script>
+    const RESOURCE_DATA = {
+      gold: {
+        name: 'Altın',
+        icon: 'monetization_on',
+        badgeBg: 'bg-light-gold-container',
+        badgeText: 'text-light-on-gold-container',
+        unitRatePer1000: 1.90,
+        unitLabel: '1.000 Altın = ₺1,90',
+        defaultCustom: 1000,
+        min: 500,
+        max: 500000,
+        step: 500,
+        quickSteps: [500, 1000, 5000, 10000],
+        packages: [
+          { id: 'gold-1', title: 'Çiftlik Kesesi', amount: 10000, bonus: '+500 Ekstra', price: 19.90, badge: '' },
+          { id: 'gold-2', title: 'Pazar Arabası', amount: 25000, bonus: '+2.000 Ekstra', price: 44.90, badge: '' },
+          { id: 'gold-3', title: 'Belediye Sandığı', amount: 50000, bonus: '+7.500 Ekstra', price: 84.90, badge: 'En Popüler' },
+          { id: 'gold-4', title: 'Tren Vagonu', amount: 100000, bonus: '+18.000 Ekstra', price: 159.90, badge: '+%18 Bonus' },
+          { id: 'gold-5', title: 'Liman Gemisi', amount: 250000, bonus: '+50.000 Ekstra', price: 379.90, badge: '' },
+          { id: 'gold-6', title: 'Başkent Hazinesi', amount: 500000, bonus: '+125.000 Ekstra', price: 699.90, badge: 'En Avantajlı' }
+        ]
+      },
+      tcash: {
+        name: 'Yeşil Para',
+        icon: 'payments',
+        badgeBg: 'bg-light-tcash-container',
+        badgeText: 'text-light-on-tcash-container',
+        unitRatePer1000: 129.90,
+        unitLabel: '100 Yeşil Para = ₺12,99',
+        defaultCustom: 1000,
+        min: 50,
+        max: 25000,
+        step: 50,
+        quickSteps: [100, 500, 1000, 2500],
+        packages: [
+          { id: 'tc-1', title: 'Banknot Destesi', amount: 150, bonus: '+15 T-Cash', price: 19.90, badge: '' },
+          { id: 'tc-2', title: 'Kooperatif Çantası', amount: 500, bonus: '+60 T-Cash', price: 62.90, badge: '' },
+          { id: 'tc-3', title: 'Merkez Bankası', amount: 1000, bonus: '+150 T-Cash', price: 119.90, badge: 'En Popüler' },
+          { id: 'tc-4', title: 'Altın Kasa', amount: 2500, bonus: '+450 T-Cash', price: 289.90, badge: '+%18 Bonus' },
+          { id: 'tc-5', title: 'Vali Rezervi', amount: 5000, bonus: '+1.000 T-Cash', price: 549.90, badge: '' },
+          { id: 'tc-6', title: 'Metropol Fonu', amount: 10000, bonus: '+2.500 T-Cash', price: 1049.90, badge: 'En Avantajlı' }
+        ]
+      },
+      population: {
+        name: 'Nüfus',
+        icon: 'groups',
+        badgeBg: 'bg-light-population-container',
+        badgeText: 'text-light-on-population-container',
+        unitRatePer1000: 14.50,
+        unitLabel: '1.000 Nüfus = ₺14,50',
+        defaultCustom: 1000,
+        min: 250,
+        max: 100000,
+        step: 250,
+        quickSteps: [250, 1000, 2500, 5000],
+        packages: [
+          { id: 'pop-1', title: 'Mahalle Konağı', amount: 500, bonus: '+100 Yerleşim', price: 8.90, badge: '' },
+          { id: 'pop-2', title: 'Yeni Site', amount: 1500, bonus: '+300 Yerleşim', price: 22.90, badge: '' },
+          { id: 'pop-3', title: 'Sahil Bulvarı', amount: 5000, bonus: '+1.000 Yerleşim', price: 69.90, badge: 'En Popüler' },
+          { id: 'pop-4', title: 'Gökdelen Bölgesi', amount: 10000, bonus: '+2.200 Yerleşim', price: 129.90, badge: '+%22 Bonus' },
+          { id: 'pop-5', title: 'Büyükşehir Ağı', amount: 25000, bonus: '+6.000 Yerleşim', price: 309.90, badge: '' },
+          { id: 'pop-6', title: 'Mega Metropol', amount: 50000, bonus: '+15.000 Yerleşim', price: 589.90, badge: 'En Avantajlı' }
+        ]
+      },
+      xp: {
+        name: 'XP',
+        icon: 'star',
+        badgeBg: 'bg-light-xp-container',
+        badgeText: 'text-light-on-xp-container',
+        unitRatePer1000: 3.40,
+        unitLabel: '1.000 XP = ₺3,40',
+        defaultCustom: 1000,
+        min: 500,
+        max: 250000,
+        step: 500,
+        quickSteps: [500, 1000, 5000, 10000],
+        packages: [
+          { id: 'xp-1', title: 'Hasat Yıldızı', amount: 5000, bonus: '+500 XP', price: 16.90, badge: '' },
+          { id: 'xp-2', title: 'Fabrika Ustalığı', amount: 15000, bonus: '+2.000 XP', price: 47.90, badge: '' },
+          { id: 'xp-3', title: 'Seviye Atlatıcı', amount: 30000, bonus: '+5.000 XP', price: 89.90, badge: 'En Popüler' },
+          { id: 'xp-4', title: 'Altın Madalya', amount: 75000, bonus: '+15.000 XP', price: 214.90, badge: '+%20 Bonus' },
+          { id: 'xp-5', title: 'Efsane Belediye', amount: 150000, bonus: '+35.000 XP', price: 409.90, badge: '' },
+          { id: 'xp-6', title: 'Büyük Usta', amount: 250000, bonus: '+70.000 XP', price: 649.90, badge: 'En Avantajlı' }
+        ]
+      },
+      joker: {
+        name: 'Joker',
+        icon: 'style',
+        badgeBg: 'bg-light-joker-container',
+        badgeText: 'text-light-on-joker-container',
+        unitRatePer1000: 450.00,
+        unitLabel: '10 Joker = ₺4,50',
+        defaultCustom: 100,
+        min: 10,
+        max: 5000,
+        step: 10,
+        quickSteps: [10, 50, 100, 1000],
+        packages: [
+          { id: 'jok-1', title: 'Hızlı Üretim Seti', amount: 15, bonus: '+3 Laboratuvar', price: 6.90, badge: '' },
+          { id: 'jok-2', title: 'Yarış Kuponu', amount: 50, bonus: '+10 Fabrika', price: 21.90, badge: '' },
+          { id: 'jok-3', title: 'Ambar & Tren Seti', amount: 120, bonus: '+25 Joker', price: 49.90, badge: 'En Popüler' },
+          { id: 'jok-4', title: 'Altın Joker Destesi', amount: 300, bonus: '+70 Joker', price: 119.90, badge: '+%23 Bonus' },
+          { id: 'jok-5', title: 'Kooperatif Kutusu', amount: 750, bonus: '+180 Joker', price: 289.90, badge: '' },
+          { id: 'jok-6', title: 'Sınırsız Destek', amount: 1500, bonus: '+400 Joker', price: 549.90, badge: 'En Avantajlı' }
+        ]
+      }
+    };
+
+    let activeCategory = 'gold';
+    let selectedMode = null; // 'package' | 'custom'
+    let selectedPackageId = null;
+    let customAmount = 1000;
+
+    const formatNumber = (n) => new Intl.NumberFormat('tr-TR').format(n);
+    const formatPrice = (p) => '₺' + new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(p);
+
+    const packagesGrid = document.getElementById('packages-grid');
+    const customInput = document.getElementById('custom-amount-input');
+    const customSlider = document.getElementById('custom-amount-slider');
+    const quickStepButtons = document.getElementById('quick-step-buttons');
+    const customPriceDisplay = document.getElementById('custom-price-display');
+    const applyCustomLabel = document.getElementById('apply-custom-label');
+
+    function calculateCustomPrice(catKey, amount) {
+      const cat = RESOURCE_DATA[catKey];
+      return Math.max(1, (amount / 1000) * cat.unitRatePer1000);
+    }
+
+    function renderCategory(catKey) {
+      activeCategory = catKey;
+      const cat = RESOURCE_DATA[catKey];
+
+      // Update tabs
+      document.querySelectorAll('.resource-tab').forEach((btn) => {
+        const isActive = btn.dataset.category === catKey;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.setAttribute('tabindex', isActive ? '0' : '-1');
+        if (isActive) {
+          btn.className = 'resource-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change ease-state-change';
+        } else {
+          btn.className = 'resource-tab inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change ease-state-change';
+        }
+      });
+
+      // Update eyebrow & custom panel header
+      const eyebrow = document.getElementById('active-resource-eyebrow');
+      eyebrow.textContent = `Seçili Kaynak: ${cat.name}`;
+      eyebrow.className = `inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm uppercase ${cat.badgeBg} ${cat.badgeText}`;
+
+      document.getElementById('custom-subtitle').textContent = `İstediğin ${cat.name} miktarını kendin yaz veya adımlarla artır.`;
+      const badgeBox = document.getElementById('custom-resource-badge');
+      badgeBox.className = `w-12 h-12 rounded-md flex items-center justify-center shrink-0 ${cat.badgeBg} ${cat.badgeText}`;
+      document.getElementById('custom-resource-icon').textContent = cat.icon;
+      document.getElementById('custom-unit-rate').textContent = cat.unitLabel;
+
+      // Update custom controls range & defaults
+      customAmount = cat.defaultCustom;
+      customInput.min = cat.min;
+      customInput.max = cat.max;
+      customInput.step = cat.step;
+      customInput.value = customAmount;
+
+      customSlider.min = cat.min;
+      customSlider.max = cat.max;
+      customSlider.step = cat.step;
+      customSlider.value = customAmount;
+
+      document.getElementById('slider-min-label').textContent = formatNumber(cat.min);
+      document.getElementById('slider-mid-label').textContent = formatNumber(Math.round((cat.min + cat.max) / 2));
+      document.getElementById('slider-max-label').textContent = formatNumber(cat.max);
+
+      // Quick step buttons
+      quickStepButtons.innerHTML = cat.quickSteps.map((stepVal) => `
+        <button
+          data-step="${stepVal}"
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          type="button"
+          class="quick-step-btn inline-flex items-center justify-center px-gutter-sm py-gutter-sm min-h-[40px] rounded-full bg-light-surface-variant text-light-on-surface-variant border border-light-outline-variant hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change"
+        >
+          <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">+${formatNumber(stepVal)}</span>
+        </button>
+      `).join('');
+
+      quickStepButtons.querySelectorAll('.quick-step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const addVal = Number(btn.dataset.step);
+          setCustomAmount(Math.min(cat.max, Number(customInput.value || 0) + addVal));
+        });
+      });
+
+      renderPackages();
+      updateCustomDisplay();
+    }
+
+    function renderPackages() {
+      const cat = RESOURCE_DATA[activeCategory];
+      packagesGrid.innerHTML = cat.packages.map((pkg) => {
+        const isSelected = selectedMode === 'package' && selectedPackageId === pkg.id;
+        const borderClass = isSelected
+          ? 'border-2 border-light-primary bg-light-surface-container-low shadow-md'
+          : 'border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary';
+
+        const badgeHtml = pkg.badge
+          ? `<span class="scallop-badge absolute -top-3 right-4 px-gutter-sm py-gutter-xs bg-light-secondary text-light-on-secondary font-label text-label-sm shadow-sm">${pkg.badge}</span>`
+          : '';
+
+        const btnClass = isSelected
+          ? 'bg-light-primary-container text-light-on-primary'
+          : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container';
+
+        const btnText = isSelected ? 'Seçildi' : 'Paketi Seç';
+
+        return `
+          <article
+            data-package-id="${pkg.id}"
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="relative rounded-md ${borderClass} p-gutter-lg flex flex-col justify-between gap-gutter-md h-full transition-colors duration-state-change ease-state-change"
+          >
+            ${badgeHtml}
+            <header class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-10 h-10 rounded-md ${cat.badgeBg} ${cat.badgeText} flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">${cat.icon}</span>
+                </div>
+                <span class="font-label text-label-sm text-light-primary bg-light-surface-variant px-gutter-sm py-gutter-xs rounded-full tabular-nums">${pkg.bonus}</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">
+                  ${formatNumber(pkg.amount)} ${cat.name}
+                </h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">${pkg.title}</p>
+              </div>
+            </header>
+
+            <div class="flex items-baseline justify-between pt-gutter-xs border-t border-light-outline-variant/60">
+              <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">${formatPrice(pkg.price)}</span>
+            </div>
+
+            <footer>
+              <button
+                type="button"
+                data-select-pkg="${pkg.id}"
+                class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[42px] rounded-full ${btnClass} transition-colors duration-state-change ease-state-change"
+              >
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">${btnText}</span>
+              </button>
+            </footer>
+          </article>
+        `;
+      }).join('');
+
+      packagesGrid.querySelectorAll('[data-select-pkg]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectPackage(btn.dataset.selectPkg);
+        });
+      });
+    }
+
+    function setCustomAmount(val) {
+      const cat = RESOURCE_DATA[activeCategory];
+      const clamped = Math.max(cat.min, Math.min(cat.max, Math.round(val)));
+      customAmount = clamped;
+      customInput.value = clamped;
+      customSlider.value = clamped;
+      updateCustomDisplay();
+    }
+
+    function updateCustomDisplay() {
+      const cat = RESOURCE_DATA[activeCategory];
+      const price = calculateCustomPrice(activeCategory, customAmount);
+      customPriceDisplay.textContent = formatPrice(price);
+      applyCustomLabel.textContent = `${formatNumber(customAmount)} ${cat.name} Özel Miktarı Seç`;
+    }
+
+    function selectPackage(pkgId) {
+      selectedMode = 'package';
+      selectedPackageId = pkgId;
+      renderPackages();
+      updateSummaryBar();
+    }
+
+    function selectCustomAmount() {
+      selectedMode = 'custom';
+      selectedPackageId = null;
+      renderPackages();
+      updateSummaryBar();
+    }
+
+    function updateSummaryBar() {
+      const cat = RESOURCE_DATA[activeCategory];
+      const titleEl = document.getElementById('summary-selection-title');
+      const detailEl = document.getElementById('summary-selection-detail');
+      const priceEl = document.getElementById('summary-total-price');
+      const confirmBtn = document.getElementById('confirm-selection-btn');
+
+      if (selectedMode === 'package' && selectedPackageId) {
+        const pkg = cat.packages.find((p) => p.id === selectedPackageId);
+        if (pkg) {
+          titleEl.textContent = `${formatNumber(pkg.amount)} ${cat.name} · ${pkg.title}`;
+          detailEl.textContent = `Hazır Paket (${pkg.bonus}) · Anında şehir hesabına teslimat`;
+          priceEl.textContent = formatPrice(pkg.price);
+          confirmBtn.disabled = false;
+          return;
+        }
+      }
+
+      if (selectedMode === 'custom') {
+        const price = calculateCustomPrice(activeCategory, customAmount);
+        titleEl.textContent = `${formatNumber(customAmount)} ${cat.name} · Özel Miktar`;
+        detailEl.textContent = `Kullanıcı tarafından belirlenen özel tutar · Anında teslimat`;
+        priceEl.textContent = formatPrice(price);
+        confirmBtn.disabled = false;
+        return;
+      }
+
+      titleEl.textContent = 'Henüz seçim yapılmadı — paket veya özel miktar seçin';
+      detailEl.textContent = 'Anında şehir hesabına teslimat';
+      priceEl.textContent = '₺0,00';
+      confirmBtn.disabled = true;
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.resource-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedMode = null;
+        selectedPackageId = null;
+        renderCategory(btn.dataset.category);
+        updateSummaryBar();
+      });
+    });
+
+    customInput.addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      if (!Number.isNaN(val)) {
+        customAmount = val;
+        customSlider.value = Math.min(RESOURCE_DATA[activeCategory].max, Math.max(RESOURCE_DATA[activeCategory].min, val));
+        updateCustomDisplay();
+      }
+    });
+
+    customSlider.addEventListener('input', (e) => {
+      setCustomAmount(Number(e.target.value));
+    });
+
+    document.getElementById('step-minus-btn').addEventListener('click', () => {
+      const step = RESOURCE_DATA[activeCategory].step;
+      setCustomAmount(Number(customInput.value || 0) - step);
+    });
+
+    document.getElementById('step-plus-btn').addEventListener('click', () => {
+      const step = RESOURCE_DATA[activeCategory].step;
+      setCustomAmount(Number(customInput.value || 0) + step);
+    });
+
+    document.getElementById('apply-custom-btn').addEventListener('click', selectCustomAmount);
+
+    document.getElementById('verify-town-btn').addEventListener('click', () => {
+      const raw = document.getElementById('town-tag-input').value.trim().toUpperCase() || 'KSP842';
+      document.getElementById('town-tag-input').value = raw;
+      document.getElementById('summary-town-tag').textContent = '#' + raw;
+      document.getElementById('verified-town-name').textContent = raw === 'KSP842' ? 'Güneşköy · Sv. 64' : `Şehir #${raw} · Doğrulandı`;
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('order-toast');
+      document.getElementById('order-toast-text').textContent = message;
+      toast.hidden = false;
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
+    }
+
+    document.getElementById('confirm-selection-btn').addEventListener('click', () => {
+      const tag = document.getElementById('summary-town-tag').textContent;
+      showToast(`${tag} için seçim onaylandı!`);
+    });
+
+    document.getElementById('toggle-custom-btn').addEventListener('click', () => {
+      const section = document.getElementById('custom-amount-section');
+      const btn = document.getElementById('toggle-custom-btn');
+      const label = document.getElementById('toggle-custom-label');
+      const isHidden = section.hidden;
+      section.hidden = !isHidden;
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      label.textContent = isHidden ? 'Özel Miktarı Gizle' : 'Özel Miktar Ekle (Opsiyonel)';
+      if (isHidden) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+
+    document.getElementById('gift-gold-btn').addEventListener('click', () => {
+      const tag = document.getElementById('summary-town-tag').textContent;
+      showToast(`${tag} hesabına test hediyesi 100.000 Altın gönderildi!`);
+    });
+
+    document.getElementById('gift-tcash-btn').addEventListener('click', () => {
+      const tag = document.getElementById('summary-town-tag').textContent;
+      showToast(`${tag} hesabına test hediyesi 100.000 Yeşil Para gönderildi!`);
+    });
+
+    // Initialize default view with Gold & a selected popular package so the canvas looks alive
+    renderCategory('gold');
+    selectPackage('gold-3');
+  </script>
+
+
+</body></html>

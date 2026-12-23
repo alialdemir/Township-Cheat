@@ -1,0 +1,167 @@
+{
+  "brand": {
+    "name": "Kasaba Pazarı",
+    "game": "Township",
+    "tagline": "Kasabanı büyütmek için ihtiyacın olan kaynakları keşfet! Altın ve nakit paketlerini seç veya kendi miktarını belirle.",
+    "connectTitle": "Kasabanı Bağla",
+    "connectDescription": "Township hesap dosyanı seçerek kasabanı güvenle tanımla. Kullanıcı adı veya şifre gerekmez."
+  },
+  "login": {
+    "acceptedExtensions": [".xml"],
+    "maxFiles": 5,
+    "helperText": "Township hesap dosyanı (.xml) seç. Dosyan kasabanı tanımak ve hesabını doğrulamak için kullanılacaktır.",
+    "ctaLabel": "Kasabamı Bağla",
+    "readingLabel": "Kasaban tanımlanıyor..."
+  },
+  "town": {
+    "tag": "KSP842",
+    "name": "Güneşköy",
+    "level": 64
+  },
+  "categories": [
+    {
+      "id": "gold",
+      "name": "Altın",
+      "icon": "Coin2",
+      "eyebrow": "Altın Paketleri",
+      "unitLabel": "1.000 Altın · ₺1,90",
+      "unitRatePer1000": 1.9,
+      "defaultCustom": 1000,
+      "min": 500,
+      "max": 500000,
+      "step": 500,
+      "quickSteps": [500, 1000, 5000, 10000],
+      "packages": [
+        {
+          "id": "gold-1",
+          "title": "Çiftçi Kesesi",
+          "amount": 10000,
+          "bonus": "+500 Bonus Altın",
+          "price": 19.9,
+          "badge": "Coin2"
+        },
+        {
+          "id": "gold-2",
+          "title": "Pazar Bereketi",
+          "amount": 25000,
+          "bonus": "+2.000 Bonus Altın",
+          "price": 44.9,
+          "badge": "Coin2"
+        },
+        {
+          "id": "gold-3",
+          "title": "Kasaba Hazinesi",
+          "amount": 50000,
+          "bonus": "+7.500 Bonus Altın",
+          "price": 84.9,
+          "badge": "Coin2"
+        },
+        {
+          "id": "gold-4",
+          "title": "Altın Vagon",
+          "amount": 100000,
+          "bonus": "+18.000 Bonus Altın",
+          "price": 159.9,
+          "badge": "Coin2"
+        },
+        {
+          "id": "gold-5",
+          "title": "Liman Serveti",
+          "amount": 250000,
+          "bonus": "+50.000 Bonus Altın",
+          "price": 379.9,
+          "badge": "Coin2"
+        },
+        {
+          "id": "gold-6",
+          "title": "Belediye Hazinesi",
+          "amount": 500000,
+          "bonus": "+125.000 Bonus Altın",
+          "price": 699.9,
+          "badge": "Coin2"
+        }
+      ]
+    },
+    {
+      "id": "tcash",
+      "name": "Nakit",
+      "icon": "Cash",
+      "eyebrow": "Nakit Paketleri",
+      "unitLabel": "100 Nakit · ₺12,99",
+      "unitRatePer1000": 129.9,
+      "defaultCustom": 1000,
+      "min": 50,
+      "max": 25000,
+      "step": 50,
+      "quickSteps": [100, 500, 1000, 2500],
+      "packages": [
+        {
+          "id": "tc-1",
+          "title": "Esnaf Cüzdanı",
+          "amount": 150,
+          "bonus": "+15 Bonus Nakit",
+          "price": 19.9,
+          "badge": "Cash"
+        },
+        {
+          "id": "tc-2",
+          "title": "Pazar Kazancı",
+          "amount": 500,
+          "bonus": "+60 Bonus Nakit",
+          "price": 62.9,
+          "badge": "Cash"
+        },
+        {
+          "id": "tc-3",
+          "title": "Belediye Bütçesi",
+          "amount": 1000,
+          "bonus": "+150 Bonus Nakit",
+          "price": 119.9,
+          "badge": "Cash"
+        },
+        {
+          "id": "tc-4",
+          "title": "Büyük Yatırım",
+          "amount": 2500,
+          "bonus": "+450 Bonus Nakit",
+          "price": 289.9,
+          "badge": "Cash"
+        },
+        {
+          "id": "tc-5",
+          "title": "Şehir Kasası",
+          "amount": 5000,
+          "bonus": "+1.000 Bonus Nakit",
+          "price": 549.9,
+          "badge": "Cash"
+        },
+        {
+          "id": "tc-6",
+          "title": "Metropol Serveti",
+          "amount": 10000,
+          "bonus": "+2.500 Bonus Nakit",
+          "price": 1049.9,
+          "badge": "Cash"
+        }
+      ]
+    }
+  ],
+  "giftActions": [
+    {
+      "id": "gift-gold-100k",
+      "categoryId": "gold",
+      "amount": 100000,
+      "label": "100.000 Altın Hediyeni Al",
+      "icon": "Coin2",
+      "toast": "100.000 Altın test hediyen hesabına eklendi!"
+    },
+    {
+      "id": "gift-tcash-100k",
+      "categoryId": "tcash",
+      "amount": 100000,
+      "label": "100.000 Nakit Hediyeni Al",
+      "icon": "Cash",
+      "toast": "100.000 Nakit test hediyen hesabına eklendi!"
+    }
+  ]
+}
