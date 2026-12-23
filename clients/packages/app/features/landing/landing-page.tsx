@@ -148,48 +148,114 @@ function PrimaryButton({
     </Button>
   )
 }
-
 function Header() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const handleNavigate = (id: string) => {
+    setMenuOpen(false)
+    scrollTo(id)
+  }
+
   return (
-    <XStack
+    <YStack
       width="100%"
-      paddingHorizontal="$4"
-      paddingVertical="$3"
-      alignItems="center"
-      justifyContent="space-between"
       backgroundColor={C.surface}
       borderBottomWidth={1}
       borderColor={C.border}
-      flexWrap="wrap"
-      gap="$3"
+      zIndex={100}
     >
-      <XStack alignItems="center" gap="$3">
-        <img
-          src="/icons/logo.jpeg"
-          alt="Township Market"
-          style={{ width: 44, height: 44, borderRadius: 10, objectFit: 'cover' }}
-        />
-        <Text fontWeight="900" fontSize="$5" color={C.text} letterSpacing={0.5}>
-          TOWNSHIP MARKET
-        </Text>
+      <XStack
+        width="100%"
+        paddingHorizontal="$4"
+        paddingVertical="$3"
+        alignItems="center"
+        justifyContent="space-between"
+      >
+        {/* Logo */}
+        <XStack alignItems="center" gap="$3">
+          <img
+            src="/icons/logo.jpeg"
+            alt="Township Market"
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: 10,
+              objectFit: 'cover',
+            }}
+          />
+          <Text fontWeight="900" fontSize="$5" color={C.text}>
+            TOWNSHIP MARKET
+          </Text>
+        </XStack>
+
+        {/* Desktop Navigation: 768px ve üzeri */}
+        <XStack display="none" $md={{ display: 'flex' }} alignItems="center" gap="$4">
+          <Anchor href="#nasil-calisir" color={C.muted}>
+            Nasıl Çalışır?
+          </Anchor>
+          <Anchor href="#baglan" color={C.muted}>
+            Kolay Bağlantı
+          </Anchor>
+          <Anchor href="#guvenlik" color={C.muted}>
+            Güvenlik
+          </Anchor>
+          <Anchor href="#sss" color={C.muted}>
+            Yardım
+          </Anchor>
+          <PrimaryButton onPress={() => handleNavigate('baglan')}>Hemen başlayın →</PrimaryButton>
+        </XStack>
+
+        {/* Mobile Hamburger: 768px altı */}
+        <Button
+          display="flex"
+          $md={{ display: 'none' }}
+          circular
+          size="$4"
+          backgroundColor={C.band}
+          color={C.text}
+          borderWidth={1}
+          borderColor={C.border}
+          onPress={() => setMenuOpen(!menuOpen)}
+          aria-label="Menüyü aç veya kapat"
+        >
+          <Text fontSize="$6" color={C.text}>
+            {menuOpen ? '✕' : '☰'}
+          </Text>
+        </Button>
       </XStack>
 
-      <XStack gap="$4" alignItems="center" flexWrap="wrap">
-        <Anchor href="#nasil-calisir" color={C.muted}>
-          Nasıl Çalışır?
-        </Anchor>
-        <Anchor href="#baglan" color={C.muted}>
-          Kolay Bağlantı
-        </Anchor>
-        <Anchor href="#guvenlik" color={C.muted}>
-          Güvenlik
-        </Anchor>
-        <Anchor href="#sss" color={C.muted}>
-          Yardım
-        </Anchor>
-        <PrimaryButton onPress={() => scrollTo('baglan')}>Hemen başlayın →</PrimaryButton>
-      </XStack>
-    </XStack>
+      {/* Mobile Dropdown */}
+      {menuOpen && (
+        <YStack
+          display="flex"
+          $md={{ display: 'none' }}
+          padding="$4"
+          gap="$3"
+          borderTopWidth={1}
+          borderColor={C.border}
+          backgroundColor={C.surface}
+        >
+          {[
+            { label: 'Nasıl Çalışır?', id: 'nasil-calisir' },
+            { label: 'Kolay Bağlantı', id: 'baglan' },
+            { label: 'Güvenlik', id: 'guvenlik' },
+            { label: 'Yardım', id: 'sss' },
+          ].map((item) => (
+            <Anchor
+              key={item.id}
+              href={`#${item.id}`}
+              color={C.text}
+              paddingVertical="$2"
+              onPress={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </Anchor>
+          ))}
+
+          <PrimaryButton onPress={() => handleNavigate('baglan')}>Hemen başlayın →</PrimaryButton>
+        </YStack>
+      )}
+    </YStack>
   )
 }
 
