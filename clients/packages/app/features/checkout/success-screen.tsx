@@ -69,10 +69,8 @@ export function SuccessScreen({ onBackToStore }: Props) {
         <YStack maxWidth={1100} width="100%" alignSelf="center" px="$4" py="$4" gap="$3" $sm={{ px: '$6' }}>
           <XStack justify="space-between" items="center" gap="$3" flexWrap="wrap">
             <XStack items="center" gap="$2">
-              <YStack width={40} height={40} borderRadius="$4" bg="$green9" items="center" justify="center">
-                <Text fontSize={18}>🏡</Text>
-              </YStack>
-              <H2 fontFamily="$heading" size="$7" color="$green10">Kasaba Pazarı</H2>
+              <img src="/icons/logo.jpeg" alt="Township Market" style={{ width: 40, height: 40, borderRadius: 8, objectFit: 'cover', display: 'block' }} />
+              <H2 fontFamily="$heading" size="$7" color="$green10">Township Market</H2>
             </XStack>
             <XStack items="center" gap="$2" flexWrap="wrap">
               <StepPill label="1. Ürün Seçimi" done />

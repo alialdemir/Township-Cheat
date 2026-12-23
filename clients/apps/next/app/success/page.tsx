@@ -14,7 +14,7 @@ export default function Page() {
     const session = loadSession()
     const order = loadCompletedOrder()
     if (!session) {
-      router.replace('/')
+      router.replace('/landing')
       return
     }
     if (!order) {

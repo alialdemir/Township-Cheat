@@ -180,11 +180,9 @@ export function CheckoutScreen({ onBack, onSuccess }: Props) {
                 <Text color="$green10" fontWeight="700">Mağazaya Dön</Text>
               </Button>
               <XStack items="center" gap="$2">
-                <YStack width={40} height={40} borderRadius="$4" bg="$green9" items="center" justify="center">
-                  <Text fontSize={18}>🏡</Text>
-                </YStack>
+                <img src="/icons/logo.jpeg" alt="Township Market" style={{ width: 40, height: 40, borderRadius: 8, objectFit: 'cover', display: 'block' }} />
                 <H2 fontFamily="$heading" size="$7" color="$green10">
-                  Kasaba Pazarı
+                  Township Market
                 </H2>
               </XStack>
             </XStack>

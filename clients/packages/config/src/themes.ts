@@ -18,7 +18,7 @@ import {
 } from '@tamagui/colors'
 
 /**
- * Kasaba Pazarı Brand Colors
+ * Township Market Brand Colors
  * Harvest Amber / Warm Paper / Orchard Green
  */
 export const BRAND = {
@@ -166,4 +166,3 @@ export type Themes = typeof builtThemes
 
 export const themes: Themes = builtThemes as any
 
-export { BRAND }

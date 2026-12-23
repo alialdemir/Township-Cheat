@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { NextTamaguiProvider } from 'app/provider/NextTamaguiProvider'
 
 export const metadata: Metadata = {
-  title: 'Kasaba Pazarı — Township',
+  title: 'Township Market — Township',
   description: 'Township kaynaklarını güvenle seç ve hesabına gönder.',
   icons: '/favicon.ico',
 }

@@ -13,7 +13,7 @@ export default function Page() {
   useEffect(() => {
     const session = loadSession()
     if (!session) {
-      router.replace('/')
+      router.replace('/landing')
       return
     }
     setReady(true)
@@ -22,10 +22,10 @@ export default function Page() {
   if (!ready) {
     return (
       <YStack flex={1} minHeight="100vh" items="center" justify="center" bg="$background">
-        <Spinner size="large" color="$primary" />
+        <Spinner size="large" color="$green9" />
       </YStack>
     )
   }
 
-  return <StoreScreen onLogout={() => router.push('/')} onCheckout={() => router.push('/checkout')} />
+  return <StoreScreen onLogout={() => router.push('/landing')} onCheckout={() => router.push('/checkout')} />
 }

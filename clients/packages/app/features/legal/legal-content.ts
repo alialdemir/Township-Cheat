@@ -1,7 +1,7 @@
 export const COMPANY = {
-  name: 'Kasaba Pazarı',
-  legalName: 'Kasaba Pazarı Dijital Hizmetler',
-  email: 'destek@kasabapazari.com',
+  name: 'Township Market',
+  legalName: 'Township Market Dijital Hizmetler',
+  email: 'destek@townshipmarket.com',
   phone: '+90 (216) 555 00 42',
   address: 'Caferağa Mah. Moda Cad. No: 27/4 Kadıköy / İstanbul',
   city: 'İstanbul',

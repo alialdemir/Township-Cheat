@@ -34,23 +34,21 @@ export function SiteFooter() {
         <XStack gap="$6" flexDirection="column" $md={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <YStack gap="$2" maxWidth={420}>
             <XStack items="center" gap="$2">
-              <YStack width={36} height={36} borderRadius="$4" bg="$green9" items="center" justify="center">
-                <Text fontSize={16}>🏡</Text>
-              </YStack>
+              <img src="/icons/logo.jpeg" alt="Township Market" style={{ width: 36, height: 36, borderRadius: 8, objectFit: 'cover', display: 'block' }} />
               <YStack>
                 <Text fontFamily="$heading" fontSize={20} fontWeight="700" color="$green10">
-                  Kasaba Pazarı
+                  Township Market
                 </Text>
                 <Text fontSize={12} color="$color10">Township dijital kaynak mağazası</Text>
               </YStack>
             </XStack>
             <Paragraph size="$2" color="$color11" lineHeight={22}>
-              Kasaba Pazarı, dijital oyun içi kaynakların güvenli ve hızlı şekilde hesabınıza tanımlanmasını sağlayan
+              Township Market, dijital oyun içi kaynakların güvenli ve hızlı şekilde hesabınıza tanımlanmasını sağlayan
               bağımsız bir satış platformudur. Satın alma öncesi ve sonrası bilgilendirme metinlerine aşağıdan
               ulaşabilirsiniz.
             </Paragraph>
             <YStack gap="$1" pt="$1">
-              <Text fontSize={12} color="$color10">İletişim: destek@kasabapazari.com</Text>
+              <Text fontSize={12} color="$color10">İletişim: destek@townshipmarket.com</Text>
               <Text fontSize={12} color="$color10">Adres: Caferağa Mah. Moda Cad. No: 27/4 Kadıköy / İstanbul</Text>
               <Text fontSize={12} color="$color10">Çalışma Saatleri: Her gün 09:00 – 23:00</Text>
             </YStack>
@@ -117,7 +115,7 @@ export function SiteFooter() {
 
         <XStack justify="space-between" items="center" gap="$3" flexWrap="wrap">
           <Text fontSize={12} color="$color10">
-            © {new Date().getFullYear()} Kasaba Pazarı. Tüm hakları saklıdır.
+            © {new Date().getFullYear()} Township Market. Tüm hakları saklıdır.
           </Text>
           <Text fontSize={12} color="$color10">
             iyzico ile Öde · Mastercard · Visa · American Express · Troy

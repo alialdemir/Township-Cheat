@@ -1,6 +1,8 @@
 'use client'
 
 import React, { useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { readFileAsText, saveSession } from '../../lib/catalog'
 import {
   Anchor,
   Button,
@@ -14,24 +16,12 @@ import {
   XStack,
   YStack,
 } from 'tamagui'
+import { BrandButton } from '@my/ui'
+import { SiteFooter } from '../site-footer'
 
 type Platform = 'windows' | 'macos'
 type Method = 'desktop' | 'browser'
 type UploadStatus = 'idle' | 'uploading' | 'success' | 'error'
-
-const C = {
-  primary: '#2F8F4E',
-  primaryDark: '#1F6B39',
-  hero: '#EAF7EE',
-  background: '#FFFDF7',
-  surface: '#FFFFFF',
-  band: '#F5FAF6',
-  text: '#1F3326',
-  muted: '#5E7267',
-  border: '#DCE8E0',
-  success: '#2F8F4E',
-  danger: '#A33B2C',
-}
 
 const FAQS = [
   {
@@ -97,15 +87,15 @@ function SectionTitle({
   return (
     <YStack alignItems="center" gap="$2">
       {eyebrow && (
-        <Text color={C.primaryDark} fontWeight="800" fontSize="$2">
+        <Text color={'$green10'} fontWeight="800" fontSize="$2">
           {eyebrow}
         </Text>
       )}
-      <H2 color={C.text} textAlign="center" fontSize="$8">
+      <H2 color={'$color12'} textAlign="center" fontSize="$8">
         {title}
       </H2>
       {description && (
-        <Paragraph color={C.muted} textAlign="center" maxWidth={650} lineHeight={25}>
+        <Paragraph color={'$color10'} textAlign="center" maxWidth={650} lineHeight={25}>
           {description}
         </Paragraph>
       )}
@@ -131,21 +121,14 @@ function PrimaryButton({
   disabled?: boolean
 }) {
   return (
-    <Button
+    <BrandButton
+      label={typeof children === 'string' ? children : ''}
       size="$5"
-      // backgroundColor={C.primary}
-      color={C.text}
-      fontWeight="800"
-      // borderColor={C.primaryDark}
-      borderWidth={1}
-      disabled={disabled}
       opacity={disabled ? 0.5 : 1}
+      disabled={disabled}
       onPress={onPress}
-      pressStyle={{ opacity: 0.8, scale: 0.98 }}
-      hoverStyle={{ backgroundColor: '#F5C45D' }}
-    >
-      {children}
-    </Button>
+      {...(typeof children !== 'string' ? { children } : {})}
+    />
   )
 }
 function Header() {
@@ -159,9 +142,9 @@ function Header() {
   return (
     <YStack
       width="100%"
-      backgroundColor={C.surface}
+      backgroundColor={'$background'}
       borderBottomWidth={1}
-      borderColor={C.border}
+      borderColor={'$color5'}
       zIndex={100}
     >
       <XStack
@@ -183,23 +166,23 @@ function Header() {
               objectFit: 'cover',
             }}
           />
-          <Text fontWeight="900" fontSize="$5" color={C.text}>
+          <Text fontWeight="900" fontSize="$5" color={'$color12'}>
             TOWNSHIP MARKET
           </Text>
         </XStack>
 
         {/* Desktop Navigation: 768px ve üzeri */}
         <XStack display="none" $md={{ display: 'flex' }} alignItems="center" gap="$4">
-          <Anchor href="#nasil-calisir" color={C.muted}>
+          <Anchor href="#nasil-calisir" color={'$color10'}>
             Nasıl Çalışır?
           </Anchor>
-          <Anchor href="#baglan" color={C.muted}>
+          <Anchor href="#baglan" color={'$color10'}>
             Kolay Bağlantı
           </Anchor>
-          <Anchor href="#guvenlik" color={C.muted}>
+          <Anchor href="#guvenlik" color={'$color10'}>
             Güvenlik
           </Anchor>
-          <Anchor href="#sss" color={C.muted}>
+          <Anchor href="#sss" color={'$color10'}>
             Yardım
           </Anchor>
           <PrimaryButton onPress={() => handleNavigate('baglan')}>Hemen başlayın →</PrimaryButton>
@@ -211,14 +194,13 @@ function Header() {
           $md={{ display: 'none' }}
           circular
           size="$4"
-          backgroundColor={C.band}
-          color={C.text}
+          backgroundColor={'$color2'}
           borderWidth={1}
-          borderColor={C.border}
+          borderColor={'$color5'}
           onPress={() => setMenuOpen(!menuOpen)}
           aria-label="Menüyü aç veya kapat"
         >
-          <Text fontSize="$6" color={C.text}>
+          <Text fontSize="$6" color={'$color12'}>
             {menuOpen ? '✕' : '☰'}
           </Text>
         </Button>
@@ -232,8 +214,8 @@ function Header() {
           padding="$4"
           gap="$3"
           borderTopWidth={1}
-          borderColor={C.border}
-          backgroundColor={C.surface}
+          borderColor={'$color5'}
+          backgroundColor={'$background'}
         >
           {[
             { label: 'Nasıl Çalışır?', id: 'nasil-calisir' },
@@ -244,7 +226,7 @@ function Header() {
             <Anchor
               key={item.id}
               href={`#${item.id}`}
-              color={C.text}
+              color={'$color12'}
               paddingVertical="$2"
               onPress={() => setMenuOpen(false)}
             >
@@ -268,51 +250,42 @@ function scrollTo(id: string) {
 
 function Hero() {
   return (
-    <YStack backgroundColor={C.hero} paddingVertical="$7">
+    <YStack backgroundColor={'$green2'} paddingVertical="$7">
       <PageContainer>
         <XStack flexWrap="wrap" alignItems="center" gap="$5">
           <YStack flex={1} minWidth={280} gap="$4">
             <XStack
               alignItems="center"
               alignSelf="flex-start"
-              backgroundColor={C.surface}
+              backgroundColor={'$background'}
               paddingHorizontal="$3"
               paddingVertical="$2"
               borderRadius="$10"
               gap="$2"
             >
               <Text>🌾</Text>
-              <Text color={C.text} fontWeight="800" fontSize="$2">
+              <Text color={'$color12'} fontWeight="800" fontSize="$2">
                 TOWNSHIP MARKET
               </Text>
             </XStack>
 
-            <H1 color={C.text} fontSize="$10" lineHeight={54}>
+            <H1 color={'$color12'} fontSize="$10" lineHeight={54}>
               Township için ihtiyacınız olan her şey!
             </H1>
 
-            <Paragraph color={C.text} fontSize="$5" lineHeight={28}>
+            <Paragraph color={'$color12'} fontSize="$5" lineHeight={28}>
               Township deneyiminizi kolaylaştırın. Basit adımlarla hesabınızı bağlayın ve
               ihtiyacınıza uygun seçenekleri keşfedin.
             </Paragraph>
 
             <XStack flexWrap="wrap" gap="$3">
               <PrimaryButton onPress={() => scrollTo('baglan')}>Hemen başlayın →</PrimaryButton>
-              <Button
-                size="$5"
-                backgroundColor={C.surface}
-                color={C.text}
-                borderWidth={1}
-                borderColor={C.border}
-                onPress={() => scrollTo('nasil-calisir')}
-              >
-                Adımları incele
-              </Button>
+              <BrandButton label="Adımları incele" tone="outline" size="$5" onPress={() => scrollTo('nasil-calisir')} />
             </XStack>
 
             <XStack flexWrap="wrap" gap="$3">
               {['Kolay kullanım', 'Adım adım anlatım', 'Destek'].map((item) => (
-                <Text key={item} color={C.text} fontWeight="600">
+                <Text key={item} color={'$color12'} fontWeight="600">
                   ✓ {item}
                 </Text>
               ))}
@@ -321,10 +294,10 @@ function Hero() {
           <YStack
             flex={1}
             minWidth={280}
-            backgroundColor={C.surface}
+            backgroundColor={'$background'}
             borderRadius="$5"
             borderWidth={1}
-            borderColor={C.border}
+            borderColor={'$color5'}
             padding="$2"
             overflow="hidden"
           >
@@ -386,10 +359,10 @@ function HowItWorks() {
 
         <XStack
           borderWidth={1}
-          borderColor={C.border}
+          borderColor={'$color5'}
           borderRadius="$5"
           overflow="hidden"
-          backgroundColor={C.surface}
+          backgroundColor={'$background'}
           flexWrap="wrap"
         >
           {items.map((item, index) => (
@@ -400,12 +373,12 @@ function HowItWorks() {
               padding="$4"
               gap="$3"
               borderRightWidth={index !== 2 ? 1 : 0}
-              borderColor={C.border}
+              borderColor={'$color5'}
             >
               <XStack justifyContent="space-between">
                 <Text
-                  backgroundColor={C.primary}
-                  color="white"
+                  backgroundColor={'$green9'}
+                  color="$color1"
                   borderRadius="$10"
                   paddingHorizontal="$3"
                   paddingVertical="$2"
@@ -415,8 +388,8 @@ function HowItWorks() {
                 </Text>
                 <Text fontSize="$7">{item.icon}</Text>
               </XStack>
-              <H3 color={C.text}>{item.title}</H3>
-              <Paragraph color={C.muted} lineHeight={23}>
+              <H3 color={'$color12'}>{item.title}</H3>
+              <Paragraph color={'$color10'} lineHeight={23}>
                 {item.description}
               </Paragraph>
             </YStack>
@@ -444,17 +417,17 @@ function StepCard({
     <Card
       flex={1}
       minWidth={260}
-      bordered
-      borderColor={C.border}
-      backgroundColor={C.surface}
+     
+      borderColor={'$color5'}
+      backgroundColor={'$background'}
       padding="$4"
       gap="$3"
       borderRadius="$5"
     >
       <XStack alignItems="center" gap="$3">
         <Text
-          backgroundColor={C.primary}
-          color={C.text}
+          backgroundColor={'$green9'}
+          color={'$color12'}
           borderRadius="$10"
           paddingHorizontal="$3"
           paddingVertical="$2"
@@ -462,18 +435,18 @@ function StepCard({
         >
           {number}
         </Text>
-        <H3 color={C.text} flex={1}>
+        <H3 color={'$color12'} flex={1}>
           {title}
         </H3>
       </XStack>
 
-      <Paragraph color={C.muted} lineHeight={24}>
+      <Paragraph color={'$color10'} lineHeight={24}>
         {description}
       </Paragraph>
 
       {image ? (
         <YStack gap="$2">
-          <Card backgroundColor={C.band} bordered borderColor={C.border} overflow="hidden">
+          <Card backgroundColor={'$color2'} borderColor={'$color5'} overflow="hidden">
             <img
               src={image}
               alt={caption || title}
@@ -485,13 +458,13 @@ function StepCard({
               }}
             />
           </Card>
-          <Text color={C.muted} fontSize="$2">
+          <Text color={'$color10'} fontSize="$2">
             {caption}
           </Text>
         </YStack>
       ) : (
-        <YStack backgroundColor={C.band} padding="$4" borderRadius="$4" alignItems="center">
-          <Text color={C.success} fontWeight="700">
+        <YStack backgroundColor={'$color2'} padding="$4" borderRadius="$4" alignItems="center">
+          <Text color={'$green10'} fontWeight="700">
             ✓ Bu adımda ekstra işlem yapmanıza gerek yok.
           </Text>
         </YStack>
@@ -508,25 +481,25 @@ function FAQSection() {
       {FAQS.map((faq, index) => (
         <Card
           key={faq.q}
-          bordered
-          borderColor={C.border}
-          backgroundColor={C.surface}
+         
+          borderColor={'$color5'}
+          backgroundColor={'$background'}
           padding="$3"
           borderRadius="$4"
         >
           <Button unstyled onPress={() => setActive(active === index ? null : index)}>
             <XStack alignItems="center" justifyContent="space-between" gap="$3">
-              <Text color={C.text} fontWeight="700" flex={1}>
+              <Text color={'$color12'} fontWeight="700" flex={1}>
                 {faq.q}
               </Text>
-              <Text color={C.primaryDark} fontSize="$6">
+              <Text color={'$green10'} fontSize="$6">
                 {active === index ? '−' : '+'}
               </Text>
             </XStack>
           </Button>
 
           {active === index && (
-            <Paragraph color={C.muted} marginTop="$3" lineHeight={24}>
+            <Paragraph color={'$color10'} marginTop="$3" lineHeight={24}>
               {faq.a}
             </Paragraph>
           )}
@@ -543,6 +516,7 @@ function ConnectionWizard() {
   const [file, setFile] = useState<File | null>(null)
   const [status, setStatus] = useState<UploadStatus>('idle')
   const fileRef = useRef<HTMLInputElement>(null)
+  const router = useRouter()
 
   const selectMethod = (value: Method) => {
     setMethod(value)
@@ -551,46 +525,61 @@ function ConnectionWizard() {
     setStatus('idle')
   }
 
-  const uploadFile = async () => {
-    if (!file || !platform) return
+  const connectFiles = async (selected: File) => {
+    if (!platform) return
+    if (!selected.name.toLowerCase().endsWith('.xml')) {
+      setStatus('error')
+      return
+    }
 
     setStatus('uploading')
 
     try {
-      const body = new FormData()
-      body.append('file', file)
-      body.append('platform', platform)
+      // Dosyayı önce tarayıcıda oku, ardından doğrulama isteği gönder.
+      const localRead = await readFileAsText(selected)
+      if (!localRead.content.trim()) {
+        throw new Error('Boş dosya')
+      }
 
-      // TODO: Backend endpoint adresini değiştir.
-      const response = await fetch('/api/township/connect', {
+      const body = new FormData()
+      body.append('files', selected)
+      body.append('platform', platform)
+      body.append('fileMeta', JSON.stringify({ name: localRead.name, size: localRead.size }))
+
+      const response = await fetch('/api/connect', {
         method: 'POST',
         body,
       })
-
-      if (!response.ok) {
-        throw new Error('Dosya doğrulanamadı.')
+      const data = await response.json()
+      if (!response.ok || !data?.ok) {
+        throw new Error(data?.error || 'Dosya doğrulanamadı.')
       }
 
+      saveSession(data.session)
       setStatus('success')
+      router.push('/store')
     } catch {
       setStatus('error')
     }
   }
 
+  const uploadFile = async () => {
+    if (!file) return
+    await connectFiles(file)
+  }
+
   const desktopConnect = async () => {
-    // TODO: Electron veya Tauri bridge entegrasyonu.
-    // Dosyayı uygulama içinden oku ve backend'e gönder.
-    // Yalnızca başarılı doğrulama sonucunda success göster.
-    setStatus('error')
+    // Masaüstü köprüsü olmadığından dosyayı kullanıcı seçtirerek aynı akışla devam ettir.
+    fileRef.current?.click()
   }
 
   return (
     <YStack
       id="baglan"
-      backgroundColor={C.band}
+      backgroundColor={'$color2'}
       borderTopWidth={1}
       borderBottomWidth={1}
-      borderColor={C.border}
+      borderColor={'$color5'}
       paddingVertical="$7"
       gap="$5"
     >
@@ -604,46 +593,42 @@ function ConnectionWizard() {
 
           {/* Hesap bağlantısı */}
           <Card
-            bordered
-            borderColor={C.border}
-            backgroundColor={C.surface}
+           
+            borderColor={'$color5'}
+            backgroundColor={'$background'}
             padding="$4"
             gap="$4"
             borderRadius="$5"
           >
-            <H3 color={C.text}>1. Telefonunuzdaki oyun bir hesaba bağlı mı?</H3>
+            <H3 color={'$color12'}>1. Telefonunuzdaki oyun bir hesaba bağlı mı?</H3>
 
-            <Paragraph color={C.muted}>
+            <Paragraph color={'$color10'}>
               Oyununuz daha önce bir sosyal medya hesabına bağlandıysa ilk işlemi tekrar yapmanıza
               gerek yok.
             </Paragraph>
 
             <XStack gap="$3" flexWrap="wrap">
-              <Button
+              <BrandButton
+                label="✓ Evet, bağlı"
+                tone={linked === true ? 'primary' : 'outline'}
                 flex={1}
                 minWidth={180}
-                backgroundColor={linked === true ? C.primary : C.band}
-                color={linked === true ? 'white' : C.text}
                 onPress={() => {
                   setLinked(true)
                   scrollTo('bilgisayar')
                 }}
-              >
-                ✓ Evet, bağlı
-              </Button>
+              />
 
-              <Button
+              <BrandButton
+                label="📱 Hayır, bağlı değil"
+                tone={linked === false ? 'primary' : 'outline'}
                 flex={1}
                 minWidth={180}
-                backgroundColor={linked === false ? C.primary : C.band}
-                color={linked === false ? 'white' : C.text}
                 onPress={() => {
                   setLinked(false)
                   scrollTo('telefon-adimlari')
                 }}
-              >
-                📱 Hayır, bağlı değil
-              </Button>
+              />
             </XStack>
           </Card>
 
@@ -668,16 +653,16 @@ function ConnectionWizard() {
               />
 
               <Card
-                backgroundColor="#FFF4D8"
-                borderColor={C.primary}
-                bordered
+                backgroundColor='$green2'
+                borderColor={'$green9'}
+               
                 padding="$4"
                 borderRadius="$4"
               >
-                <Text color={C.text} fontWeight="800">
+                <Text color={'$color12'} fontWeight="800">
                   ℹ️ Önemli
                 </Text>
-                <Paragraph color={C.text}>
+                <Paragraph color={'$color12'}>
                   Telefonunuzdaki oyunla bilgisayarınızdaki oyunu aynı sosyal medya hesabına
                   bağlamanız gerekiyor.
                 </Paragraph>
@@ -685,7 +670,7 @@ function ConnectionWizard() {
             </YStack>
           )}
 
-          <Separator borderColor={C.border} />
+          <Separator borderColor={'$color5'} />
 
           {/* Bilgisayar */}
           <YStack id="bilgisayar" gap="$4">
@@ -696,126 +681,120 @@ function ConnectionWizard() {
             />
 
             <Card
-              backgroundColor="#FFF4D8"
-              borderColor={C.primary}
-              bordered
+              backgroundColor='$green2'
+              borderColor={'$green9'}
+             
               padding="$4"
               gap="$3"
               borderRadius="$5"
             >
-              <H3 color={C.text}>⚠️ Yalnızca Windows ve macOS</H3>
-              <Paragraph color={C.text}>
+              <H3 color={'$color12'}>⚠️ Yalnızca Windows ve macOS</H3>
+              <Paragraph color={'$color12'}>
                 Bu işlem Android, iPhone veya tablet üzerinden yapılamaz. Windows veya macOS işletim
                 sistemine sahip bir bilgisayar kullanmanız gerekir.
               </Paragraph>
               <Anchor
                 href="https://playrix.com/games/township"
                 target="_blank"
-                color={C.primaryDark}
+                color={'$green10'}
                 fontWeight="800"
               >
                 Township resmi web sitesini ziyaret edin ↗
               </Anchor>
             </Card>
 
-            <H3 color={C.text}>Nasıl devam etmek istiyorsunuz?</H3>
+            <H3 color={'$color12'}>Nasıl devam etmek istiyorsunuz?</H3>
 
             <XStack flexWrap="wrap" gap="$3">
               <Card
                 flex={1}
                 minWidth={240}
-                bordered
-                borderColor={method === 'desktop' ? C.primary : C.border}
+               
+                borderColor={method === 'desktop' ? '$green9' : '$color5'}
                 borderWidth={method === 'desktop' ? 2 : 1}
-                backgroundColor={C.surface}
+                backgroundColor={'$background'}
                 padding="$4"
                 gap="$3"
               >
                 <Text fontSize="$8">💻</Text>
-                <H3 color={C.text}>Masaüstü uygulaması</H3>
-                <Paragraph color={C.muted}>
+                <H3 color={'$color12'}>Masaüstü uygulaması</H3>
+                <Paragraph color={'$color10'}>
                   Uygulamayı bilgisayarınıza kurduysanız dosyanız otomatik olarak okunabilir.
                 </Paragraph>
-                <Button
-                  backgroundColor={method === 'desktop' ? C.primary : C.band}
-                  color={method === 'desktop' ? 'white' : C.text}
+                <BrandButton
+                  label="Uygulamayı kullan →"
+                  tone={method === 'desktop' ? 'primary' : 'outline'}
                   onPress={() => selectMethod('desktop')}
-                >
-                  Uygulamayı kullan →
-                </Button>
+                />
               </Card>
 
               <Card
                 flex={1}
                 minWidth={240}
-                bordered
-                borderColor={method === 'browser' ? C.primary : C.border}
+               
+                borderColor={method === 'browser' ? '$green9' : '$color5'}
                 borderWidth={method === 'browser' ? 2 : 1}
-                backgroundColor={C.surface}
+                backgroundColor={'$background'}
                 padding="$4"
                 gap="$3"
               >
                 <Text fontSize="$8">🌐</Text>
-                <H3 color={C.text}>İnternet tarayıcısı</H3>
-                <Paragraph color={C.muted}>
+                <H3 color={'$color12'}>İnternet tarayıcısı</H3>
+                <Paragraph color={'$color10'}>
                   Uygulama kurmadan devam edin. Dosyanızı kendiniz seçin.
                 </Paragraph>
-                <Button
-                  backgroundColor={method === 'browser' ? C.primary : C.band}
-                  color={method === 'browser' ? 'white' : C.text}
+                <BrandButton
+                  label="Tarayıcıdan devam et →"
+                  tone={method === 'browser' ? 'primary' : 'outline'}
                   onPress={() => selectMethod('browser')}
-                >
-                  Tarayıcıdan devam et →
-                </Button>
+                />
               </Card>
             </XStack>
 
             {/* Platform ve dosya işlemi */}
             {method && (
               <Card
-                bordered
-                borderColor={C.border}
-                backgroundColor={C.surface}
+               
+                borderColor={'$color5'}
+                backgroundColor={'$background'}
                 padding="$4"
                 gap="$4"
                 borderRadius="$5"
               >
-                <H3 color={C.text}>İşletim sisteminizi seçin</H3>
+                <H3 color={'$color12'}>İşletim sisteminizi seçin</H3>
 
                 <XStack gap="$3">
                   {(['windows', 'macos'] as Platform[]).map((item) => (
-                    <Button
+                    <BrandButton
                       key={item}
+                      label={item === 'windows' ? '⊞ Windows' : ' macOS'}
+                      tone={platform === item ? 'primary' : 'outline'}
                       flex={1}
-                      backgroundColor={platform === item ? C.primary : C.band}
-                      color={platform === item ? 'white' : C.text}
                       onPress={() => {
                         setPlatform(item)
                         setFile(null)
                         setStatus('idle')
                       }}
-                    >
-                      {item === 'windows' ? '⊞ Windows' : ' macOS'}
-                    </Button>
+                    />
                   ))}
                 </XStack>
 
                 {platform && (
                   <YStack gap="$3">
-                    <Separator borderColor={C.border} />
+                    <Separator borderColor={'$color5'} />
 
-                    <H3 color={C.text}>Oyununuzu tamamen kapatın</H3>
-                    <Paragraph color={C.muted}>
+                    <H3 color={'$color12'}>Oyununuzu tamamen kapatın</H3>
+                    <Paragraph color={'$color10'}>
                       Devam etmeden önce bilgisayarınızdaki Township oyununu tamamen kapatın. Oyun
                       açıkken dosya okunmamalıdır.
                     </Paragraph>
 
-                    <Text color={C.text} fontWeight="800">
+                    <Text color={'$color12'} fontWeight="800">
                       {platform === 'macos' ? 'macOS dosya konumu' : 'Windows dosya konumu'}
                     </Text>
 
-                    <Card backgroundColor={C.band} padding="$3">
-                      <Text color={C.text} fontSize="$2">
+                    <Card backgroundColor={'$color2'} padding="$3">
+                      <Text color={'$color12'} fontSize="$2">
                         {platform === 'macos'
                           ? '~/Library/Containers/com.playrix.township-mac/Data/Documents/GameInfo.xml'
                           : '%LOCALAPPDATA%\\Packages\\Playrix.Township_...\\LocalState\\GameInfo.xml'}
@@ -824,15 +803,39 @@ function ConnectionWizard() {
 
                     {method === 'desktop' ? (
                       <YStack gap="$3">
-                        <Paragraph color={C.muted}>
+                        <Paragraph color={'$color10'}>
                           Masaüstü uygulaması, seçtiğiniz işletim sistemine göre GameInfo.xml
                           dosyasını bilgisayarınızdan otomatik olarak okumaya çalışır.
                         </Paragraph>
-                        <PrimaryButton onPress={desktopConnect}>Dosyamı otomatik bul</PrimaryButton>
+                        <input
+                          type="file"
+                          accept=".xml,application/xml,text/xml"
+                          style={{ display: 'none' }}
+                          onChange={(event) => {
+                            const selected = event.target.files?.[0]
+                            if (selected) {
+                              if (!selected.name.toLowerCase().endsWith('.xml')) {
+                                setStatus('error')
+                                return
+                              }
+                              setFile(selected)
+                              setStatus('idle')
+                            }
+                          }}
+                        />
+                        <PrimaryButton onPress={desktopConnect}>GameInfo.xml dosyasını seç</PrimaryButton>
+                        {file ? (
+                          <Text color={'$green10'} fontWeight="800">
+                            ✓ {file.name} seçildi · Dosyayı gönder ve devam et butonuna basın.
+                          </Text>
+                        ) : null}
+                        <PrimaryButton disabled={!file || status === 'uploading'} onPress={uploadFile}>
+                          {status === 'uploading' ? 'Dosyanız kontrol ediliyor...' : 'Dosyayı gönder ve devam et'}
+                        </PrimaryButton>
                       </YStack>
                     ) : (
                       <YStack gap="$3">
-                        <Paragraph color={C.muted}>
+                        <Paragraph color={'$color10'}>
                           Dosya seç butonuna basın. Bilgisayarınızın dosya seçme ekranı açılacak.
                           GameInfo.xml dosyasını bulup seçmeniz yeterli.
                         </Paragraph>
@@ -845,29 +848,29 @@ function ConnectionWizard() {
                           onChange={(event) => {
                             const selected = event.target.files?.[0]
                             if (selected) {
+                              if (!selected.name.toLowerCase().endsWith('.xml')) {
+                                setStatus('error')
+                                return
+                              }
                               setFile(selected)
                               setStatus('idle')
                             }
                           }}
                         />
 
-                        <Button
-                          backgroundColor={C.band}
-                          color={C.text}
-                          borderWidth={1}
-                          borderColor={C.border}
+                        <BrandButton
+                          label="📂 Dosya seç"
+                          tone="outline"
                           onPress={() => fileRef.current?.click()}
-                        >
-                          📂 Dosya seç
-                        </Button>
+                        />
 
                         {file && (
-                          <Card backgroundColor="#F0F7EE" padding="$3" gap="$2">
-                            <Text color={C.success} fontWeight="800">
+                          <Card backgroundColor='$green2' padding="$3" gap="$2">
+                            <Text color={'$green10'} fontWeight="800">
                               ✓ Dosya seçildi
                             </Text>
-                            <Text color={C.text}>{file.name}</Text>
-                            <Text color={C.muted} fontSize="$2">
+                            <Text color={'$color12'}>{file.name}</Text>
+                            <Text color={'$color10'} fontSize="$2">
                               {(file.size / 1024).toFixed(1)} KB
                             </Text>
                           </Card>
@@ -885,22 +888,22 @@ function ConnectionWizard() {
                     )}
 
                     {status === 'success' && (
-                      <Card backgroundColor="#F0F7EE" padding="$3">
-                        <Text color={C.success} fontWeight="800">
+                      <Card backgroundColor='$green2' padding="$3">
+                        <Text color={'$green10'} fontWeight="800">
                           ✓ Dosyanız başarıyla gönderildi.
                         </Text>
-                        <Paragraph color={C.text}>
+                        <Paragraph color={'$color12'}>
                           Bağlantınız doğrulandı. Bir sonraki aşamaya geçebilirsiniz.
                         </Paragraph>
                       </Card>
                     )}
 
                     {status === 'error' && (
-                      <Card backgroundColor="#FFF0EC" padding="$3">
-                        <Text color={C.danger} fontWeight="800">
+                      <Card backgroundColor='$red2' padding="$3">
+                        <Text color={'$red10'} fontWeight="800">
                           İşlem tamamlanamadı.
                         </Text>
-                        <Paragraph color={C.text}>
+                        <Paragraph color={'$color12'}>
                           Oyunun kapalı olduğunu ve doğru dosyayı seçtiğinizi kontrol edip tekrar
                           deneyin.
                         </Paragraph>
@@ -937,7 +940,7 @@ function TrustSection() {
           {items.map(([icon, text]) => (
             <XStack key={text} alignItems="center" gap="$3">
               <Text fontSize="$6">{icon}</Text>
-              <Paragraph color={C.text} flex={1}>
+              <Paragraph color={'$color12'} flex={1}>
                 {text}
               </Paragraph>
             </XStack>
@@ -948,36 +951,10 @@ function TrustSection() {
   )
 }
 
-function Footer() {
-  return (
-    <YStack backgroundColor={C.band} paddingVertical="$6">
-      <PageContainer>
-        <YStack alignItems="center" gap="$3">
-          <XStack items="center" gap="$2">
-            <img
-              src="/icons/logo.jpeg"
-              alt="Township Market"
-              style={{ width: 36, height: 36, borderRadius: 8, objectFit: 'cover' }}
-            />
-            <Text color={C.text} fontWeight="900" fontSize="$5">
-              TOWNSHIP MARKET
-            </Text>
-          </XStack>
-          <Paragraph color={C.muted} textAlign="center">
-            Yardıma ihtiyacınız mı var? Destek ekibimizle iletişime geçin.
-          </Paragraph>
-          <Text color={C.muted} fontSize="$2">
-            © {new Date().getFullYear()} Township Market
-          </Text>
-        </YStack>
-      </PageContainer>
-    </YStack>
-  )
-}
 
 export function LandingPage() {
   return (
-    <YStack flex={1} backgroundColor={C.background}>
+    <YStack flex={1} backgroundColor={'$background'}>
       <Header />
       <Hero />
       <HowItWorks />
@@ -995,7 +972,7 @@ export function LandingPage() {
         </YStack>
       </PageContainer>
 
-      <Footer />
+      <SiteFooter />
     </YStack>
   )
 }

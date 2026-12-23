@@ -377,7 +377,7 @@ export function ConnectScreen({ onConnected }: Props) {
 
             <XStack justify="center">
               <Anchor href="https://township.example" target="_blank" rel="noreferrer" color="$color10" fontSize={12}>
-                Güvenli bağlantı · Township Kasaba Pazarı
+                Güvenli bağlantı · Township Township Market
               </Anchor>
             </XStack>
           </YStack>
