@@ -1,7 +1,7 @@
 export const COMPANY = {
   name: 'Township Market',
   legalName: 'Township Market Dijital Hizmetler',
-  email: 'destek@townshipmarket.com',
+  email: 'townshipmarket@hotmail.com',
   phone: '+90 (216) 555 00 42',
   address: 'Caferağa Mah. Moda Cad. No: 27/4 Kadıköy / İstanbul',
   city: 'İstanbul',
@@ -48,13 +48,13 @@ export const DISTANCE_SALES_SECTIONS: LegalSection[] = [
   {
     title: '2. Konu',
     body: [
-      'Sözleşmenin konusu, Alıcı\'nın Satıcı\'ya ait web sitesi üzerinden elektronik ortamda sipariş verdiği dijital içeriğin satışı ve teslimi ile tarafların hak ve yükümlülüklerinin belirlenmesidir.',
+      "Sözleşmenin konusu, Alıcı'nın Satıcı'ya ait web sitesi üzerinden elektronik ortamda sipariş verdiği dijital içeriğin satışı ve teslimi ile tarafların hak ve yükümlülüklerinin belirlenmesidir.",
     ],
   },
   {
     title: '3. Ürün ve Ödeme Bilgileri',
     body: [
-      'Ürün türü, miktarı, satış bedeli ve toplam ödeme tutarı sipariş/ödeme adımında Alıcı\'ya gösterildiği şekliyle geçerlidir.',
+      "Ürün türü, miktarı, satış bedeli ve toplam ödeme tutarı sipariş/ödeme adımında Alıcı'ya gösterildiği şekliyle geçerlidir.",
       'Ödeme, site üzerinde sunulan güvenli ödeme altyapısı üzerinden alınır. Kart bilgileri Satıcı tarafından saklanmaz.',
     ],
   },
@@ -62,7 +62,7 @@ export const DISTANCE_SALES_SECTIONS: LegalSection[] = [
     title: '4. Teslimat',
     body: [
       'Dijital ürünler, ödemenin başarılı şekilde onaylanmasının ardından Alıcı tarafından belirtilen/bağlanan hesaba elektronik ortamda tanımlanır.',
-      'Teslimatın gerçekleştirilebilmesi için Alıcı\'nın doğru hesap bilgisi sağlaması gerekmektedir.',
+      "Teslimatın gerçekleştirilebilmesi için Alıcı'nın doğru hesap bilgisi sağlaması gerekmektedir.",
     ],
   },
   {
@@ -74,7 +74,7 @@ export const DISTANCE_SALES_SECTIONS: LegalSection[] = [
   {
     title: '6. Uyuşmazlıkların Çözümü',
     body: [
-      'İşbu Sözleşme\'den doğabilecek uyuşmazlıklarda, Türkiye Cumhuriyeti mevzuatı uygulanır. Yetkili merciler, ilgili mevzuatta belirlenen tüketici hakem heyetleri ve tüketici mahkemeleridir.',
+      "İşbu Sözleşme'den doğabilecek uyuşmazlıklarda, Türkiye Cumhuriyeti mevzuatı uygulanır. Yetkili merciler, ilgili mevzuatta belirlenen tüketici hakem heyetleri ve tüketici mahkemeleridir.",
     ],
   },
 ]

@@ -12,7 +12,8 @@ import {
   XStack,
   YStack,
 } from '@my/ui'
-import { CheckCircle2, Copy, Store } from '@tamagui/lucide-icons'
+import { CheckCircle2, Copy, Download, Store } from '@tamagui/lucide-icons'
+import { saveUpdatedXml } from '../../lib/backend-api'
 import {
   clearCompletedOrder,
   clearPendingOrder,
@@ -29,6 +30,7 @@ type Props = {
 export function SuccessScreen({ onBackToStore }: Props) {
   const [order, setOrder] = useState<CompletedOrder | null>(null)
   const [copied, setCopied] = useState(false)
+  const [downloadError, setDownloadError] = useState<string | null>(null)
 
   useEffect(() => {
     setOrder(loadCompletedOrder())
@@ -49,6 +51,16 @@ export function SuccessScreen({ onBackToStore }: Props) {
   const handleBack = () => {
     clearCompletedOrder()
     onBackToStore()
+  }
+
+  const handleDownloadXml = async () => {
+    if (!order?.targetGameFileId) return
+    setDownloadError(null)
+    try {
+      await saveUpdatedXml(order.targetGameFileId)
+    } catch {
+      setDownloadError('XML indirilemedi. Lütfen tekrar deneyin.')
+    }
   }
 
   if (!order) {
@@ -141,6 +153,21 @@ export function SuccessScreen({ onBackToStore }: Props) {
                 <Info label="ÖDEME YÖNTEMİ" value={`${order.cardBrand} •••• ${order.cardLast4}`} />
                 <Info label="ÖDENEN TUTAR" value={formatPrice(order.total)} valueColor="$green10" big />
               </XStack>
+              {order.downloadUrl && order.targetGameFileId ? (
+                <YStack gap="$2" items="center">
+                  <Button
+                    size="$5"
+                    bg="$green9"
+                    borderRadius="$10"
+                    icon={<Download size={18} color="white" />}
+                    onPress={handleDownloadXml}
+                    minWidth={260}
+                  >
+                    <Text color="white" fontWeight="700">Güncel GameInfo.xml İndir</Text>
+                  </Button>
+                  {downloadError ? <Text fontSize={12} color="$red10">{downloadError}</Text> : null}
+                </YStack>
+              ) : null}
             </YStack>
 
             <XStack gap="$3" flexWrap="wrap" justify="center" width="100%">

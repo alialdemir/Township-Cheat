@@ -767,9 +767,7 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
             </YStack>
           ))}
 
-          <YStack pb={120}>
             <SiteFooter />
-          </YStack>
         </YStack>
       </ScrollView>
 

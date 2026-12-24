@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { isBackendEnabled, loginWithGameFile } from '../../lib/backend-api'
 import { readFileAsText, saveSession } from '../../lib/catalog'
 import {
   Anchor,
@@ -91,7 +92,7 @@ function SectionTitle({
           {eyebrow}
         </Text>
       )}
-      <H2 color={'$color12'} textAlign="center" fontSize="$8">
+      <H2 color={'$color12'} textAlign="center" fontSize="$10">
         {title}
       </H2>
       {description && (
@@ -535,7 +536,22 @@ function ConnectionWizard() {
     setStatus('uploading')
 
     try {
-      // Dosyayı önce tarayıcıda oku, ardından doğrulama isteği gönder.
+      if (isBackendEnabled()) {
+        // Gerçek backend: XML yükleyerek JWT + sahiplik doğrulaması yapılır.
+        const session = await loginWithGameFile(selected)
+        saveSession({
+          townTag: session.user.cityId,
+          townName: session.user.townName,
+          level: 1,
+          fileNames: [selected.name],
+          connectedAt: new Date().toISOString(),
+        })
+        setStatus('success')
+        router.push('/store')
+        return
+      }
+
+      // Demo modu: dosyayı önce tarayıcıda oku, ardından doğrulama isteği gönder.
       const localRead = await readFileAsText(selected)
       if (!localRead.content.trim()) {
         throw new Error('Boş dosya')
