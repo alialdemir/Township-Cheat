@@ -63,15 +63,15 @@ const PHONE_STEPS = [
   {
     title: 'Oyunun ayarlarını açın',
     description:
-      'Telefonunuzda Township oyununu açın. Ekranın sol üst köşesindeki ayarlar simgesine dokunun.',
-    image: '/images/image_1.png',
+      'Telefonunuzda Township oyununu açın. Ekranın sağ üst köşesindeki menü simgesine basın daha sonra ayarlar simgesine dokunun.',
+    image: '/icons/settings.png',
     caption: 'Görsel 1: Township ayarlar ekranı',
   },
   {
     title: 'İlerlemenizi kaydedin',
     description:
-      'İlerlemenizi Kaydet butonuna basın. Oyununuzu hangi sosyal medya hesabına bağlamak istiyorsanız onu seçin ve bağlantıyı tamamlayın.',
-    image: '/images/image_2.png',
+      'Ardından İlerlemenizi Kaydet butonuna basın. Oyununuzu hangi sosyal medya hesabına bağlamak istiyorsanız onu seçin ve bağlantıyı tamamlayın.\n\n\n',
+    image: '/icons/save-process.png',
     caption: 'Görsel 2: İlerlemenizi Kaydet ekranı',
   },
 ]
@@ -329,21 +329,6 @@ function Hero() {
       <PageContainer>
         <XStack flexWrap="wrap" alignItems="center" gap="$5">
           <YStack flex={1} minWidth={280} gap="$4">
-            <XStack
-              alignItems="center"
-              alignSelf="flex-start"
-              backgroundColor={'$background'}
-              paddingHorizontal="$3"
-              paddingVertical="$2"
-              borderRadius="$10"
-              gap="$2"
-            >
-              <Text>🌾</Text>
-              <Text color={'$color12'} fontWeight="800" fontSize="$2">
-                TOWNSHIP MARKET
-              </Text>
-            </XStack>
-
             <H1 color={'$color12'} fontSize="$10" lineHeight={54}>
               Township için ihtiyacınız olan her şey!
             </H1>
@@ -363,13 +348,14 @@ function Hero() {
               />
             </XStack>
             <Text color={'$color10'} fontSize="$2">
-              Dosyayı biliyorsan seç, doğrulanınca mağazaya geçersin. İlk kez yapacaksan aşağıdaki adımları izle.
+              Dosyayı biliyorsan seç, doğrulanınca mağazaya geçersin. İlk kez yapacaksan aşağıdaki
+              adımları izle.
             </Text>
 
             <XStack flexWrap="wrap" gap="$3">
               {['Kolay kullanım', 'Adım adım anlatım', 'Destek'].map((item) => (
                 <Text key={item} color={'$color12'} fontWeight="600">
-                  ✓ {item}
+                  <Text color="$green9">✓</Text> {item}
                 </Text>
               ))}
             </XStack>
@@ -500,7 +486,6 @@ function StepCard({
     <Card
       flex={1}
       minWidth={260}
-     
       borderColor={'$color5'}
       backgroundColor={'$background'}
       padding="$4"
@@ -541,17 +526,11 @@ function StepCard({
               }}
             />
           </Card>
-          <Text color={'$color10'} fontSize="$2">
+          <Text color={'$color10'} fontSize="$2" textAlign="center">
             {caption}
           </Text>
         </YStack>
-      ) : (
-        <YStack backgroundColor={'$color2'} padding="$4" borderRadius="$4" alignItems="center">
-          <Text color={'$green10'} fontWeight="700">
-            ✓ Bu adımda ekstra işlem yapmanıza gerek yok.
-          </Text>
-        </YStack>
-      )}
+      ) : null}
     </Card>
   )
 }
@@ -564,7 +543,6 @@ function FAQSection() {
       {FAQS.map((faq, index) => (
         <Card
           key={faq.q}
-         
           borderColor={'$color5'}
           backgroundColor={'$background'}
           padding="$3"
@@ -691,7 +669,6 @@ function ConnectionWizard() {
 
           {/* Hesap bağlantısı */}
           <Card
-           
             borderColor={'$color5'}
             backgroundColor={'$background'}
             padding="$4"
@@ -751,9 +728,8 @@ function ConnectionWizard() {
               />
 
               <Card
-                backgroundColor='$green2'
+                backgroundColor="$green2"
                 borderColor={'$green9'}
-               
                 padding="$4"
                 borderRadius="$4"
               >
@@ -779,9 +755,8 @@ function ConnectionWizard() {
             />
 
             <Card
-              backgroundColor='$green2'
+              backgroundColor="$green2"
               borderColor={'$green9'}
-             
               padding="$4"
               gap="$3"
               borderRadius="$5"
@@ -789,7 +764,8 @@ function ConnectionWizard() {
               <H3 color={'$color12'}>⚠️ Yalnızca Windows ve macOS</H3>
               <Paragraph color={'$color12'}>
                 Bu işlem Android, iPhone veya tablet üzerinden yapılamaz. Windows veya macOS işletim
-                sistemine sahip bir bilgisayar kullanmanız gerekir.
+                sistemine sahip bir bilgisayar kullanmanız gerekir. Sadece resmi siteyi kullanın
+                başka siteden indirmeyin.
               </Paragraph>
               <Anchor
                 href="https://playrix.com/games/township"
@@ -807,7 +783,6 @@ function ConnectionWizard() {
               <Card
                 flex={1}
                 minWidth={240}
-               
                 borderColor={method === 'desktop' ? '$green9' : '$color5'}
                 borderWidth={method === 'desktop' ? 2 : 1}
                 backgroundColor={'$background'}
@@ -829,7 +804,6 @@ function ConnectionWizard() {
               <Card
                 flex={1}
                 minWidth={240}
-               
                 borderColor={method === 'browser' ? '$green9' : '$color5'}
                 borderWidth={method === 'browser' ? 2 : 1}
                 backgroundColor={'$background'}
@@ -852,7 +826,6 @@ function ConnectionWizard() {
             {/* Platform ve dosya işlemi */}
             {method && (
               <Card
-               
                 borderColor={'$color5'}
                 backgroundColor={'$background'}
                 padding="$4"
@@ -921,7 +894,9 @@ function ConnectionWizard() {
                           }}
                         />
                         <PrimaryButton disabled={status === 'uploading'} onPress={desktopConnect}>
-                          {status === 'uploading' ? 'Dosyanız kontrol ediliyor...' : 'GameInfo.xml dosyasını seç'}
+                          {status === 'uploading'
+                            ? 'Dosyanız kontrol ediliyor...'
+                            : 'GameInfo.xml dosyasını seç'}
                         </PrimaryButton>
                       </YStack>
                     ) : (
@@ -949,7 +924,9 @@ function ConnectionWizard() {
                         />
 
                         <BrandButton
-                          label={status === 'uploading' ? 'Dosyanız kontrol ediliyor...' : '📂 Dosya seç'}
+                          label={
+                            status === 'uploading' ? 'Dosyanız kontrol ediliyor...' : '📂 Dosya seç'
+                          }
                           tone="outline"
                           onPress={() => fileRef.current?.click()}
                         />
@@ -957,7 +934,7 @@ function ConnectionWizard() {
                     )}
 
                     {status === 'success' && (
-                      <Card backgroundColor='$green2' padding="$3">
+                      <Card backgroundColor="$green2" padding="$3">
                         <Text color={'$green10'} fontWeight="800">
                           ✓ Dosyanız başarıyla gönderildi.
                         </Text>
@@ -968,7 +945,7 @@ function ConnectionWizard() {
                     )}
 
                     {status === 'error' && (
-                      <Card backgroundColor='$red2' padding="$3">
+                      <Card backgroundColor="$red2" padding="$3">
                         <Text color={'$red10'} fontWeight="800">
                           İşlem tamamlanamadı.
                         </Text>
@@ -1019,7 +996,6 @@ function TrustSection() {
     </PageContainer>
   )
 }
-
 
 export function LandingPage() {
   return (
