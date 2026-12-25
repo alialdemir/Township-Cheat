@@ -1,6 +1,5 @@
 'use client'
 
-import React from 'react'
 import { Button, Text, type ButtonProps } from 'tamagui'
 
 type Props = ButtonProps & {

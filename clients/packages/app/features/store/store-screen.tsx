@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { SiteFooter } from '../site-footer'
 import {
+  BrandButton,
   Button,
   H2,
   H3,
@@ -14,7 +15,7 @@ import {
   XStack,
   YStack,
 } from '@my/ui'
-import { BrandButton, BrandLogo } from '@my/ui'
+
 import {
   ArrowRight,
   Banknote,
@@ -294,7 +295,7 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
         justify="center"
         bg="$background"
         gap="$3"
-        px="$4"
+        px="$2"
       >
         <Text color="$red10" fontWeight="700">
           Bir sorun oluştu
@@ -332,7 +333,10 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
             flexDirection="column"
             $sm={{ flexDirection: 'row' }}
           >
-            <XStack cursor="pointer" onPress={() => (window.location.href = loadSession() ? '/store' : '/landing')}>
+            <XStack
+              cursor="pointer"
+              onPress={() => (window.location.href = loadSession() ? '/store' : '/landing')}
+            >
               <BrandLogo size={36} showText name={brandName} subtitle={undefined} />
             </XStack>
 
