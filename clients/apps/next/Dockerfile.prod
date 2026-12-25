@@ -1,0 +1,97 @@
+# ─────────────────────────────────────────────
+# Stage 1: base
+# ─────────────────────────────────────────────
+FROM node:20-alpine AS base
+
+RUN apk add --no-cache libc6-compat
+RUN npm install -g turbo@^2
+RUN corepack enable && corepack prepare yarn@4.5.0 --activate
+WORKDIR /app
+
+# ─────────────────────────────────────────────
+# Stage 2: pruner
+# ─────────────────────────────────────────────
+FROM base AS pruner
+
+# Build context, monorepo kokudur (src/clients): yarn.lock, .yarnrc.yml ve
+# turbo.json dahil her sey buradan gelir.
+COPY . .
+
+# Yarn 4 lockfile'ini split et (kombine entry'ler turbo parser'ı ile uyumsuz)
+# Birden cok descriptor ayni satirda: \"desc1, desc2, ...descN\":
+COPY scripts/split-yarn-lock.mjs /tmp/split-yarn-lock.mjs
+RUN node /tmp/split-yarn-lock.mjs /app/yarn.lock /app/yarn.lock
+
+RUN turbo prune next-app --docker
+
+# ─────────────────────────────────────────────
+# Stage 3: installer
+# ─────────────────────────────────────────────
+FROM base AS installer
+
+WORKDIR /app
+
+# Pruner outputundaki lockfile, json/ (package.json) ve full/ (source)
+COPY --from=pruner /app/out/yarn.lock ./yarn.lock
+COPY --from=pruner /app/out/json/ .
+COPY --from=pruner /app/out/full/ .
+
+# Yarn 4 ile install (postinstall'daki yarn check-tamagui icin)
+RUN --mount=type=cache,target=/root/.yarn/berry/cache,id=yarn-berry-cache \
+    yarn install
+
+# The image carries no API URL: the browser gets it at runtime from the
+# window.__ENV__ script the root layout renders out of the pod's own env
+# (API_URL / CLIENT_ID, see kubernetes/frontend/configmap.yaml). Nothing here
+# may be a NEXT_PUBLIC_* value -- Next.js would freeze it into the bundle.
+ARG FRONTEND_VERSION=0.0.0-dev
+ENV FRONTEND_VERSION=${FRONTEND_VERSION}
+ENV TAMAGUI_TARGET=web
+ENV IGNORE_TS_CONFIG_PATHS=true
+ENV TAMAGUI_DISABLE_WARN_DYNAMIC_LOAD=1
+ENV TAMAGUI_ENVIRONMENT=client
+ENV NODE_ENV=production
+
+# Guvenlik agi: context'e sizmis .env dosyalari varsa build oncesi temizle
+RUN find . -name '.env' -not -path './node_modules/*' -delete || true
+
+# yarn.lock turbo parser'ı ile uyumsuz (kombine entry'ler), bu yuzden
+# turbo yerine yarn workspaces foreach ile build et
+# Not: --topological-dev kullanilamiyor (circular dep var)
+RUN yarn workspaces foreach --all --exclude next-app run build
+RUN yarn workspace next-app run build
+
+# Standalone ciktisinin yerini build sirasinda dogrula. Yol kayarsa hata
+# burada cikar; pod'da MODULE_NOT_FOUND ile ogrenmeyiz.
+RUN test -f /app/apps/next/.next/standalone/apps/next/server.js \
+    || (echo "HATA: server.js beklenen yolda degil. Standalone agaci:" \
+    && find /app/apps/next/.next/standalone -name server.js && exit 1)
+
+# ─────────────────────────────────────────────
+# Stage 4: runner
+# ─────────────────────────────────────────────
+FROM node:20-alpine AS runner
+
+WORKDIR /app
+
+ARG FRONTEND_VERSION=0.0.0-dev
+ENV FRONTEND_VERSION=${FRONTEND_VERSION}
+ENV NODE_ENV=production
+ENV TAMAGUI_TARGET=web
+
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
+
+COPY --from=installer --chown=nextjs:nodejs /app/apps/next/.next/standalone ./
+COPY --from=installer --chown=nextjs:nodejs /app/apps/next/.next/static ./apps/next/.next/static
+COPY --from=installer --chown=nextjs:nodejs /app/apps/next/public ./apps/next/public
+COPY --from=installer --chown=nextjs:nodejs /app/apps/next/html-cache-proxy.js ./apps/next/html-cache-proxy.js
+
+USER nextjs
+
+EXPOSE 3001
+
+ENV PORT=3001
+ENV HOSTNAME="0.0.0.0"
+
+CMD ["node", "apps/next/html-cache-proxy.js"]
