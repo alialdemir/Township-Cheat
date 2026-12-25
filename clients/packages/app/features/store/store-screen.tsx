@@ -50,22 +50,6 @@ import {
   type SessionInfo,
 } from '../../lib/catalog'
 
-const iconByName: Record<string, any> = {
-  Coins,
-  Banknote,
-  Users,
-  Star,
-  Sparkles,
-  Gift,
-  coins: Coins,
-  banknote: Banknote,
-  users: Users,
-  star: Star,
-  sparkles: Sparkles,
-  gift: Gift,
-}
-
-// Tüm renkler themes.ts'ten gelir.
 const tone = {
   bg: '$accent3',
   bgSoft: '$accent2',
@@ -129,7 +113,6 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
 
   const isAll = activeCategoryId === 'all'
 
-  // Het filter "Tümü" veya seçili kategori; özet/özel miktar için daima bir kategori referansı tutulur.
   const activeCategory = useMemo(() => {
     if (!catalog || catalog.categories.length === 0) return null
     return catalog.categories.find((c) => c.id === activeCategoryId) ?? catalog.categories[0]
@@ -405,7 +388,7 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
             justify="space-between"
             flexWrap="wrap"
           >
-            <XStack items="center" gap="$2.5" flex={1}>
+            <XStack items="center" gap="$2.5">
               <YStack
                 width={32}
                 height={32}
@@ -428,7 +411,7 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
             </XStack>
 
             <XStack gap="$2" flexWrap="wrap">
-              {catalog.giftActions.map((gift) =>  (
+              {catalog.giftActions.map((gift) => (
                 <XStack>
                   <BrandButton
                     key={gift.id}
