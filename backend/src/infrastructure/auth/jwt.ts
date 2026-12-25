@@ -6,6 +6,7 @@ export interface AuthTokenPayload {
   sub: string;
   cityId: string;
   gameId: string;
+  clanId?: string | null;
 }
 
 export class JwtService {

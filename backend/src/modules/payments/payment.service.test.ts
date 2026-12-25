@@ -87,7 +87,7 @@ function setup(gateway: PaymentGateway, xmlProcessor?: XmlUpdateProcessor) {
     }),
   };
   const service = new OrderPaymentService(
-    payments, transactions, catalog, gameFiles, gateway, processor,
+    payments, transactions, catalog, gameFiles, gateway, processor, null, null,
   );
   const input = {
     userId: 'user-1',

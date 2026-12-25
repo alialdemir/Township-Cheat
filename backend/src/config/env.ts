@@ -8,6 +8,7 @@ export interface Env {
   jwtSecret: string;
   jwtExpiresIn: string;
   catalogUrl: string;
+  adminApiKey: string | null;
   langueEdu: {
     baseUrl: string;
     username: string;
@@ -42,6 +43,7 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
     jwtSecret: required('JWT_SECRET', source.JWT_SECRET),
     jwtExpiresIn: source.JWT_EXPIRES_IN?.trim() || '7d',
     catalogUrl: required('CATALOG_URL', source.CATALOG_URL),
+    adminApiKey: source.ADMIN_API_KEY?.trim() || null,
     langueEdu: {
       baseUrl: (source.LANGUEEDU_API_BASE_URL?.trim() || 'https://api.langueedu.com').replace(/\/$/, ''),
       username: required('LANGUEEDU_USERNAME', source.LANGUEEDU_USERNAME),

@@ -9,11 +9,14 @@ import type { TransactionRepository } from '../transactions/transaction.types.js
 import type { PaymentGateway } from './payment-gateway.js';
 import type { OrderStatus, PaymentRecord, PaymentRepository } from './payment.types.js';
 import { assertCatalogPlanCodes, resolvePlanCode } from './plan-code.map.js';
+import type { AppliedCampaign, CampaignService } from '../campaigns/campaign.types.js';
+import type { UserRepository } from '../users/user.types.js';
 
 export interface InitiatePaymentInput {
   userId: string;
   cityId: string;
   gameId: string;
+  clanId?: string | null;
   packageId: string;
   gameFileId: string;
   /** Opaque token from hosted tokenization; raw card numbers/CVC are rejected at the route. */
@@ -28,12 +31,17 @@ export interface PublicPayment {
   categoryId: string;
   amount: number;
   price: number;
+  finalPrice: number;
   currency: string | null;
   gameFileId: string;
   targetGameFileId: string | null;
   downloadUrl: string | null;
   providerReference: string | null;
   failureReason: string | null;
+  campaignId: string | null;
+  campaignName: string | null;
+  discountRate: number | null;
+  discountAmount: number | null;
   currencyBefore?: CurrencyState;
   currencyAfter?: CurrencyState;
   createdAt: Date;
@@ -57,12 +65,17 @@ export function toPublicPayment(record: PaymentRecord, extras: PaymentDtoExtras 
     categoryId: record.categoryId,
     amount: record.amount,
     price: record.price,
+    finalPrice: record.finalPrice ?? record.price,
     currency: record.currency,
     gameFileId: record.gameFileId,
     targetGameFileId,
     downloadUrl: extras.downloadUrl ?? (targetGameFileId ? `/api/game-files/${targetGameFileId}/download` : null),
     providerReference: record.providerReference,
     failureReason: record.failureReason,
+    campaignId: record.campaignId ?? null,
+    campaignName: record.campaignName ?? null,
+    discountRate: record.discountRate ?? null,
+    discountAmount: record.discountAmount ?? null,
     ...(extras.currencyBefore ? { currencyBefore: extras.currencyBefore } : {}),
     ...(extras.currencyAfter ? { currencyAfter: extras.currencyAfter } : {}),
     createdAt: record.createdAt,
@@ -109,6 +122,8 @@ export class OrderPaymentService implements PaymentService {
     private readonly gameFiles: GameFileService,
     private readonly gateway: PaymentGateway,
     private readonly xmlProcessor: XmlUpdateProcessor,
+    private readonly campaigns: CampaignService | null = null,
+    private readonly users: Pick<UserRepository, 'findById'> | null = null,
     private readonly now: () => Date = () => new Date(),
   ) {}
 
@@ -164,6 +179,21 @@ export class OrderPaymentService implements PaymentService {
     const timestamp = new Date(this.now());
     const paymentId = randomUUID();
     const transactionId = randomUUID();
+
+    // Discount is resolved and reserved server-side before charging.
+    const clanId = input.clanId ?? (this.users ? (await this.users.findById(input.userId))?.clanId ?? null : null);
+    const appliedCampaign = this.campaigns
+      ? await this.campaigns.reserveForPayment({
+          userId: input.userId,
+          clanId,
+          paymentId,
+          transactionId,
+          originalPrice: purchase.price,
+          now: timestamp,
+        })
+      : null;
+    const finalPrice = appliedCampaign?.finalPrice ?? purchase.price;
+
     const record: PaymentRecord = {
       paymentId,
       transactionId,
@@ -174,54 +204,93 @@ export class OrderPaymentService implements PaymentService {
       planCode,
       amount: purchase.totalAmount,
       price: purchase.price,
+      finalPrice,
       currency: null,
       idempotencyKey,
       status: 'PENDING',
       providerReference: null,
       failureReason: null,
+      campaignId: appliedCampaign?.campaignId ?? null,
+      campaignName: appliedCampaign?.name ?? null,
+      discountRate: appliedCampaign?.discountRate ?? null,
+      discountAmount: appliedCampaign?.discountAmount ?? null,
       createdAt: timestamp,
       updatedAt: timestamp,
     };
 
-    await this.payments.insert(record);
-    await this.transactions.insert({
-      transactionId,
-      paymentId,
-      userId: input.userId,
-      gameFileId: input.gameFileId,
-      targetGameFileId: null,
-      status: 'PENDING',
-      steps: [{ status: 'PENDING', at: timestamp }],
-      createdAt: timestamp,
-      updatedAt: timestamp,
-    });
+    let reservationFinalized = false;
+    try {
+      await this.payments.insert(record);
+      await this.transactions.insert({
+        transactionId,
+        paymentId,
+        userId: input.userId,
+        gameFileId: input.gameFileId,
+        targetGameFileId: null,
+        status: 'PENDING',
+        steps: [{ status: 'PENDING', at: timestamp }],
+        createdAt: timestamp,
+        updatedAt: timestamp,
+      });
 
-    await this.setStatus(record, 'PAYMENT_PROCESSING');
+      await this.setStatus(record, 'PAYMENT_PROCESSING');
 
-    // 4. Charge via backend-managed LangueEdu client; success is verified backend-side.
-    const result = await this.gateway.charge({
-      planCode,
-      idempotencyKey,
-      ...(input.paymentToken ? { paymentToken: input.paymentToken } : {}),
-    });
+      // 4. Charge via backend-managed LangueEdu client; success is verified backend-side.
+      const result = await this.gateway.charge({
+        planCode,
+        idempotencyKey,
+        ...(input.paymentToken ? { paymentToken: input.paymentToken } : {}),
+        ...(finalPrice !== purchase.price ? { amount: finalPrice } : {}),
+      });
 
-    if (!result.succeeded) {
-      await this.setStatus(record, 'FAILED', { failureReason: result.reason });
-      return toPublicPayment({ ...record, status: 'FAILED', failureReason: result.reason });
+      if (!result.succeeded) {
+        await this.setStatus(record, 'FAILED', { failureReason: result.reason });
+        if (appliedCampaign && this.campaigns) {
+          await this.campaigns.releaseReservation({
+            campaignId: appliedCampaign.campaignId,
+            userId: input.userId,
+            paymentId,
+          });
+        }
+        return toPublicPayment({ ...record, status: 'FAILED', failureReason: result.reason });
+      }
+
+      // Discount is consumed only after successful payment.
+      if (appliedCampaign && this.campaigns) {
+        await this.campaigns.finalizeReservation({
+          campaignId: appliedCampaign.campaignId,
+          userId: input.userId,
+          paymentId,
+        });
+        reservationFinalized = true;
+      }
+
+      // 5. Payment succeeded; now run the 12-step XML update chain (madde 8).
+      await this.setStatus(record, 'PAYMENT_SUCCEEDED', {
+        providerReference: result.providerReference,
+      });
+      const paidRecord: PaymentRecord = {
+        ...record,
+        status: 'PAYMENT_SUCCEEDED',
+        providerReference: result.providerReference,
+      };
+      const outcome = await this.runXmlUpdate(paidRecord, purchase, gameFile);
+      const latest = (await this.payments.findById(record.paymentId)) ?? paidRecord;
+      return toPublicPayment(latest, extrasFromOutcome(outcome));
+    } catch (err) {
+      if (appliedCampaign && this.campaigns && !reservationFinalized) {
+        try {
+          await this.campaigns.releaseReservation({
+            campaignId: appliedCampaign.campaignId,
+            userId: input.userId,
+            paymentId,
+          });
+        } catch {
+          // best-effort compensation; reservation can be reconciled manually
+        }
+      }
+      throw err;
     }
-
-    // 5. Payment succeeded; now run the 12-step XML update chain (madde 8).
-    await this.setStatus(record, 'PAYMENT_SUCCEEDED', {
-      providerReference: result.providerReference,
-    });
-    const paidRecord: PaymentRecord = {
-      ...record,
-      status: 'PAYMENT_SUCCEEDED',
-      providerReference: result.providerReference,
-    };
-    const outcome = await this.runXmlUpdate(paidRecord, purchase, gameFile);
-    const latest = (await this.payments.findById(record.paymentId)) ?? paidRecord;
-    return toPublicPayment(latest, extrasFromOutcome(outcome));
   }
 
   async getOwned(paymentId: string, userId: string): Promise<PublicPayment> {

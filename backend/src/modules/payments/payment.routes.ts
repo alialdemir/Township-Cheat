@@ -52,6 +52,7 @@ export function createPaymentRoutes(payments: PaymentService, requireAuth: Reque
         userId: req.auth!.sub,
         cityId: req.auth!.cityId,
         gameId: req.auth!.gameId,
+        clanId: req.auth!.clanId ?? null,
       };
       const payment = await payments.initiate(input);
       res.status(payment.status === 'FAILED' ? 402 : 200).json({ payment });

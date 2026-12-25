@@ -45,7 +45,7 @@ export function SiteFooter() {
           $md={{ flexDirection: 'row', justifyContent: 'space-between' }}
         >
           <YStack gap="$2" maxWidth={420}>
-            <XStack items="center" gap="$2">
+            <XStack items="center" gap="$2" cursor="pointer" onPress={() => (window.location.href = (typeof window !== 'undefined' && localStorage.getItem('township-session')) ? '/store' : '/landing')}>
               <img
                 src="/icons/logo.jpeg"
                 alt="Township Market"

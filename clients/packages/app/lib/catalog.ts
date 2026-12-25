@@ -93,6 +93,10 @@ export type CompletedOrder = OrderSelection & {
   /** Backend-issued protected download URL (madde 9/10); requires JWT via API client. */
   downloadUrl?: string
   targetGameFileId?: string
+  originalTotal?: number
+  discountAmount?: number
+  discountRate?: number
+  campaignName?: string
 }
 
 export async function fetchCatalog(): Promise<Catalog> {

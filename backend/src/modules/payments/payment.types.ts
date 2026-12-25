@@ -15,12 +15,19 @@ export interface PaymentRecord {
   categoryId: string;
   planCode: string;
   amount: number;
+  /** Original catalog price before discount. */
   price: number;
+  /** Final charged price after discount (same as price when no campaign). */
+  finalPrice: number;
   currency: string | null;
   idempotencyKey: string;
   status: OrderStatus;
   providerReference: string | null;
   failureReason: string | null;
+  campaignId: string | null;
+  campaignName: string | null;
+  discountRate: number | null;
+  discountAmount: number | null;
   createdAt: Date;
   updatedAt: Date;
 }

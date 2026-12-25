@@ -119,17 +119,17 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
       .then((data) => {
         if (!mounted) return
         setCatalog(data)
-        const first = data.categories[0]
-        if (first) {
-          setCustomAmount(first.defaultCustom)
-          // preselect popular package for a lively initial state
-          const popular =
-            first.packages.find((p) => p.badge?.toLowerCase().includes('pop')) || first.packages[1]
-          if (popular) {
-            setSelectedPackageId(popular.id)
-            setSelectedMode('package')
-          }
-        }
+        // const first = data.categories[0]
+        // if (first) {
+        // setCustomAmount(first.defaultCustom)
+        // // preselect popular package for a lively initial state
+        // const popular =
+        //   first.packages.find((p) => p.badge?.toLowerCase().includes('pop')) || first.packages[1]
+        // if (popular) {
+        //   setSelectedPackageId(popular.id)
+        //   setSelectedMode('package')
+        // }
+        // }
       })
       .catch((e: unknown) => {
         if (mounted) setError(e instanceof Error ? e.message : 'Katalog yüklenemedi')
@@ -307,9 +307,10 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
     )
   }
 
-  const townTag = session?.townTag ?? catalog.town.tag
-  const townName = session?.townName ?? catalog.town.name
-  const townLevel = session?.level ?? catalog.town.level
+  const brandName = catalog.brand?.name ?? 'Township Market'
+  const townTag = session?.townTag ?? catalog.town?.tag ?? '-'
+  const townName = session?.townName ?? catalog.town?.name ?? 'Kasaba'
+  const townLevel = session?.level ?? catalog.town?.level ?? 1
 
   return (
     <YStack flex={1} bg="$background" minHeight="100vh">
@@ -331,12 +332,9 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
             flexDirection="column"
             $sm={{ flexDirection: 'row' }}
           >
-            <BrandLogo
-              size={36}
-              showText
-              name={catalog.brand.name}
-              subtitle={undefined}
-            />
+            <XStack cursor="pointer" onPress={() => (window.location.href = loadSession() ? '/store' : '/landing')}>
+              <BrandLogo size={36} showText name={brandName} subtitle={undefined} />
+            </XStack>
 
             <XStack
               items="center"
@@ -476,12 +474,7 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
           {/* Kategori bölümleri ("Tümü" seçiliyken hepsi) */}
           {visibleCategories.map((cat) => (
             <YStack key={cat.id} gap="$3">
-              <XStack
-                justify="space-between"
-                gap="$3"
-                items="center"
-                flexWrap="wrap"
-              >
+              <XStack justify="space-between" gap="$3" items="center" flexWrap="wrap">
                 <XStack items="center" gap="$2.5" flex={1}>
                   <YStack
                     width={34}
@@ -507,7 +500,13 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
                     label={customOpen ? 'Özel Miktarı Gizle' : 'Özel Miktar Ekle'}
                     tone="outline"
                     size="$3"
-                    iconAfter={customOpen ? <ChevronUp size={16} color="$green10" /> : <ChevronDown size={16} color="$green10" />}
+                    iconAfter={
+                      customOpen ? (
+                        <ChevronUp size={16} color="$green10" />
+                      ) : (
+                        <ChevronDown size={16} color="$green10" />
+                      )
+                    }
                     onPress={() => setCustomOpen((v) => !v)}
                   />
                 ) : null}
@@ -583,7 +582,12 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
                       <Separator />
 
                       <XStack justify="space-between" items="flex-end" gap="$3">
-                        <Text fontFamily="$heading" fontSize={24} fontWeight="700" color="$accent10">
+                        <Text
+                          fontFamily="$heading"
+                          fontSize={24}
+                          fontWeight="700"
+                          color="$accent10"
+                        >
                           {formatPrice(pkg.price)}
                         </Text>
                       </XStack>
@@ -769,7 +773,7 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
             </YStack>
           ))}
 
-            <SiteFooter />
+          <SiteFooter />
         </YStack>
       </ScrollView>
 

@@ -1,0 +1,43 @@
+{
+  "name": "desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "dev": "electron .",
+    "start": "electron .",
+    "build": "electron-builder",
+    "pack": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "productName": "Township Cheat",
+  "description": "Township Cheat desktop shell",
+  "author": "",
+  "build": {
+    "appId": "com.townshipcheat.desktop",
+    "files": [
+      "src/**/*",
+      "package.json",
+      ".env"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}

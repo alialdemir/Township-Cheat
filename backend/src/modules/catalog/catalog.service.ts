@@ -127,7 +127,31 @@ function validateCatalog(input: unknown): Catalog {
     };
   });
 
-  return { categories };
+  const brand = isRecord(input.brand)
+    ? {
+        name: requireString(input.brand.name, 'brand.name'),
+        ...(typeof input.brand.game === 'string' ? { game: input.brand.game } : {}),
+        ...(typeof input.brand.tagline === 'string' ? { tagline: input.brand.tagline } : {}),
+        ...(typeof input.brand.connectTitle === 'string' ? { connectTitle: input.brand.connectTitle } : {}),
+        ...(typeof input.brand.connectDescription === 'string' ? { connectDescription: input.brand.connectDescription } : {}),
+      }
+    : undefined;
+
+  const town = isRecord(input.town)
+    ? {
+        ...(typeof input.town.tag === 'string' ? { tag: input.town.tag } : {}),
+        ...(typeof input.town.name === 'string' ? { name: input.town.name } : {}),
+        ...(typeof input.town.level === 'number' ? { level: input.town.level } : {}),
+      }
+    : undefined;
+
+  return {
+    ...(brand ? { brand } : {}),
+    ...(isRecord(input.login) ? { login: input.login } : {}),
+    ...(town ? { town } : {}),
+    ...(Array.isArray(input.giftActions) ? { giftActions: input.giftActions as Array<Record<string, unknown>> } : {}),
+    categories,
+  };
 }
 
 /**

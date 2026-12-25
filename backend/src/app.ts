@@ -5,6 +5,7 @@ import { createAuthRoutes } from './modules/auth/auth.routes.js';
 import { createCatalogRoutes } from './modules/catalog/catalog.routes.js';
 import { createGameFileRoutes } from './modules/game-files/game-file.routes.js';
 import { createPaymentRoutes } from './modules/payments/payment.routes.js';
+import { createCampaignRoutes } from './modules/campaigns/campaign.routes.js';
 import { errorHandler } from './shared/errors.js';
 
 export function createApp(container: Container): Express {
@@ -21,6 +22,7 @@ export function createApp(container: Container): Express {
   app.use('/api/auth', createAuthRoutes(container.authentication, container.auth));
   app.use('/api/game-files', createGameFileRoutes(container.gameFiles, container.auth));
   app.use('/api/payments', createPaymentRoutes(container.payments, container.auth));
+  app.use('/api/admin/campaigns', createCampaignRoutes(container.campaigns, container.adminAuth, container.paymentRecords));
 
   // Auth is applied per-route via container.auth so public routes stay public.
 

@@ -134,7 +134,11 @@ export function CheckoutScreen({ onBack, onSuccess }: Props) {
           ...order,
           // Backend doğruladığı fiyat/miktarı kullan (frontend değeri yalnızca önizleme).
           amount: payment.amount,
-          total: payment.price,
+          total: payment.finalPrice ?? payment.price,
+          originalTotal: payment.price,
+          discountAmount: payment.discountAmount ?? undefined,
+          discountRate: payment.discountRate ?? undefined,
+          campaignName: payment.campaignName ?? undefined,
           orderId: payment.paymentId,
           townTag,
           townName,
@@ -262,7 +266,7 @@ export function CheckoutScreen({ onBack, onSuccess }: Props) {
                   Mağazaya Dön
                 </Text>
               </Button>
-              <XStack items="center" gap="$2">
+              <XStack items="center" gap="$2" cursor="pointer" onPress={() => (window.location.href = loadSession() ? '/store' : '/landing')}>
                 <img
                   src="/icons/logo.jpeg"
                   alt="Township Market"
@@ -409,6 +413,11 @@ export function CheckoutScreen({ onBack, onSuccess }: Props) {
                   </YStack>
                 ) : (
                   <>
+                    <XStack bg="$yellow2" borderWidth={1} borderColor="$yellow7" p="$3" borderRadius="$4">
+                      <Text fontSize={12} color="$yellow11">
+                        Demo modu: gerçek ödeme alınmaz, kart doğrulanmaz/tahsil edilmez ve XML güncellenmez. Gerçek akış için <Text fontWeight="700">NEXT_PUBLIC_BACKEND_URL</Text> ile backend bağlanmalıdır.
+                      </Text>
+                    </XStack>
                     <Field label="Kart Üzerindeki İsim">
                       <InputLike
                         value={holder}
@@ -521,6 +530,11 @@ export function CheckoutScreen({ onBack, onSuccess }: Props) {
                     Teslim edilecek kaynak ve tutar detayı
                   </Paragraph>
                 </YStack>
+                <XStack bg="$blue2" borderWidth={1} borderColor="$blue6" p="$3" borderRadius="$4">
+                  <Text fontSize={12} color="$blue11">
+                    İndirim/kampanya tanımlıysa ödeme sırasında otomatik uygulanır. Kupon kodu girişi bu ekranda bulunmuyor.
+                  </Text>
+                </XStack>
 
                 <XStack
                   bg="$color2"

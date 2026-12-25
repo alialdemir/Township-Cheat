@@ -5,7 +5,7 @@ import type { JwtService } from './jwt.js';
 declare global {
   namespace Express {
     interface Request {
-      auth?: { sub: string; cityId: string; gameId: string };
+      auth?: { sub: string; cityId: string; gameId: string; clanId?: string | null };
     }
   }
 }

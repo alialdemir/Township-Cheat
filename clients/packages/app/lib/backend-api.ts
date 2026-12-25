@@ -48,12 +48,17 @@ export type BackendPayment = {
   categoryId: string
   amount: number
   price: number
+  finalPrice?: number
   currency: string | null
   gameFileId: string
   targetGameFileId: string | null
   downloadUrl: string | null
   providerReference: string | null
   failureReason: string | null
+  campaignId?: string | null
+  campaignName?: string | null
+  discountRate?: number | null
+  discountAmount?: number | null
   currencyBefore?: CurrencyState
   currencyAfter?: CurrencyState
   createdAt: string

@@ -5,6 +5,8 @@ export interface Collections {
   gameFiles: string;
   payments: string;
   transactions: string;
+  campaigns: string;
+  campaignUsages: string;
   gridFsBucket: string;
 }
 
@@ -13,6 +15,8 @@ export const COLLECTIONS: Collections = {
   gameFiles: 'game_files',
   payments: 'payments',
   transactions: 'transactions',
+  campaigns: 'campaigns',
+  campaignUsages: 'campaign_usages',
   gridFsBucket: 'game_files_binary',
 };
 
@@ -66,6 +70,13 @@ export class MongoConnection {
       db.collection(COLLECTIONS.payments).createIndex({ idempotencyKey: 1 }, { unique: true }),
       db.collection(COLLECTIONS.transactions).createIndex({ transactionId: 1 }, { unique: true }),
       db.collection(COLLECTIONS.transactions).createIndex({ status: 1, updatedAt: 1 }),
+      db.collection(COLLECTIONS.campaigns).createIndex({ campaignId: 1 }, { unique: true }),
+      db.collection(COLLECTIONS.campaigns).createIndex({ type: 1, active: 1, startsAt: 1, endsAt: 1 }),
+      db.collection(COLLECTIONS.campaigns).createIndex({ clanId: 1, active: 1 }),
+      db.collection(COLLECTIONS.campaigns).createIndex({ userId: 1, active: 1 }),
+      db.collection(COLLECTIONS.campaignUsages).createIndex({ campaignId: 1, userId: 1 }, { unique: true }),
+      db.collection(COLLECTIONS.campaignUsages).createIndex({ campaignId: 1, createdAt: -1 }),
+      db.collection(COLLECTIONS.campaignUsages).createIndex({ paymentId: 1 }),
     ]);
   }
 }

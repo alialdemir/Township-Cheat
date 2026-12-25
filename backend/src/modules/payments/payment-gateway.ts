@@ -5,6 +5,8 @@ export interface PaymentGatewayRequest {
   idempotencyKey: string;
   /** Opaque token from a PCI-compliant hosted payment/tokenization flow. */
   paymentToken?: string;
+  /** Final amount after server-side discount. Omitted when no discount applies. */
+  amount?: number;
 }
 
 export type PaymentGatewayResult =
@@ -33,6 +35,7 @@ export class LangueEduPaymentGateway implements PaymentGateway {
       idempotencyKey: request.idempotencyKey,
     };
     if (request.paymentToken) body.paymentToken = request.paymentToken;
+    if (typeof request.amount === 'number') body.amount = request.amount;
 
     try {
       // Response body is never logged: it can contain sensitive payment data.

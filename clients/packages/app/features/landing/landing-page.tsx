@@ -249,6 +249,80 @@ function scrollTo(id: string) {
   })
 }
 
+function QuickUploadButton({
+  label = 'Zaten biliyorum: XML yükle',
+  tone = 'outline',
+}: {
+  label?: string
+  tone?: 'primary' | 'outline'
+}) {
+  const [status, setStatus] = useState<UploadStatus>('idle')
+  const inputRef = useRef<HTMLInputElement>(null)
+  const router = useRouter()
+
+  const onPick = async (selected: File) => {
+    if (!selected.name.toLowerCase().endsWith('.xml')) {
+      setStatus('error')
+      return
+    }
+    setStatus('uploading')
+    try {
+      if (isBackendEnabled()) {
+        const session = await loginWithGameFile(selected)
+        saveSession({
+          townTag: session.user.cityId,
+          townName: session.user.townName,
+          level: 1,
+          fileNames: [selected.name],
+          connectedAt: new Date().toISOString(),
+        })
+      } else {
+        const localRead = await readFileAsText(selected)
+        if (!localRead.content.trim()) throw new Error('Boş dosya')
+        const body = new FormData()
+        body.append('files', selected)
+        body.append('platform', 'browser')
+        body.append('fileMeta', JSON.stringify({ name: localRead.name, size: localRead.size }))
+        const response = await fetch('/api/connect', { method: 'POST', body })
+        const data = await response.json()
+        if (!response.ok || !data?.ok) throw new Error(data?.error || 'Dosya doğrulanamadı.')
+        saveSession(data.session)
+      }
+      router.push('/store')
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  return (
+    <YStack gap="$2">
+      <input
+        ref={inputRef}
+        type="file"
+        accept=".xml,application/xml,text/xml"
+        style={{ display: 'none' }}
+        onChange={(event) => {
+          const selected = event.target.files?.[0]
+          event.target.value = ''
+          if (selected) void onPick(selected)
+        }}
+      />
+      <BrandButton
+        label={status === 'uploading' ? 'Dosyanız kontrol ediliyor...' : label}
+        tone={tone}
+        size="$5"
+        disabled={status === 'uploading'}
+        onPress={() => inputRef.current?.click()}
+      />
+      {status === 'error' ? (
+        <Text color="$red10" fontSize="$2" fontWeight="700">
+          Dosya doğrulanamadı. Lütfen geçerli bir GameInfo.xml seçin.
+        </Text>
+      ) : null}
+    </YStack>
+  )
+}
+
 function Hero() {
   return (
     <YStack backgroundColor={'$green2'} paddingVertical="$7">
@@ -279,10 +353,18 @@ function Hero() {
               ihtiyacınıza uygun seçenekleri keşfedin.
             </Paragraph>
 
-            <XStack flexWrap="wrap" gap="$3">
-              <PrimaryButton onPress={() => scrollTo('baglan')}>Hemen başlayın →</PrimaryButton>
-              <BrandButton label="Adımları incele" tone="outline" size="$5" onPress={() => scrollTo('nasil-calisir')} />
+            <XStack flexWrap="wrap" gap="$3" items="flex-start">
+              <QuickUploadButton label="GameInfo.xml yükle ve başla →" tone="primary" />
+              <BrandButton
+                label="Adımları incele"
+                tone="outline"
+                size="$5"
+                onPress={() => scrollTo('nasil-calisir')}
+              />
             </XStack>
+            <Text color={'$color10'} fontSize="$2">
+              Dosyayı biliyorsan seç, doğrulanınca mağazaya geçersin. İlk kez yapacaksan aşağıdaki adımları izle.
+            </Text>
 
             <XStack flexWrap="wrap" gap="$3">
               {['Kolay kullanım', 'Adım adım anlatım', 'Destek'].map((item) => (
@@ -829,24 +911,17 @@ function ConnectionWizard() {
                           style={{ display: 'none' }}
                           onChange={(event) => {
                             const selected = event.target.files?.[0]
-                            if (selected) {
-                              if (!selected.name.toLowerCase().endsWith('.xml')) {
-                                setStatus('error')
-                                return
-                              }
-                              setFile(selected)
-                              setStatus('idle')
+                            event.target.value = ''
+                            if (!selected) return
+                            if (!selected.name.toLowerCase().endsWith('.xml')) {
+                              setStatus('error')
+                              return
                             }
+                            void connectFiles(selected)
                           }}
                         />
-                        <PrimaryButton onPress={desktopConnect}>GameInfo.xml dosyasını seç</PrimaryButton>
-                        {file ? (
-                          <Text color={'$green10'} fontWeight="800">
-                            ✓ {file.name} seçildi · Dosyayı gönder ve devam et butonuna basın.
-                          </Text>
-                        ) : null}
-                        <PrimaryButton disabled={!file || status === 'uploading'} onPress={uploadFile}>
-                          {status === 'uploading' ? 'Dosyanız kontrol ediliyor...' : 'Dosyayı gönder ve devam et'}
+                        <PrimaryButton disabled={status === 'uploading'} onPress={desktopConnect}>
+                          {status === 'uploading' ? 'Dosyanız kontrol ediliyor...' : 'GameInfo.xml dosyasını seç'}
                         </PrimaryButton>
                       </YStack>
                     ) : (
@@ -863,43 +938,21 @@ function ConnectionWizard() {
                           style={{ display: 'none' }}
                           onChange={(event) => {
                             const selected = event.target.files?.[0]
-                            if (selected) {
-                              if (!selected.name.toLowerCase().endsWith('.xml')) {
-                                setStatus('error')
-                                return
-                              }
-                              setFile(selected)
-                              setStatus('idle')
+                            event.target.value = ''
+                            if (!selected) return
+                            if (!selected.name.toLowerCase().endsWith('.xml')) {
+                              setStatus('error')
+                              return
                             }
+                            void connectFiles(selected)
                           }}
                         />
 
                         <BrandButton
-                          label="📂 Dosya seç"
+                          label={status === 'uploading' ? 'Dosyanız kontrol ediliyor...' : '📂 Dosya seç'}
                           tone="outline"
                           onPress={() => fileRef.current?.click()}
                         />
-
-                        {file && (
-                          <Card backgroundColor='$green2' padding="$3" gap="$2">
-                            <Text color={'$green10'} fontWeight="800">
-                              ✓ Dosya seçildi
-                            </Text>
-                            <Text color={'$color12'}>{file.name}</Text>
-                            <Text color={'$color10'} fontSize="$2">
-                              {(file.size / 1024).toFixed(1)} KB
-                            </Text>
-                          </Card>
-                        )}
-
-                        <PrimaryButton
-                          disabled={!file || status === 'uploading'}
-                          onPress={uploadFile}
-                        >
-                          {status === 'uploading'
-                            ? 'Dosyanız kontrol ediliyor...'
-                            : 'Dosyayı gönder ve devam et'}
-                        </PrimaryButton>
                       </YStack>
                     )}
 

@@ -20,6 +20,7 @@ import {
   formatNumber,
   formatPrice,
   loadCompletedOrder,
+  loadSession,
   type CompletedOrder,
 } from '../../lib/catalog'
 
@@ -80,7 +81,7 @@ export function SuccessScreen({ onBackToStore }: Props) {
       <YStack bg="$color2" borderBottomWidth={1} borderBottomColor="$color5">
         <YStack maxWidth={1100} width="100%" alignSelf="center" px="$4" py="$4" gap="$3" $sm={{ px: '$6' }}>
           <XStack justify="space-between" items="center" gap="$3" flexWrap="wrap">
-            <XStack items="center" gap="$2">
+            <XStack items="center" gap="$2" cursor="pointer" onPress={() => (window.location.href = loadSession() ? '/store' : '/landing')}>
               <img src="/icons/logo.jpeg" alt="Township Market" style={{ width: 40, height: 40, borderRadius: 8, objectFit: 'cover', display: 'block' }} />
               <H2 fontFamily="$heading" size="$7" color="$green10">Township Market</H2>
             </XStack>
@@ -152,6 +153,9 @@ export function SuccessScreen({ onBackToStore }: Props) {
                 <Info label="HEDEF ŞEHİR" value={`#${order.townTag} · ${order.townName}`} />
                 <Info label="ÖDEME YÖNTEMİ" value={`${order.cardBrand} •••• ${order.cardLast4}`} />
                 <Info label="ÖDENEN TUTAR" value={formatPrice(order.total)} valueColor="$green10" big />
+                {order.discountAmount && order.discountAmount > 0 ? (
+                  <Info label="İNDİRİM" value={`-${formatPrice(order.discountAmount)}${order.campaignName ? ` (${order.campaignName})` : ''}`} valueColor="$green10" />
+                ) : null}
               </XStack>
               {order.downloadUrl && order.targetGameFileId ? (
                 <YStack gap="$2" items="center">
@@ -165,9 +169,17 @@ export function SuccessScreen({ onBackToStore }: Props) {
                   >
                     <Text color="white" fontWeight="700">Güncel GameInfo.xml İndir</Text>
                   </Button>
+                  <Text fontSize={12} color="$color10">Dosya: GameInfo.xml (hesabınıza uygulanmış güncel sürüm)</Text>
                   {downloadError ? <Text fontSize={12} color="$red10">{downloadError}</Text> : null}
                 </YStack>
-              ) : null}
+              ) : (
+                <YStack gap="$2" items="center" p="$3" bg="$yellow2" borderWidth={1} borderColor="$yellow6" borderRadius="$4">
+                  <Text fontSize={13} color="$yellow11" fontWeight="700">XML indirme bağlantısı bu sipariş için oluşturulmadı.</Text>
+                  <Text fontSize={12} color="$color10" text="center">
+                    Bu ekran demo modunda açıldıysa gerçek XML üretilmez. Gerçek satın almada ödeme tamamlanınca güncel GameInfo.xml indirme bağlantısı burada görünür.
+                  </Text>
+                </YStack>
+              )}
             </YStack>
 
             <XStack gap="$3" flexWrap="wrap" justify="center" width="100%">

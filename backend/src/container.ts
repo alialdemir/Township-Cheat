@@ -19,6 +19,10 @@ import { MongoPaymentRepository } from './modules/payments/payment.repository.js
 import { MongoTransactionRepository } from './modules/transactions/transaction.repository.js';
 import { MongoUserRepository } from './modules/users/user.repository.js';
 import { UserService } from './modules/users/user.service.js';
+import { MongoCampaignRepository, MongoCampaignUsageRepository } from './modules/campaigns/campaign.repository.js';
+import { DefaultCampaignService } from './modules/campaigns/campaign.service.js';
+import type { CampaignService } from './modules/campaigns/campaign.types.js';
+import { requireAdmin } from './modules/campaigns/campaign.routes.js';
 
 /** Composition root: wires infrastructure and independent domain services. */
 export interface Container {
@@ -26,6 +30,7 @@ export interface Container {
   mongo: MongoConnection;
   jwt: JwtService;
   auth: RequestHandler;
+  adminAuth: RequestHandler;
   langueEdu: LangueEduApiClient;
   xmlEngine: GameInfoXmlEngine;
   catalog: CatalogService;
@@ -36,6 +41,7 @@ export interface Container {
   payments: OrderPaymentService;
   paymentRecords: MongoPaymentRepository;
   transactions: MongoTransactionRepository;
+  campaigns: CampaignService;
 }
 
 export function createContainer(env: Env): Container {
@@ -50,12 +56,16 @@ export function createContainer(env: Env): Container {
   const resourceUpdaters = new ResourceUpdaterRegistry();
   const paymentRecords = new MongoPaymentRepository(mongo);
   const transactions = new MongoTransactionRepository(mongo);
+  const campaignRepo = new MongoCampaignRepository(mongo);
+  const campaignUsages = new MongoCampaignUsageRepository(mongo);
+  const campaigns = new DefaultCampaignService(campaignRepo, campaignUsages);
 
   return {
     env,
     mongo,
     jwt,
     auth: requireAuth(jwt),
+    adminAuth: requireAdmin(env.adminApiKey),
     langueEdu,
     xmlEngine,
     catalog,
@@ -71,6 +81,7 @@ export function createContainer(env: Env): Container {
     gameFiles,
     paymentRecords,
     transactions,
+    campaigns,
     payments: new OrderPaymentService(
       paymentRecords,
       transactions,
@@ -83,6 +94,8 @@ export function createContainer(env: Env): Container {
         resourceUpdaters,
         env.maxUploadBytes,
       ),
+      campaigns,
+      new MongoUserRepository(mongo),
     ),
   };
 }

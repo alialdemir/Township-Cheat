@@ -64,7 +64,7 @@ export class AuthService {
         createReadStream(tempPath),
       );
 
-      const token = this.signToken({ sub: user.id, cityId: user.cityId, gameId: user.gameId });
+      const token = this.signToken({ sub: user.id, cityId: user.cityId, gameId: user.gameId, clanId: user.clanId });
       return { token, user, gameFileId: file.fileId };
     } finally {
       await rm(tempDir, { recursive: true, force: true });

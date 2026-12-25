@@ -22,8 +22,27 @@ export interface CatalogCategory {
   packages: CatalogPackage[];
 }
 
+export interface CatalogBrand {
+  name: string;
+  game?: string;
+  tagline?: string;
+  connectTitle?: string;
+  connectDescription?: string;
+}
+
+export interface CatalogTown {
+  tag?: string;
+  name?: string;
+  level?: number;
+}
+
 export interface Catalog {
+  brand?: CatalogBrand;
+  login?: Record<string, unknown>;
+  town?: CatalogTown;
+  giftActions?: Array<Record<string, unknown>>;
   categories: CatalogCategory[];
+  [key: string]: unknown;
 }
 
 export interface ResolvedPackage {
