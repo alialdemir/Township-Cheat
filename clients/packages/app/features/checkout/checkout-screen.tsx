@@ -94,11 +94,13 @@ export function CheckoutScreen({ onBack, onSuccess }: Props) {
     else setExpiry(`${d.slice(0, 2)}/${d.slice(2)}`)
   }
 
+  const backendMode = isBackendEnabled()
+
   const onPay = async () => {
     if (!order || !session) return
     setError(null)
 
-    if (isBackendEnabled()) {
+    if (backendMode) {
       // Backend modunda yalnızca packageId + gameFileId (+ hosted paymentToken) gönderilir.
       // Ham kart bilgisi hiçbir koşulda backend'e iletilmez.
       const gameFileId = loadActiveGameFileId()
@@ -111,7 +113,7 @@ export function CheckoutScreen({ onBack, onSuccess }: Props) {
           : undefined
       if (!paymentToken) {
         return setError(
-          "Ödeme için hosted tokenization token'ı gereklidir; kart bilgileri gönderilmez."
+          "Gerçek ödeme için PCI-uyumlu hosted tokenization gerekli. Ham kart verisi backend'e gönderilmez; token'ı sessionStorage['township-payment-token'] olarak sağlayın.",
         )
       }
 
@@ -130,6 +132,9 @@ export function CheckoutScreen({ onBack, onSuccess }: Props) {
         }
         saveCompletedOrder({
           ...order,
+          // Backend doğruladığı fiyat/miktarı kullan (frontend değeri yalnızca önizleme).
+          amount: payment.amount,
+          total: payment.price,
           orderId: payment.paymentId,
           townTag,
           townName,
@@ -386,75 +391,90 @@ export function CheckoutScreen({ onBack, onSuccess }: Props) {
                   </XStack>
                   <XStack px="$2.5" py="$1" bg="$green2" borderRadius="$10">
                     <Text fontSize={11} fontWeight="700" color="$green10">
-                      Sadece Kredi Kartı
+                      {backendMode ? 'Hosted Tokenization' : 'Sadece Kredi Kartı'}
                     </Text>
                   </XStack>
                 </XStack>
 
-                <Field label="Kart Üzerindeki İsim">
-                  <InputLike
-                    value={holder}
-                    onChangeText={setHolder}
-                    placeholder="Ad Soyad"
-                    autoComplete="cc-name"
-                  />
-                </Field>
-
-                <Field label="Kart Numarası">
-                  <XStack
-                    items="center"
-                    borderWidth={1}
-                    borderColor="$color5"
-                    bg="$color2"
-                    borderRadius="$4"
-                    px="$3"
-                    minHeight={48}
-                  >
-                    <CreditCard size={18} color="$color10" />
-                    <InputLike
-                      value={cardNumber}
-                      onChangeText={onCardNumberChange}
-                      placeholder="0000 0000 0000 0000"
-                      autoComplete="cc-number"
-                      inputMode="numeric"
-                      flex={1}
-                      borderWidth={0}
-                      bg="transparent"
-                      px="$2"
-                    />
-                    <XStack px="$2" py="$1" bg="$color3" borderRadius="$2">
-                      <Text fontSize={11} fontWeight="700" color="$green10">
-                        {brand}
-                      </Text>
+                {backendMode ? (
+                  <YStack gap="$3">
+                    <XStack bg="$color2" borderWidth={1} borderColor="$color5" p="$3" borderRadius="$4" gap="$2" items="center">
+                      <Lock size={18} color="$green10" />
+                      <Paragraph size="$2" color="$color11" flex={1}>
+                        Gerçek modda ham kart verisi frontend/backend tarafından saklanmaz veya loglanmaz.
+                        Ödeme, PCI uyumlu hosted tokenization ile alınan <Text fontWeight="700">paymentToken</Text> üzerinden
+                        başlatılır; backend'e yalnızca <Text fontWeight="700">packageId + gameFileId</Text> (+ token) gider.
+                      </Paragraph>
                     </XStack>
-                  </XStack>
-                </Field>
+                  </YStack>
+                ) : (
+                  <>
+                    <Field label="Kart Üzerindeki İsim">
+                      <InputLike
+                        value={holder}
+                        onChangeText={setHolder}
+                        placeholder="Ad Soyad"
+                        autoComplete="cc-name"
+                      />
+                    </Field>
 
-                <XStack gap="$3" flexDirection="column" $sm={{ flexDirection: 'row' }}>
-                  <YStack flex={1}>
-                    <Field label="Son Kullanma Tarihi">
-                      <InputLike
-                        value={expiry}
-                        onChangeText={onExpiryChange}
-                        placeholder="AA/YY"
-                        autoComplete="cc-exp"
-                        inputMode="numeric"
-                      />
+                    <Field label="Kart Numarası">
+                      <XStack
+                        items="center"
+                        borderWidth={1}
+                        borderColor="$color5"
+                        bg="$color2"
+                        borderRadius="$4"
+                        px="$3"
+                        minHeight={48}
+                      >
+                        <CreditCard size={18} color="$color10" />
+                        <InputLike
+                          value={cardNumber}
+                          onChangeText={onCardNumberChange}
+                          placeholder="0000 0000 0000 0000"
+                          autoComplete="cc-number"
+                          inputMode="numeric"
+                          flex={1}
+                          borderWidth={0}
+                          bg="transparent"
+                          px="$2"
+                        />
+                        <XStack px="$2" py="$1" bg="$color3" borderRadius="$2">
+                          <Text fontSize={11} fontWeight="700" color="$green10">
+                            {brand}
+                          </Text>
+                        </XStack>
+                      </XStack>
                     </Field>
-                  </YStack>
-                  <YStack flex={1}>
-                    <Field label="Güvenlik Kodu (CVV)">
-                      <InputLike
-                        value={cvv}
-                        onChangeText={(v: string) => setCvv(v.replace(/\D/g, '').slice(0, 4))}
-                        placeholder="•••"
-                        autoComplete="cc-csc"
-                        inputMode="numeric"
-                        secureTextEntry
-                      />
-                    </Field>
-                  </YStack>
-                </XStack>
+
+                    <XStack gap="$3" flexDirection="column" $sm={{ flexDirection: 'row' }}>
+                      <YStack flex={1}>
+                        <Field label="Son Kullanma Tarihi">
+                          <InputLike
+                            value={expiry}
+                            onChangeText={onExpiryChange}
+                            placeholder="AA/YY"
+                            autoComplete="cc-exp"
+                            inputMode="numeric"
+                          />
+                        </Field>
+                      </YStack>
+                      <YStack flex={1}>
+                        <Field label="Güvenlik Kodu (CVV)">
+                          <InputLike
+                            value={cvv}
+                            onChangeText={(v: string) => setCvv(v.replace(/\D/g, '').slice(0, 4))}
+                            placeholder="•••"
+                            autoComplete="cc-csc"
+                            inputMode="numeric"
+                            secureTextEntry
+                          />
+                        </Field>
+                      </YStack>
+                    </XStack>
+                  </>
+                )}
 
                 {error ? (
                   <XStack bg="$red2" borderWidth={1} borderColor="$red6" p="$3" borderRadius="$4">
@@ -475,8 +495,9 @@ export function CheckoutScreen({ onBack, onSuccess }: Props) {
                 >
                   <Lock size={18} color="$green10" />
                   <Paragraph size="$2" color="$color11" flex={1}>
-                    Kart bilgilerin 256-bit SSL ile şifrelenir ve ödeme isteği güvenli şekilde
-                    işlenir.
+                    {backendMode
+                      ? 'Backend yalnızca packageId doğrular; fiyat/miktar/planCode sunucudan çözülür ve XML yalnızca ödeme başarıyla doğrulandıktan sonra güncellenir.'
+                      : 'Kart bilgilerin 256-bit SSL ile şifrelenir ve ödeme isteği güvenli şekilde işlenir.'}
                   </Paragraph>
                 </XStack>
               </YStack>

@@ -28,8 +28,21 @@ function jsonResponse(body: unknown, status = 200): Response {
   })
 }
 
+function installLocalStorage() {
+  const data = new Map<string, string>()
+  const store = {
+    getItem: (key: string) => (data.has(key) ? data.get(key)! : null),
+    setItem: (key: string, value: string) => void data.set(key, String(value)),
+    removeItem: (key: string) => void data.delete(key),
+    clear: () => void data.clear(),
+  }
+  vi.stubGlobal('localStorage', store)
+  return store
+}
+
 beforeEach(() => {
   process.env.NEXT_PUBLIC_BACKEND_URL = BASE
+  installLocalStorage()
   calls.length = 0
   clearBackendSession()
   vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
@@ -77,7 +90,7 @@ describe('backend REST client (madde 10)', () => {
   })
 
   it('maps all 9 recommended endpoints with Bearer auth', async () => {
-    saveBackendSession('jwt-1', 'f1')
+    await loginWithGameFile(new File(['<root/>'], 'GameInfo.xml'))
     await getSessionUser()
     await getBackendCatalog()
     await listGameFiles()
@@ -98,8 +111,11 @@ describe('backend REST client (madde 10)', () => {
       'GET /api/payments',
       'GET /api/payments/pay-1',
     ])
-    for (const call of calls.slice(1)) {
-      expect((call.init?.headers as Headers).get('Authorization')).toBe('Bearer jwt-1')
+    // Public endpoints: auth/game-file (login) and catalog don't require bearer.
+    expect((calls[0].init?.headers as Headers).get('Authorization')).toBeNull()
+    expect((calls[2].init?.headers as Headers).get('Authorization')).toBeNull()
+    for (const i of [1, 3, 4, 5, 6, 7, 8]) {
+      expect((calls[i].init?.headers as Headers).get('Authorization')).toBe('Bearer jwt-1')
     }
   })
 

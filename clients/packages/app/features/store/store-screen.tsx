@@ -32,6 +32,7 @@ import {
   Tag,
   Users,
 } from '@tamagui/lucide-icons'
+import { isBackendEnabled } from '../../lib/backend-api'
 import {
   calculateCustomPrice,
   clearSession,
@@ -234,6 +235,7 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
     const chosen = selectedPackage
     if (!chosen || !summary || summary.total <= 0) return
     if (selectedMode !== 'package' && selectedMode !== 'custom') return
+    if (isBackendEnabled() && selectedMode !== 'package') return
     setConfirming(true)
     try {
       const order =
@@ -500,7 +502,7 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
                     </H2>
                   </YStack>
                 </XStack>
-                {!isAll ? (
+                {!isAll && !isBackendEnabled() ? (
                   <BrandButton
                     label={customOpen ? 'Özel Miktarı Gizle' : 'Özel Miktar Ekle'}
                     tone="outline"
@@ -600,7 +602,7 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
               </XStack>
 
               {/* Özel miktar (yalnızca tek kategori görünümünde) */}
-              {!isAll && customOpen ? (
+              {!isAll && !isBackendEnabled() && customOpen ? (
                 <YStack
                   maxWidth={720}
                   bg="$background"

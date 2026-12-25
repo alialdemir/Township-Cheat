@@ -96,6 +96,10 @@ export type CompletedOrder = OrderSelection & {
 }
 
 export async function fetchCatalog(): Promise<Catalog> {
+  const { getBackendCatalog, isBackendEnabled } = await import('./backend-api')
+  if (isBackendEnabled()) {
+    return getBackendCatalog()
+  }
   const res = await fetch('/data/catalog.json', { cache: 'no-store' })
   if (!res.ok) throw new Error('Katalog yüklenemedi')
   return (await res.json()) as Catalog
@@ -149,6 +153,8 @@ export function clearSession() {
   localStorage.removeItem(SESSION_STORAGE_KEY)
   localStorage.removeItem(PENDING_ORDER_KEY)
   localStorage.removeItem(COMPLETED_ORDER_KEY)
+  localStorage.removeItem('township-auth-token')
+  localStorage.removeItem('township-active-game-file-id')
 }
 
 export function savePendingOrder(order: OrderSelection) {
