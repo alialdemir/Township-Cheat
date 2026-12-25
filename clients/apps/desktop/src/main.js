@@ -52,7 +52,12 @@ function createWindow() {
   })
 
   const appUrl = resolveAppUrl()
+  console.log(`[desktop] loading ${appUrl}`)
   win.loadURL(appUrl)
+
+  win.webContents.on('did-finish-load', () => {
+    console.log(`[desktop] loaded ${win.webContents.getURL()}`)
+  })
 
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith('http:') || url.startsWith('https:')) {
@@ -77,8 +82,16 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
-  const envPath = path.join(__dirname, '..', '.env')
-  loadEnvFile(envPath)
+  const envPaths = []
+  if (app.isPackaged && process.resourcesPath) {
+    envPaths.push(path.join(process.resourcesPath, '.env'))
+  }
+  envPaths.push(path.join(__dirname, '..', '.env'))
+
+  for (const envPath of envPaths) {
+    loadEnvFile(envPath)
+  }
+
   createWindow()
 
   app.on('activate', () => {

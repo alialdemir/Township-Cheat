@@ -33,6 +33,17 @@ function normalizeRate(rate: unknown): number {
   return Math.round(rate * 100) / 100;
 }
 
+function normalizeCode(code: unknown): string | null {
+  if (code === undefined || code === null || code === '') return null;
+  if (typeof code !== 'string') throw badRequest('Kupon kodu gecersiz');
+  const normalized = code.trim().toUpperCase();
+  if (!normalized) return null;
+  if (!/^[A-Z0-9_-]{3,32}$/.test(normalized)) {
+    throw badRequest('Kupon kodu 3-32 karakter olmali (A-Z, 0-9, _ , -)');
+  }
+  return normalized;
+}
+
 function normalizeLimit(limit: unknown): number {
   if (typeof limit !== 'number' || !Number.isInteger(limit) || limit < 1 || limit > 1_000_000) {
     throw badRequest('Kullanim limiti gecersiz');
@@ -54,6 +65,7 @@ export function normalizeCampaignInput(input: CreateCampaignInput): Omit<Campaig
 
   return {
     name: input.name.trim(),
+    code: normalizeCode(input.code),
     type: input.type,
     discountRate: normalizeRate(input.discountRate),
     usageLimit: normalizeLimit(input.usageLimit),
@@ -103,6 +115,7 @@ export class DefaultCampaignService implements CampaignService {
     if (!existing) throw notFound('Kampanya bulunamadi');
     const merged: CreateCampaignInput = {
       name: input.name ?? existing.name,
+      code: input.code !== undefined ? input.code : existing.code,
       type: input.type ?? existing.type,
       discountRate: input.discountRate ?? existing.discountRate,
       usageLimit: input.usageLimit ?? existing.usageLimit,
@@ -140,10 +153,70 @@ export class DefaultCampaignService implements CampaignService {
     paymentId: string;
     transactionId: string;
     originalPrice: number;
+    campaignCode?: string | null;
     now?: Date;
   }): Promise<AppliedCampaign | null> {
     const now = args.now ?? new Date(this.now());
-    const candidates = await this.campaigns.findActiveCandidates(now, args.userId, args.clanId);
+    const normalizedCode = normalizeCode(args.campaignCode);
+
+    // Coupon code path: only the explicitly entered campaign is considered.
+    if (normalizedCode) {
+      const campaign = await this.campaigns.findByCode(normalizedCode);
+      if (!campaign) throw badRequest('Kupon kodu gecersiz', 'CAMPAIGN_CODE_INVALID');
+      if (!campaign.active) throw badRequest('Kupon kodu aktif degil', 'CAMPAIGN_CODE_INACTIVE');
+      if (campaign.startsAt > now || campaign.endsAt < now) {
+        throw badRequest('Kupon kodu su an gecerli degil', 'CAMPAIGN_CODE_EXPIRED');
+      }
+      if (campaign.type === 'USER' && campaign.userId !== args.userId) {
+        throw badRequest('Bu kupon kodu bu kullanici icin gecerli degil', 'CAMPAIGN_CODE_NOT_ELIGIBLE');
+      }
+      if (campaign.type === 'CLAN') {
+        if (!args.clanId || campaign.clanId !== args.clanId) {
+          throw badRequest('Bu kupon kodu bu klan icin gecerli degil', 'CAMPAIGN_CODE_NOT_ELIGIBLE');
+        }
+      }
+      const prior = await this.usages.findByCampaignAndUser(campaign.campaignId, args.userId);
+      if (prior && (prior.status === 'REDEEMED' || prior.status === 'RESERVED')) {
+        throw badRequest('Bu kupon kodu zaten kullanildi', 'CAMPAIGN_CODE_ALREADY_USED');
+      }
+      const reserved = await this.campaigns.reserveSlot(campaign.campaignId, now);
+      if (!reserved) throw badRequest('Kupon kodu kullanim limiti dolmus', 'CAMPAIGN_CODE_EXHAUSTED');
+
+      const { discountAmount, finalPrice } = computeDiscountedPrice(args.originalPrice, reserved.discountRate);
+      const usage: CampaignUsageRecord = {
+        campaignId: reserved.campaignId,
+        userId: args.userId,
+        paymentId: args.paymentId,
+        transactionId: args.transactionId,
+        status: 'RESERVED',
+        discountRate: reserved.discountRate,
+        originalPrice: args.originalPrice,
+        discountAmount,
+        discountedPrice: finalPrice,
+        clanId: args.clanId,
+        createdAt: now,
+        updatedAt: now,
+      };
+      try {
+        await this.usages.insert(usage);
+      } catch (err) {
+        await this.campaigns.releaseSlot(reserved.campaignId);
+        if (isDuplicateKey(err)) throw badRequest('Bu kupon kodu zaten kullanildi', 'CAMPAIGN_CODE_ALREADY_USED');
+        throw err;
+      }
+      return {
+        campaignId: reserved.campaignId,
+        name: reserved.name,
+        type: reserved.type,
+        discountRate: reserved.discountRate,
+        originalPrice: args.originalPrice,
+        discountAmount,
+        finalPrice,
+      };
+    }
+
+    const candidates = (await this.campaigns.findActiveCandidates(now, args.userId, args.clanId))
+      .filter((c) => !c.code); // safety: no auto-apply for coded campaigns
 
     // Pick the best discount; tie-breaker is earliest created (already sorted).
     for (const candidate of candidates) {

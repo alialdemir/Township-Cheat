@@ -26,7 +26,7 @@ export const StepCard = ({
       <XStack alignItems="center" gap="$3">
         <Text
           backgroundColor={'$green9'}
-          color={'$color12'}
+          color={'$white'}
           borderRadius="$10"
           paddingHorizontal="$3"
           paddingVertical="$2"

@@ -3,13 +3,14 @@ import { badRequest } from '../../shared/errors.js';
 import { asyncHandler } from '../../shared/http.js';
 import type { InitiatePaymentInput, PaymentService } from './payment.service.js';
 
-const ALLOWED_FIELDS = new Set(['packageId', 'gameFileId', 'paymentToken']);
+const ALLOWED_FIELDS = new Set(['packageId', 'gameFileId', 'paymentToken', 'campaignCode']);
 
 /** Strictly rejects client-supplied pricing, plan, XML or raw card fields. */
 function parseInitiateBody(body: unknown): {
   packageId: string;
   gameFileId: string;
   paymentToken?: string;
+  campaignCode?: string;
 } {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) {
     throw badRequest('JSON obje bekleniyor');
@@ -32,10 +33,15 @@ function parseInitiateBody(body: unknown): {
   if (paymentToken !== undefined && (typeof paymentToken !== 'string' || paymentToken.length > 1024)) {
     throw badRequest('Gecersiz paymentToken');
   }
+  const campaignCode = record.campaignCode;
+  if (campaignCode !== undefined && (typeof campaignCode !== 'string' || campaignCode.length > 64)) {
+    throw badRequest('Gecersiz kupon kodu');
+  }
   return {
     packageId,
     gameFileId,
     ...(paymentToken ? { paymentToken } : {}),
+    ...(typeof campaignCode === 'string' && campaignCode.trim() ? { campaignCode: campaignCode.trim() } : {}),
   };
 }
 

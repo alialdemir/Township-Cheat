@@ -22,6 +22,10 @@ export class MongoCampaignRepository implements CampaignRepository {
     return this.collection.findOne({ campaignId });
   }
 
+  async findByCode(code: string): Promise<CampaignRecord | null> {
+    return this.collection.findOne({ code });
+  }
+
   async list(): Promise<CampaignRecord[]> {
     return this.collection.find({}).sort({ createdAt: -1 }).toArray();
   }
@@ -48,6 +52,8 @@ export class MongoCampaignRepository implements CampaignRepository {
         active: true,
         startsAt: { $lte: now },
         endsAt: { $gte: now },
+        // Automatic discounts only; coupon-coded campaigns are applied explicitly.
+        $and: [{ $or: [{ code: null }, { code: { $exists: false } }] }],
         $or: or,
       })
       .sort({ discountRate: -1, createdAt: 1 })

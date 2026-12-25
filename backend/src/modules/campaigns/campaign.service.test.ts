@@ -7,6 +7,7 @@ class MemCampaignRepo implements CampaignRepository {
   rows: CampaignRecord[] = [];
   async insert(record: CampaignRecord) { this.rows.push({ ...record }); return record; }
   async findById(id: string) { return this.rows.find((r) => r.campaignId === id) ?? null; }
+  async findByCode(code: string) { return this.rows.find((r) => r.code === code) ?? null; }
   async list() { return [...this.rows]; }
   async update(id: string, patch: Partial<CampaignRecord>) {
     const r = this.rows.find((x) => x.campaignId === id);
@@ -15,7 +16,7 @@ class MemCampaignRepo implements CampaignRepository {
     return { ...r };
   }
   async findActiveCandidates(now: Date, userId: string, clanId: string | null) {
-    return this.rows.filter((r) => r.active && r.startsAt <= now && r.endsAt >= now && (
+    return this.rows.filter((r) => !r.code && r.active && r.startsAt <= now && r.endsAt >= now && (
       r.type === 'GENERAL' || (r.type === 'USER' && r.userId === userId) || (r.type === 'CLAN' && !!clanId && r.clanId === clanId)
     )).sort((a,b)=> b.discountRate - a.discountRate);
   }
@@ -58,6 +59,7 @@ function makeCampaign(overrides: Partial<CampaignRecord> = {}): CampaignRecord {
   return {
     campaignId: 'c1',
     name: 'Genel',
+    code: null,
     type: 'GENERAL',
     discountRate: 20,
     usageLimit: 2,

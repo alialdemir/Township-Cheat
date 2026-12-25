@@ -19,6 +19,8 @@ export interface InitiatePaymentInput {
   clanId?: string | null;
   packageId: string;
   gameFileId: string;
+  /** Optional user-entered coupon code. Applied only when explicitly provided. */
+  campaignCode?: string;
   /** Opaque token from hosted tokenization; raw card numbers/CVC are rejected at the route. */
   paymentToken?: string;
 }
@@ -189,6 +191,7 @@ export class OrderPaymentService implements PaymentService {
           paymentId,
           transactionId,
           originalPrice: purchase.price,
+          campaignCode: input.campaignCode,
           now: timestamp,
         })
       : null;

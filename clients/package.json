@@ -20,6 +20,7 @@
     "build": "yarn workspaces foreach --all --exclude next-app --exclude desktop run build",
     "desktop": "yarn workspace desktop dev",
     "desktop:start": "yarn workspace desktop start",
+    "desktop:build": "yarn workspace desktop build",
     "upgrade:tamagui": "yarn up '*tamagui*'@latest '@tamagui/*'@latest",
     "upgrade:tamagui:canary": "yarn up '*tamagui*'@canary '@tamagui/*'@canary",
     "check-tamagui": "tamagui check",

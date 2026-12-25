@@ -107,13 +107,14 @@ export function CheckoutScreen({ onBack, onSuccess }: Props) {
       if (!order.packageId || !gameFileId || !loadBackendToken()) {
         return setError('Backend oturumu veya paket bilgisi eksik. Lütfen tekrar bağlanın.')
       }
-      const paymentToken =
-        typeof sessionStorage !== 'undefined'
-          ? (sessionStorage.getItem('township-payment-token') ?? undefined)
-          : undefined
-      if (!paymentToken) {
+      const resolvedPaymentToken =
+        paymentToken.trim() ||
+        (typeof sessionStorage !== 'undefined'
+          ? (sessionStorage.getItem('township-payment-token') ?? '')
+          : '')
+      if (!resolvedPaymentToken) {
         return setError(
-          "Gerçek ödeme için PCI-uyumlu hosted tokenization gerekli. Ham kart verisi backend'e gönderilmez; token'ı sessionStorage['township-payment-token'] olarak sağlayın.",
+          "Gerçek ödeme için hosted ödeme tokenı gerekli. Ham kart verisi backend'e gönderilmez. Ödeme sağlayıcısından alınan tokenı aşağıdaki alana yapıştırın.",
         )
       }
 
@@ -122,7 +123,8 @@ export function CheckoutScreen({ onBack, onSuccess }: Props) {
         const payment = await purchasePackage({
           packageId: order.packageId,
           gameFileId,
-          paymentToken,
+          ...(couponCode.trim() ? { campaignCode: couponCode.trim() } : {}),
+          paymentToken: resolvedPaymentToken,
         })
         if (payment.status === 'FAILED') {
           throw new Error(payment.failureReason || 'Ödeme başarısız oldu.')
@@ -406,10 +408,30 @@ export function CheckoutScreen({ onBack, onSuccess }: Props) {
                       <Lock size={18} color="$green10" />
                       <Paragraph size="$2" color="$color11" flex={1}>
                         Gerçek modda ham kart verisi frontend/backend tarafından saklanmaz veya loglanmaz.
-                        Ödeme, PCI uyumlu hosted tokenization ile alınan <Text fontWeight="700">paymentToken</Text> üzerinden
-                        başlatılır; backend'e yalnızca <Text fontWeight="700">packageId + gameFileId</Text> (+ token) gider.
+                        Ödeme, PCI uyumlu hosted tokenization ile alınan token üzerinden başlatılır.
                       </Paragraph>
                     </XStack>
+                    <Field label="Kupon Kodu (opsiyonel)">
+                      <InputLike
+                        value={couponCode}
+                        onChangeText={setCouponCode}
+                        placeholder="Kupon kodunu girin"
+                        autoCapitalize="characters"
+                        autoCorrect={false}
+                      />
+                    </Field>
+                    <Field label="Hosted Ödeme Tokenı">
+                      <InputLike
+                        value={paymentToken}
+                        onChangeText={setPaymentToken}
+                        placeholder="Ödeme sağlayıcısından alınan token"
+                        autoCapitalize="none"
+                        autoCorrect={false}
+                      />
+                    </Field>
+                    <Text fontSize={11} color="$color10">
+                      Token ayrıca <Text fontWeight="700">sessionStorage['township-payment-token']</Text> ile sağlanabilir.
+                    </Text>
                   </YStack>
                 ) : (
                   <>
@@ -482,6 +504,15 @@ export function CheckoutScreen({ onBack, onSuccess }: Props) {
                         </Field>
                       </YStack>
                     </XStack>
+                    <Field label="Kupon Kodu (opsiyonel)">
+                      <InputLike
+                        value={couponCode}
+                        onChangeText={setCouponCode}
+                        placeholder="Kupon kodunu girin"
+                        autoCapitalize="characters"
+                        autoCorrect={false}
+                      />
+                    </Field>
                   </>
                 )}
 

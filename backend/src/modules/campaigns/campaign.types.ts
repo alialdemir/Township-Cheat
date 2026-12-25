@@ -5,6 +5,8 @@ export type CampaignType = 'CLAN' | 'USER' | 'GENERAL';
 export interface CampaignRecord {
   campaignId: string;
   name: string;
+  /** Optional user-entered coupon code. When set, discount applies only if the code is submitted. */
+  code: string | null;
   type: CampaignType;
   discountRate: number; // percentage 0-100
   usageLimit: number;
@@ -36,6 +38,7 @@ export interface CampaignUsageRecord {
 
 export interface CreateCampaignInput {
   name: string;
+  code?: string | null;
   type: CampaignType;
   discountRate: number;
   usageLimit: number;
@@ -60,6 +63,7 @@ export interface CampaignUsageView extends CampaignUsageRecord {
 export interface CampaignRepository {
   insert(record: CampaignRecord): Promise<CampaignRecord>;
   findById(campaignId: string): Promise<CampaignRecord | null>;
+  findByCode(code: string): Promise<CampaignRecord | null>;
   list(): Promise<CampaignRecord[]>;
   update(campaignId: string, patch: Partial<CampaignRecord>): Promise<CampaignRecord | null>;
   findActiveCandidates(now: Date, userId: string, clanId: string | null): Promise<CampaignRecord[]>;
@@ -105,6 +109,7 @@ export interface CampaignService {
     paymentId: string;
     transactionId: string;
     originalPrice: number;
+    campaignCode?: string | null;
     now?: Date;
   }): Promise<AppliedCampaign | null>;
   finalizeReservation(args: { campaignId: string; userId: string; paymentId: string }): Promise<void>;

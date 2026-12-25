@@ -82,17 +82,17 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
       .then((data) => {
         if (!mounted) return
         setCatalog(data)
-        // const first = data.categories[0]
-        // if (first) {
-        // setCustomAmount(first.defaultCustom)
-        // // preselect popular package for a lively initial state
-        // const popular =
-        //   first.packages.find((p) => p.badge?.toLowerCase().includes('pop')) || first.packages[1]
-        // if (popular) {
-        //   setSelectedPackageId(popular.id)
-        //   setSelectedMode('package')
-        // }
-        // }
+        const first = data.categories[0]
+        if (first) {
+          setCustomAmount(first.defaultCustom)
+          // preselect popular package for a lively initial state
+          const popular =
+            first.packages.find((p) => p.badge?.toLowerCase().includes('pop')) || first.packages[1]
+          if (popular) {
+            setSelectedPackageId(popular.id)
+            setSelectedMode('package')
+          }
+        }
       })
       .catch((e: unknown) => {
         if (mounted) setError(e instanceof Error ? e.message : 'Katalog yüklenemedi')
@@ -366,7 +366,7 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
         </YStack>
       </YStack>
 
-      <ScrollView flex={1} contentContainerStyle={{ paddingBottom: 140 }}>
+      <ScrollView flex={1} contentContainerStyle={{ paddingBottom: 40 }}>
         <YStack
           maxWidth={1280}
           width="100%"

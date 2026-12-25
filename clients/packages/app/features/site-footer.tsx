@@ -113,23 +113,6 @@ export function SiteFooter() {
               saklanmaz.
             </Paragraph>
 
-            <XStack items="center" gap="$2" flexWrap="wrap">
-              <XStack
-                bg="white"
-                borderWidth={1}
-                borderColor="$color5"
-                borderRadius="$4"
-                px="$2"
-                py="$1.5"
-                items="center"
-              >
-                <img
-                  src="/iyzico/iyzico-ile-ode-colored.png"
-                  alt="iyzico ile öde"
-                  style={{ height: 28, width: 'auto', display: 'block' }}
-                />
-              </XStack>
-            </XStack>
 
             <XStack
               bg="white"

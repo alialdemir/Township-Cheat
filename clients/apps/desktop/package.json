@@ -23,6 +23,12 @@
       "package.json",
       ".env"
     ],
+    "extraResources": [
+      {
+        "from": ".env",
+        "to": ".env"
+      }
+    ],
     "mac": {
       "target": [
         "dmg",

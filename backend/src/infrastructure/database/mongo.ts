@@ -71,6 +71,7 @@ export class MongoConnection {
       db.collection(COLLECTIONS.transactions).createIndex({ transactionId: 1 }, { unique: true }),
       db.collection(COLLECTIONS.transactions).createIndex({ status: 1, updatedAt: 1 }),
       db.collection(COLLECTIONS.campaigns).createIndex({ campaignId: 1 }, { unique: true }),
+      db.collection(COLLECTIONS.campaigns).createIndex({ code: 1 }, { unique: true, sparse: true }),
       db.collection(COLLECTIONS.campaigns).createIndex({ type: 1, active: 1, startsAt: 1, endsAt: 1 }),
       db.collection(COLLECTIONS.campaigns).createIndex({ clanId: 1, active: 1 }),
       db.collection(COLLECTIONS.campaigns).createIndex({ userId: 1, active: 1 }),

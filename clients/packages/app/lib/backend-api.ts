@@ -74,6 +74,8 @@ export type AuthenticatedSession = {
 export type PurchaseRequest = {
   packageId: string
   gameFileId: string
+  /** Optional user-entered coupon code. */
+  campaignCode?: string
   /** Opaque token from PCI-compliant hosted tokenization; never a raw PAN/CVC. */
   paymentToken?: string
 }
@@ -224,15 +226,17 @@ export async function saveUpdatedXml(fileId: string): Promise<void> {
   URL.revokeObjectURL(url)
 }
 
-/** Strict body allowlist: yalnızca packageId + gameFileId (+ opsiyonel paymentToken). */
+/** Strict body allowlist: yalnızca packageId + gameFileId (+ opsiyonel coupon/token). */
 export function buildPurchaseBody(input: PurchaseRequest): {
   packageId: string
   gameFileId: string
+  campaignCode?: string
   paymentToken?: string
 } {
   return {
     packageId: input.packageId,
     gameFileId: input.gameFileId,
+    ...(input.campaignCode?.trim() ? { campaignCode: input.campaignCode.trim() } : {}),
     ...(input.paymentToken ? { paymentToken: input.paymentToken } : {}),
   }
 }
