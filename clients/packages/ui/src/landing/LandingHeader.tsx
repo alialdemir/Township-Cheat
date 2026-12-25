@@ -23,7 +23,7 @@ export const LandingHeader = () => {
     >
       <XStack
         width="100%"
-        paddingHorizontal="$4"
+        paddingHorizontal="$12"
         paddingVertical="$3"
         alignItems="center"
         justifyContent="space-between"
@@ -59,7 +59,9 @@ export const LandingHeader = () => {
           <Anchor href="#sss" color={'$color10'}>
             Yardım
           </Anchor>
-          <PrimaryButton onPress={() => handleNavigate('baglan')}>Hemen başlayın →</PrimaryButton>
+          <XStack>
+            <PrimaryButton onPress={() => handleNavigate('baglan')}>Hemen başlayın →</PrimaryButton>
+          </XStack>
         </XStack>
 
         {/* Mobile Hamburger: 768px altı */}
@@ -107,8 +109,9 @@ export const LandingHeader = () => {
               {item.label}
             </Anchor>
           ))}
-
-          <PrimaryButton onPress={() => handleNavigate('baglan')}>Hemen başlayın →</PrimaryButton>
+          <XStack>
+            <PrimaryButton onPress={() => handleNavigate('baglan')}>Hemen başlayın →</PrimaryButton>
+          </XStack>
         </YStack>
       )}
     </YStack>

@@ -1,4 +1,4 @@
-import { YStack, XStack, H1, Paragraph,Text } from 'tamagui'
+import { YStack, XStack, H1, Paragraph, Text } from 'tamagui'
 import { BrandButton } from '../components'
 import { PageContainer } from './PageContainer'
 import { QuickUploadButton } from './QuickUploadButton'
@@ -36,20 +36,24 @@ export const LandingHero = ({
             </Paragraph>
 
             <XStack flexWrap="wrap" gap="$3" items="flex-start">
-              <QuickUploadButton
-                label="GameInfo.xml yükle ve başla →"
-                tone="primary"
-                isBackendEnabled={isBackendEnabled}
-                loginWithGameFile={loginWithGameFile}
-                readFileAsText={readFileAsText}
-                saveSession={saveSession}
-              />
-              <BrandButton
-                label="Adımları incele"
-                tone="outline"
-                size="$5"
-                onPress={() => scrollTo('nasil-calisir')}
-              />
+              <XStack>
+                <QuickUploadButton
+                  label="GameInfo.xml yükle ve başla →"
+                  tone="primary"
+                  isBackendEnabled={isBackendEnabled}
+                  loginWithGameFile={loginWithGameFile}
+                  readFileAsText={readFileAsText}
+                  saveSession={saveSession}
+                />
+              </XStack>
+
+              <XStack>
+                <BrandButton
+                  label="Adımları incele"
+                  variant="ghost"
+                  onPress={() => scrollTo('nasil-calisir')}
+                />
+              </XStack>
             </XStack>
             <Text color="$color10" fontSize="$2">
               Dosyayı biliyorsan seç, doğrulanınca mağazaya geçersin. İlk kez yapacaksan aşağıdaki

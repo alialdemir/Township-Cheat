@@ -14,6 +14,8 @@ import {
   Text,
   XStack,
   YStack,
+  BrandLogo,
+  ResourceIcon,
 } from '@my/ui'
 
 import {
@@ -61,30 +63,6 @@ const iconByName: Record<string, any> = {
   star: Star,
   sparkles: Sparkles,
   gift: Gift,
-}
-
-const iconImageByName: Record<string, string> = {
-  Coins: '/icons/coin.webp',
-  Banknote: '/icons/Cash.webp',
-  Cash: '/icons/Cash.webp',
-  Coin2: '/icons/coin.webp',
-  gold: '/icons/coin.webp',
-  tcash: '/icons/Cash.webp',
-}
-
-function ResourceIcon({ name, size = 20 }: { name: string; size?: number }) {
-  const src = iconImageByName[name]
-  if (src) {
-    return (
-      <img
-        src={src}
-        alt=""
-        style={{ width: size, height: size, objectFit: 'contain', display: 'block' }}
-      />
-    )
-  }
-  const Icon = iconByName[name] ?? Coins
-  return <Icon size={size} color="$accent10" />
 }
 
 // Tüm renkler themes.ts'ten gelir.
@@ -377,30 +355,28 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
 
           {/* Kategori filtreleri: ilk başta Tümü seçili */}
           <XStack gap="$2" flexWrap="wrap">
-            <BrandButton
-              label="Tümü"
-              tone={isAll ? 'primary' : 'outline'}
-              size="$3"
-              onPress={() => onSelectCategory('all')}
-            />
+            <XStack width="auto">
+              <BrandButton
+                variant={isAll ? 'primary' : 'ghost'}
+                size="sm"
+                label="Tümü"
+                onPress={() => onSelectCategory('all')}
+              />
+            </XStack>
+
             {catalog.categories.map((cat) => {
               const active = !isAll && cat.id === activeCategoryId
               return (
-                <Button
-                  key={cat.id}
-                  size="$3"
-                  borderRadius="$10"
-                  bg={active ? '$green9' : '$background'}
-                  borderWidth={1}
-                  borderColor={active ? '$green9' : '$color5'}
-                  icon={<ResourceIcon name={cat.icon} size={16} />}
-                  onPress={() => onSelectCategory(cat.id)}
-                  pressStyle={{ opacity: 0.9 }}
-                >
-                  <Text fontWeight="700" color={active ? 'white' : '$color11'}>
-                    {cat.name}
-                  </Text>
-                </Button>
+                <XStack width="auto">
+                  <BrandButton
+                    key={cat.id}
+                    size="sm"
+                    variant={active ? 'primary' : 'ghost'}
+                    leftIcon={<ResourceIcon name={cat.icon} size={16} />}
+                    onPress={() => onSelectCategory(cat.id)}
+                    label={cat.name}
+                  />
+                </XStack>
               )
             })}
           </XStack>
@@ -452,26 +428,18 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
             </XStack>
 
             <XStack gap="$2" flexWrap="wrap">
-              {catalog.giftActions.map((gift) => {
-                const GiftIcon = iconByName[gift.icon] ?? Gift
-                return (
-                  <Button
+              {catalog.giftActions.map((gift) =>  (
+                <XStack>
+                  <BrandButton
                     key={gift.id}
-                    size="$3"
-                    bg={tone.bgSoft}
-                    borderWidth={1}
-                    borderColor={tone.border}
-                    borderRadius="$10"
-                    icon={<GiftIcon size={16} color={tone.text} />}
+                    size="sm"
+                    variant="ghost"
+                    leftIcon={<ResourceIcon name={gift.icon} size={20} />}
                     onPress={() => handleGift(gift)}
-                    pressStyle={{ opacity: 0.9, scale: 0.99 }}
-                  >
-                    <Text fontWeight="700" color={tone.text} fontSize={12}>
-                      {gift.label}
-                    </Text>
-                  </Button>
-                )
-              })}
+                    label={gift.label}
+                  />
+                </XStack>
+              ))}
             </XStack>
           </XStack>
 

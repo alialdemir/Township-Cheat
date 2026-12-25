@@ -10,22 +10,27 @@ export default function Page() {
   const router = useRouter()
   const [ready, setReady] = useState(false)
 
-  useEffect(() => {
-    const session = loadSession()
-    if (!session) {
-      router.replace('/landing')
-      return
-    }
-    setReady(true)
-  }, [router])
+  // useEffect(() => {
+  //   const session = loadSession()
+  //   if (!session) {
+  //     router.replace('/landing')
+  //     return
+  //   }
+  // setReady(true)
+  // }, [router])
 
-  if (!ready) {
-    return (
-      <YStack flex={1} minHeight="100vh" items="center" justify="center" bg="$background">
-        <Spinner size="large" color="$green9" />
-      </YStack>
-    )
-  }
+  // if (!ready) {
+  //   return (
+  //     <YStack flex={1} minHeight="100vh" items="center" justify="center" bg="$background">
+  //       <Spinner size="large" color="$green9" />
+  //     </YStack>
+  //   )
+  // }
 
-  return <StoreScreen onLogout={() => router.push('/landing')} onCheckout={() => router.push('/checkout')} />
+  return (
+    <StoreScreen
+      onLogout={() => router.push('/landing')}
+      onCheckout={() => router.push('/checkout')}
+    />
+  )
 }

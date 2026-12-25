@@ -14,7 +14,7 @@ export function BrandLogo({ size = 44, showText = true, subtitle, name = 'Townsh
   return (
     <XStack items="center" gap="$3">
       <Image
-        source={{ uri: '/icons/logo.jpeg' }}
+        src="/icons/logo.jpeg"
         width={size}
         height={size}
         borderRadius={Math.max(10, Math.round(size * 0.22))}

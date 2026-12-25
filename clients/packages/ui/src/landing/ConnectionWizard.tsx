@@ -156,27 +156,25 @@ export const ConnectionWizard = ({
             </Paragraph>
 
             <XStack gap="$3" flexWrap="wrap">
-              <BrandButton
-                label="✓ Evet, bağlı"
-                tone={linked === true ? 'primary' : 'outline'}
-                flex={1}
-                minWidth={180}
-                onPress={() => {
-                  setLinked(true)
-                  scrollTo('bilgisayar')
-                }}
-              />
+              <XStack gap="$3" width="%50">
+                <BrandButton
+                  label="✓ Evet, bağlı"
+                  variant={linked === true ? 'primary' : 'ghost'}
+                  onPress={() => {
+                    setLinked(true)
+                    scrollTo('bilgisayar')
+                  }}
+                />
 
-              <BrandButton
-                label="📱 Hayır, bağlı değil"
-                tone={linked === false ? 'primary' : 'outline'}
-                flex={1}
-                minWidth={180}
-                onPress={() => {
-                  setLinked(false)
-                  scrollTo('telefon-adimlari')
-                }}
-              />
+                <BrandButton
+                  label="📱 Hayır, bağlı değil"
+                  variant={linked === false ? 'primary' : 'ghost'}
+                  onPress={() => {
+                    setLinked(false)
+                    scrollTo('telefon-adimlari')
+                  }}
+                />
+              </XStack>
             </XStack>
           </Card>
 
@@ -309,17 +307,18 @@ export const ConnectionWizard = ({
 
                 <XStack gap="$3">
                   {(['windows', 'macos'] as Platform[]).map((item) => (
-                    <BrandButton
-                      key={item}
-                      label={item === 'windows' ? '⊞ Windows' : ' macOS'}
-                      tone={platform === item ? 'primary' : 'outline'}
-                      flex={1}
-                      onPress={() => {
-                        setPlatform(item)
-                        setFile(null)
-                        setStatus('idle')
-                      }}
-                    />
+                    <XStack width="51%">
+                      <BrandButton
+                        key={item}
+                        label={item === 'windows' ? '⊞ Windows' : ' macOS'}
+                        variant={platform === item ? 'primary' : 'ghost'}
+                        onPress={() => {
+                          setPlatform(item)
+                          setFile(null)
+                          setStatus('idle')
+                        }}
+                      />
+                    </XStack>
                   ))}
                 </XStack>
 

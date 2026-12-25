@@ -101,9 +101,9 @@ export type CompletedOrder = OrderSelection & {
 
 export async function fetchCatalog(): Promise<Catalog> {
   const { getBackendCatalog, isBackendEnabled } = await import('./backend-api')
-  if (isBackendEnabled()) {
-    return getBackendCatalog()
-  }
+  // if (isBackendEnabled()) {
+  //   return getBackendCatalog()
+  // }
   const res = await fetch('/data/catalog.json', { cache: 'no-store' })
   if (!res.ok) throw new Error('Katalog yüklenemedi')
   return (await res.json()) as Catalog

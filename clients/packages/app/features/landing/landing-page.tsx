@@ -2,7 +2,7 @@
 
 import { isBackendEnabled, loginWithGameFile } from '../../lib/backend-api'
 import { readFileAsText, saveSession } from '../../lib/catalog'
-import { YStack } from 'tamagui'
+import { YStack, ScrollView } from 'tamagui'
 import {
   LandingHeader,
   PageContainer,
@@ -20,36 +20,38 @@ export const LandingPage = () => {
     <YStack flex={1} backgroundColor={'$background'}>
       <LandingHeader />
 
-      <LandingHero
-        isBackendEnabled={isBackendEnabled}
-        loginWithGameFile={loginWithGameFile}
-        readFileAsText={readFileAsText}
-        saveSession={saveSession}
-      />
+      <ScrollView flex={1} contentContainerStyle={{ paddingBottom: 140 }}>
+        <LandingHero
+          isBackendEnabled={isBackendEnabled}
+          loginWithGameFile={loginWithGameFile}
+          readFileAsText={readFileAsText}
+          saveSession={saveSession}
+        />
 
-      <HowItWorks />
+        <HowItWorks />
 
-      <ConnectionWizard
-        isBackendEnabled={isBackendEnabled}
-        loginWithGameFile={loginWithGameFile}
-        readFileAsText={readFileAsText}
-        saveSession={saveSession}
-      />
+        <ConnectionWizard
+          isBackendEnabled={isBackendEnabled}
+          loginWithGameFile={loginWithGameFile}
+          readFileAsText={readFileAsText}
+          saveSession={saveSession}
+        />
 
-      <TrustSection />
+        <TrustSection />
 
-      <PageContainer>
-        <YStack id="sss" paddingVertical="$7" gap="$4">
-          <SectionTitle
-            eyebrow="YARDIM"
-            title="Sıkça sorulan sorular"
-            description="Aklınıza takılan soruların cevaplarını burada bulabilirsiniz."
-          />
-          <FAQSection />
-        </YStack>
-      </PageContainer>
+        <PageContainer>
+          <YStack id="sss" paddingVertical="$7" gap="$4">
+            <SectionTitle
+              eyebrow="YARDIM"
+              title="Sıkça sorulan sorular"
+              description="Aklınıza takılan soruların cevaplarını burada bulabilirsiniz."
+            />
+            <FAQSection />
+          </YStack>
+        </PageContainer>
 
-      <SiteFooter />
+        <SiteFooter />
+      </ScrollView>
     </YStack>
   )
 }
