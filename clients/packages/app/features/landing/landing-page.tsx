@@ -1,4 +1,4 @@
-'use client'
+//  'use client'
 
 import { isBackendEnabled, loginWithGameFile } from '../../lib/backend-api'
 import { readFileAsText, saveSession } from '../../lib/catalog'
@@ -20,7 +20,7 @@ export const LandingPage = () => {
     <YStack flex={1} backgroundColor={'$background'}>
       <LandingHeader />
 
-      <ScrollView flex={1} contentContainerStyle={{ paddingBottom: 140 }}>
+      <ScrollView flex={1}>
         <LandingHero
           isBackendEnabled={isBackendEnabled}
           loginWithGameFile={loginWithGameFile}

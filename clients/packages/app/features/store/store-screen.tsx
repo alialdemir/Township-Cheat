@@ -405,7 +405,7 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
                   Bağlantı aktif · #{townTag} {townName}
                 </Text>
                 <Text fontSize={12} color="$color10">
-                  Paket seç veya test için anında hediye kaynak al.
+                  İlk defa girdiğiniz için Ödül kazandınız! Hemen alın!
                 </Text>
               </YStack>
             </XStack>
@@ -453,9 +453,9 @@ export function StoreScreen({ onLogout, onCheckout }: Props) {
                 {!isAll && !isBackendEnabled() ? (
                   <BrandButton
                     label={customOpen ? 'Özel Miktarı Gizle' : 'Özel Miktar Ekle'}
-                    tone="outline"
-                    size="$3"
-                    iconAfter={
+                    variant="ghost"
+                    size="sm"
+                    leftIcon={
                       customOpen ? (
                         <ChevronUp size={16} color="$green10" />
                       ) : (

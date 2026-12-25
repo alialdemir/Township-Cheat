@@ -156,7 +156,7 @@ export const ConnectionWizard = ({
             </Paragraph>
 
             <XStack gap="$3" flexWrap="wrap">
-              <XStack gap="$3" width="%50">
+              <XStack gap="$3" width="50%">
                 <BrandButton
                   label="✓ Evet, bağlı"
                   variant={linked === true ? 'primary' : 'ghost'}
