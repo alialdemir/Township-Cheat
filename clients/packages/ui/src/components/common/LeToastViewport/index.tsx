@@ -31,16 +31,19 @@ export const LeToastViewport = () => {
           key={toast.id}
           pointerEvents="auto"
           bg={"$background" as any}
-          borderWidth={1}
-          borderColor={borderColors[toast.type] ?? '$borderColor'}
-          rounded={8}
-          p={12}
-          minW={260}
-          maxW={420}
-          elevation={2}
+          {...({
+            borderWidth: 1,
+            borderStyle: 'solid',
+            borderColor: borderColors[toast.type] ?? '$borderColor',
+            rounded: 8,
+            p: 12,
+            minW: 260,
+            maxW: 420,
+            elevation: 2,
+            gap: 4,
+          } as any)}
           pressStyle={{ opacity: 0.9 }}
           onPress={() => hide(toast.id)}
-          gap={4}
         >
           <Text fontWeight="700">{toast.title}</Text>
           {!!toast.message && toast.message !== toast.title && (
