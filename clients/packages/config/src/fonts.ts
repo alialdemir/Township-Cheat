@@ -145,4 +145,8 @@ export const fonts = {
   heading: headingFont,
   body: bodyFont,
   mono: monoFont,
+  // Aliases used by screen classes (design roles map to DM Sans family).
+  headline: headingFont,
+  title: headingFont,
+  label: bodyFont,
 }
