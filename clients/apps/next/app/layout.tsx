@@ -1,11 +1,12 @@
 import { Provider } from '@repo/app/provider'
+import { providerContainer } from '../utils/provider-container'
 import '../public/tamagui.generated.css'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="tr" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body>
-        <Provider>{children}</Provider>
+        <Provider providerContainer={providerContainer}>{children}</Provider>
       </body>
     </html>
   )

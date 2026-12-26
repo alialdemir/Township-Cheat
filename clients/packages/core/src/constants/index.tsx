@@ -1,1 +1,1 @@
-export const APP_NAME = 'MyApp'
+export * from './config-global'

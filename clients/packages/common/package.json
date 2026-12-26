@@ -4,5 +4,10 @@
   "private": true,
   "exports": {
     ".": "./src/index.tsx"
+  },
+  "dependencies": {
+    "@repo/core": "workspace:*",
+    "@repo/query": "workspace:*",
+    "axios": "^1.13.2"
   }
 }
