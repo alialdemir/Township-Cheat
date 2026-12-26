@@ -7,7 +7,7 @@ import { loadUILanguage, resources, UI_LANGUAGES, type UILanguage } from './loca
 export { i18n }
 
 const STORAGE_KEY = 'ui-language'
-const DEFAULT_LANGUAGE: UILanguage = 'en'
+const DEFAULT_LANGUAGE: UILanguage = 'tr'
 const loadedLanguages = new Set<UILanguage>([DEFAULT_LANGUAGE])
 
 function getStoredLanguage(): UILanguage | null {

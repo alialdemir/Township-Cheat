@@ -1,3 +1,129 @@
-import { defaultConfig } from '@tamagui/config/v6'
+/**
+ * Township Market design tokens (DESIGN.md / light theme).
+ * Keep semantic names aligned with Tamagui theme keys used across the app.
+ */
+export const lightTheme = {
+  background: '#FFFFFF',
+  backgroundHover: '#F6FAF4',
+  backgroundPress: '#EFF5ED',
+  backgroundFocus: '#EFF5ED',
+  backgroundStrong: '#EFF5ED',
+  backgroundTransparent: 'rgba(255,255,255,0)',
 
-export const themes = defaultConfig.themes
+  color: '#171D18',
+  colorHover: '#2C322C',
+  colorPress: '#171D18',
+  colorFocus: '#171D18',
+  colorTransparent: 'rgba(23,29,24,0)',
+
+  borderColor: '#BDCABD',
+  borderColorHover: '#6E7A6F',
+  borderColorPress: '#6E7A6F',
+  borderColorFocus: '#006A38',
+
+  placeholderColor: '#6E7A6F',
+  outlineColor: '#BDCABD',
+
+  // Semantic surfaces
+  surface: '#FFFFFF',
+  surfaceDim: '#D6DCD3',
+  surfaceBright: '#FFFFFF',
+  surfaceContainerLowest: '#FFFFFF',
+  surfaceContainerLow: '#EFF5ED',
+  surfaceContainer: '#EAF0E7',
+  surfaceContainerHigh: '#E4EAE1',
+  surfaceContainerHighest: '#DEE4DC',
+
+  onSurface: '#171D18',
+  onSurfaceVariant: '#3E4A40',
+  outline: '#6E7A6F',
+  outlineVariant: '#BDCABD',
+  inverseSurface: '#2C322C',
+  inverseOnSurface: '#EDF2EA',
+  inversePrimary: '#70DC93',
+
+  // Brand / roles
+  primary: '#006A38',
+  onPrimary: '#FFFFFF',
+  primaryContainer: '#008648',
+  onPrimaryContainer: '#F6FFF4',
+
+  secondary: '#904D00',
+  onSecondary: '#FFFFFF',
+  secondaryContainer: '#FE932C',
+  onSecondaryContainer: '#663500',
+
+  tertiary: '#BA0035',
+  onTertiary: '#FFFFFF',
+  tertiaryContainer: '#E21E49',
+  onTertiaryContainer: '#FFFBFF',
+
+  success: '#006A38',
+  onSuccess: '#FFFFFF',
+  warning: '#904D00',
+  onWarning: '#FFFFFF',
+  info: '#0369A1',
+  onInfo: '#FFFFFF',
+
+  error: '#BA1A1A',
+  onError: '#FFFFFF',
+  errorContainer: '#FFDAD6',
+  onErrorContainer: '#93000A',
+
+  shadowColor: '#000000',
+  shadowColorHover: '#000000',
+} as const
+
+export const themes = {
+  light: lightTheme,
+  // Keep dark key present for Tamagui config compatibility; app defaults to light.
+  dark: {
+    ...lightTheme,
+    background: '#0F1510',
+    backgroundHover: '#171D18',
+    backgroundPress: '#1B211C',
+    backgroundFocus: '#1B211C',
+    backgroundStrong: '#171D18',
+    color: '#DEE4DC',
+    colorHover: '#EDF2EA',
+    colorPress: '#DEE4DC',
+    colorFocus: '#DEE4DC',
+    borderColor: '#3E4A40',
+    borderColorHover: '#889488',
+    borderColorPress: '#889488',
+    borderColorFocus: '#70DC93',
+    placeholderColor: '#889488',
+    outlineColor: '#3E4A40',
+    surface: '#0F1510',
+    surfaceDim: '#0F1510',
+    surfaceBright: '#353B35',
+    surfaceContainerLowest: '#0A100B',
+    surfaceContainerLow: '#171D18',
+    surfaceContainer: '#1B211C',
+    surfaceContainerHigh: '#252B26',
+    surfaceContainerHighest: '#303631',
+    onSurface: '#DEE4DC',
+    onSurfaceVariant: '#BDCABD',
+    outline: '#889488',
+    outlineVariant: '#3E4A40',
+    inverseSurface: '#DEE4DC',
+    inverseOnSurface: '#2C322C',
+    inversePrimary: '#006D39',
+    primary: '#70DC93',
+    onPrimary: '#00391B',
+    primaryContainer: '#35A462',
+    onPrimaryContainer: '#000B03',
+    secondary: '#FFB77D',
+    onSecondary: '#4D2600',
+    secondaryContainer: '#D97707',
+    onSecondaryContainer: '#3C1C00',
+    tertiary: '#FFB3B6',
+    onTertiary: '#68001A',
+    tertiaryContainer: '#FF5168',
+    onTertiaryContainer: '#1A0003',
+    error: '#FFB4AB',
+    onError: '#690005',
+    errorContainer: '#93000A',
+    onErrorContainer: '#FFDAD6',
+  },
+} as const

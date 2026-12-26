@@ -4,10 +4,10 @@ export class LanguageProvider implements ILanguageProvider {
   constructor(private store: StoreProvider) {}
 
   async getUILanguage(): Promise<string | null> {
-    return (await this.store.getStore<string>(UI_LANGUAGE_KEY)) ?? 'en'
+    return (await this.store.getStore<string>(UI_LANGUAGE_KEY)) ?? 'tr'
   }
 
   async getLearnedLanguage(): Promise<string | null> {
-    return (await this.store.getStore<string>('learned-language')) ?? 'en'
+    return (await this.store.getStore<string>('learned-language')) ?? 'tr'
   }
 }

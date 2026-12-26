@@ -1,20 +1,19 @@
-import en from './en'
+import tr from './tr'
 
-export const UI_LANGUAGES = ['en', 'tr'] as const
+export const UI_LANGUAGES = ['tr'] as const
 export type UILanguage = (typeof UI_LANGUAGES)[number]
 
 type Translation = Record<string, unknown>
 
 export const resources = {
-  en: { translation: en },
+  tr: { translation: tr },
 } as const
 
 const loaders: Record<UILanguage, () => Promise<{ default: Translation }>> = {
-  en: async () => ({ default: en as Translation }),
-  tr: () => import('./tr'),
+  tr: async () => ({ default: tr as Translation }),
 }
 
-const loaded = new Set<UILanguage>(['en'])
+const loaded = new Set<UILanguage>(['tr'])
 
 export async function loadUILanguage(lang: UILanguage): Promise<Translation | undefined> {
   if (loaded.has(lang)) return undefined
