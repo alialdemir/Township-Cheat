@@ -1,0 +1,17 @@
+node_modules
+.next
+.turbo
+.expo
+dist
+.tamagui
+*.generated.css
+.yarn/*
+*.tsbuildinfo
+.DS_Store
+.env
+.env.local
+credentials.json
+*.jks
+*.keystore
+/apps/expo/android
+/apps/expo/ios

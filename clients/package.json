@@ -1,0 +1,22 @@
+{
+  "name": "monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "web": "turbo run dev --filter=next-app",
+    "mobile": "yarn workspace expo-app start",
+    "build": "turbo run build",
+    "check": "turbo run check",
+    "lint": "biome lint apps/next/app apps/next/utils apps/expo/app apps/expo/utils packages",
+    "feature": "node scripts/new-feature.mjs"
+  },
+  "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "turbo": "^2.11.17",
+    "typescript": "^7.1.2"
+  }
+}

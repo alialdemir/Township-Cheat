@@ -1,0 +1,27 @@
+{
+  "name": "next-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tamagui generate-css && next dev",
+    "build": "tamagui build --target web ../../packages/ui/src -- next build",
+    "start": "next start",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repo/app": "workspace:*",
+    "next": "16.5.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native-web": "^0.22.0",
+    "tamagui": "^3.3.3"
+  },
+  "devDependencies": {
+    "@tamagui/cli": "^3.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  },
+  "packageManager": "yarn@4.19.0"
+}

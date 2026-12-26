@@ -1,0 +1,11 @@
+{
+  "name": "@repo/query",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.9"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@repo/config",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.tsx",
+    "./tamagui.config": "./src/tamagui.config.ts"
+  },
+  "dependencies": {
+    "@tamagui/config": "^3.3.3",
+    "tamagui": "^3.3.3"
+  }
+}
