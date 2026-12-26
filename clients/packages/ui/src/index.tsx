@@ -7,7 +7,6 @@ export * from './SwitchThemeButton'
 export * from './SwitchRouterButton'
 export * from './GalleryImage'
 export * from './components'
-export * from './landing'
 export * from './utils'
 
 // type augmentation for tamagui custom config

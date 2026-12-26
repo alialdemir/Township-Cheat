@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { Image } from 'tamagui'
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode, type Ref, type RefObject } from 'react'
+import { Image, useTheme, } from 'tamagui'
 import { View, Text } from '@tamagui/tailwind'
+import { Linking, useWindowDimensions } from 'react-native'
 
-const NAV = [
+const NAV: [string, SectionKey][] = [
   ['Nasıl Çalışır?', 'how'],
   ['Kolay Bağlantı', 'connect'],
   ['Desktop App', 'download'],
@@ -38,8 +39,10 @@ const FOOTER = {
   'YASAL': ['Hakkımızda', 'Mesafeli Satış Sözleşmesi', 'Ön Bilgilendirme Formu', 'Gizlilik Sözleşmesi', 'Teslimat ve İade Şartları', 'Çerez Politikası', 'Çerez Ayarları'],
 }
 
-const XStack = ({ className = '', ...props }) => <View className={`flex-row ${className}`} {...props} />
-const YStack = ({ className = '', ...props }) => <View className={`flex-col ${className}`} {...props} />
+type BoxProps = ComponentProps<typeof View>
+
+const XStack = ({ className = '', ...props }: BoxProps) => <View className={`flex-row ${className}`} {...props} />
+const YStack = ({ className = '', ...props }: BoxProps) => <View className={`flex-col ${className}`} {...props} />
 const TYPE = {
   'display-lg': 'font-heading text-display-lg-mobile md:text-display-lg md:leading-[55px] font-bold tracking-[-0.5px] md:tracking-[-1px]',
   'headline-lg': 'font-heading text-headline-lg font-bold tracking-[-0.5px]',
@@ -54,57 +57,95 @@ const TYPE = {
   mono: 'font-mono text-label-sm font-semibold tracking-[0.3px]',
 }
 
-const T = ({ v = 'body-md', className = '', ...props }) => (
+type TProps = ComponentProps<typeof Text> & { v?: keyof typeof TYPE }
+
+const T = ({ v = 'body-md', className = '', ...props }: TProps) => (
   <Text className={`text-on-surface ${TYPE[v]} ${className}`} {...props} />
 )
 
-const Icon = ({ name, size = 16, color = 'on-surface' }) => (
+type IconProps = { name: string; size?: number; color?: string }
+
+const Icon = ({ name, size = 16, color = 'on-surface' }: IconProps) => (
   <Text aria-hidden className={`text-${color}`} style={{ fontFamily: "'Material Symbols Outlined'", fontSize: size, lineHeight: `${size}px`, width: size, overflow: 'hidden' }}>{name}</Text>
 )
 
-const Pressable = ({ className = '', ...props }) => (
+const Pressable = ({ className = '', ...props }: BoxProps) => (
   <View role="button" tabIndex={0} className={`press:opacity-80 ${className}`} style={{ cursor: 'pointer' }} {...props} />
 )
 
-const VARIANTS = {
+type Variant = 'primary' | 'secondary' | 'outline'
+type Size = 'sm' | 'lg' | 'block'
+type SectionKey = 'how' | 'connect' | 'download' | 'security' | 'faq'
+
+const VARIANTS: Record<Variant, { box: string; color: string }> = {
   primary: { box: 'bg-primary border-primary hover:bg-primary-container', color: 'on-primary' },
   secondary: { box: 'bg-secondary-container border-outline-variant hover:opacity-90', color: 'on-surface' },
   outline: { box: 'bg-surface-container-low border-outline-variant hover:bg-surface-container', color: 'on-surface' },
 }
 
-const SIZES = {
-  sm: { box: 'px-5 py-[9px]', type: 'label-md' },
-  lg: { box: 'px-6 py-[11px]', type: 'label-lg' },
-  block: { box: 'px-5 py-3', type: 'label-md' },
+const SIZES: Record<Size, { box: string; type: keyof typeof TYPE }> = {
+  sm: { box: 'rounded-full px-5 py-[9px]', type: 'label-md' },
+  lg: { box: 'rounded-full px-6 py-[11px]', type: 'label-lg' },
+  block: { box: 'rounded-card px-5 py-[15px]', type: 'label-md' },
 }
 
-const Button = ({ icon, children, variant = 'primary', size = 'lg', className = '', onPress }) => {
+type ButtonProps = {
+  icon?: string
+  children: ReactNode
+  variant?: Variant
+  size?: Size
+  className?: string
+  selected?: boolean
+  onPress: () => void
+}
+
+const Button = ({ icon, children, variant = 'primary', size = 'lg', className = '', selected, onPress }: ButtonProps) => {
   const { box, color } = VARIANTS[variant]
+  const theme = useTheme()
+  const ring = selected ? { outlineStyle: 'solid' as const, outlineWidth: 2, outlineOffset: 2, outlineColor: theme.primary?.val } : undefined
   return (
-    <Pressable onPress={onPress} className={`flex-row items-center justify-center gap-gutter-sm rounded-full border ${box} ${SIZES[size].box} ${className}`}>
+    <Pressable onPress={onPress} aria-pressed={selected} style={{ cursor: 'pointer', ...ring }} className={`flex-row items-center justify-center gap-gutter-sm border ${box} ${SIZES[size].box} ${className}`}>
       {icon && <Icon name={icon} color={color} />}
       <T v={SIZES[size].type} className={`text-${color}`}>{children}</T>
     </Pressable>
   )
 }
 
-const NumberBadge = ({ n, size = 36 }) => (
+type RefProps = { sectionRef: Ref<any> }
+type GoToProps = { goTo: (key: SectionKey) => void }
+type SelectProps = { onSelect: (file: string) => void }
+
+const NumberBadge = ({ n, size = 36 }: { n: number; size?: number }) => (
   <View className="items-center justify-center rounded-full bg-primary" style={{ width: size, height: size }}>
     <T v="label-md" className="font-mono tabular-nums text-on-primary">{n}</T>
   </View>
 )
 
-const Card = ({ className = '', ...props }) => (
+const Card = ({ className = '', ...props }: BoxProps) => (
   <YStack className={`bg-surface border border-outline-variant rounded-card p-6 ${className}`} {...props} />
 )
 
-const Section = ({ className = '', gap = 'gap-6', sectionRef, children }) => (
+type SectionProps = {
+  className?: string
+  gap?: string
+  sectionRef?: Ref<any>
+  children: ReactNode
+}
+
+const Section = ({ className = '', gap = 'gap-6', sectionRef, children }: SectionProps) => (
   <View ref={sectionRef} className={`w-full border-b border-outline-variant px-page-margin py-gutter-xl ${className}`}>
     <YStack className={`w-full max-w-[1232px] mx-auto ${gap}`}>{children}</YStack>
   </View>
 )
 
-const Heading = ({ eyebrow, title, subtitle, small }) => (
+type HeadingProps = {
+  eyebrow?: string
+  title: string
+  subtitle: string
+  small?: boolean
+}
+
+const Heading = ({ eyebrow, title, subtitle, small }: HeadingProps) => (
   <YStack className={`items-center ${eyebrow ? 'gap-2' : 'gap-1'}`}>
     {eyebrow && <T v="label-sm" className="text-primary tracking-[0.6px]">{eyebrow}</T>}
     <T role="heading" v={small ? 'headline-md' : 'headline-lg'} className="text-center">{title}</T>
@@ -122,13 +163,19 @@ const Logo = () => (
   </XStack>
 )
 
-const NavLink = ({ label, onPress, active }) => (
+type NavLinkProps = {
+  label: string
+  onPress?: () => void
+  active?: boolean
+}
+
+const NavLink = ({ label, onPress, active }: NavLinkProps) => (
   <Pressable onPress={onPress}>
     <T v="label-md" className={`${active ? 'text-primary' : 'text-on-surface-variant hover:text-primary'}`}>{label}</T>
   </Pressable>
 )
 
-const HeaderDownload = ({ onPress }) => (
+const HeaderDownload = ({ onPress }: { onPress: () => void }) => (
   <>
     <View className="sm:hidden">
       <Button icon="download" size="sm" onPress={onPress}>İndir</Button>
@@ -139,7 +186,7 @@ const HeaderDownload = ({ onPress }) => (
   </>
 )
 
-const Header = ({ goTo }) => (
+const Header = ({ goTo }: GoToProps) => (
   <View className="w-full bg-surface border-b border-outline-variant px-page-margin py-[14px]" style={{ position: 'sticky', top: 0, zIndex: 30 }}>
     <XStack className="w-full max-w-[1232px] mx-auto items-center justify-between gap-3">
       <Logo />
@@ -152,7 +199,7 @@ const Header = ({ goTo }) => (
   </View>
 )
 
-const Feature = ({ children }) => (
+const Feature = ({ children }: { children: ReactNode }) => (
   <XStack className="items-center gap-2">
     <Icon name="check" color="primary" />
     <T v="label-md">{children}</T>
@@ -171,7 +218,7 @@ const HeroVisual = () => (
   </YStack>
 )
 
-const Hero = ({ goTo }) => (
+const Hero = ({ goTo }: GoToProps) => (
   <Section className="bg-surface">
     <YStack className="lg:flex-row gap-8 items-center">
       <YStack className="w-full lg:flex-1 gap-5">
@@ -203,7 +250,7 @@ const Hero = ({ goTo }) => (
   </Section>
 )
 
-const StepCard = ({ n, icon, title, text }) => (
+const StepCard = ({ n, icon, title, text }: { n: number; icon: string; title: string; text: string }) => (
   <Card className="w-full md:flex-1 gap-3">
     <XStack className="items-center justify-between">
       <NumberBadge n={n} />
@@ -214,7 +261,7 @@ const StepCard = ({ n, icon, title, text }) => (
   </Card>
 )
 
-const HowItWorks = ({ sectionRef }) => (
+const HowItWorks = ({ sectionRef }: RefProps) => (
   <Section sectionRef={sectionRef} className="bg-surface-container-low">
     <Heading eyebrow="NASIL ÇALIŞIR?" title="Karmaşık işlemlerle uğraşmayın" subtitle="Size gösterdiğimiz adımları takip edin. Bilgisayar kullanma konusunda uzman olmanıza gerek yok." />
     <YStack className="md:flex-row gap-4">
@@ -223,89 +270,120 @@ const HowItWorks = ({ sectionRef }) => (
   </Section>
 )
 
-const ConnectQuestion = ({ onDownload }) => {
-  const [linked, setLinked] = useState(null)
+const ConnectQuestion = ({ onDownload, onSelect }: { onDownload: () => void, onSelect: (linked: boolean) => void }) => {
+  const [linked, setLinked] = useState<boolean | null>(null)
   return (
     <Card className="bg-surface-container-low gap-2">
       <T v="title-md">1. Telefonunuzdaki oyun bir hesaba bağlı mı?</T>
       <T className="text-on-surface-variant">Oyununuz daha önce bir sosyal medya hesabına bağlandıysa ilk işlemi tekrar yapmanıza gerek yok.</T>
-      <YStack className="sm:flex-row gap-3 mt-1">
-        <Button icon="check" variant="secondary" size="block" className="sm:flex-1" onPress={() => setLinked(true)}>Evet, bağlı</Button>
-        <Button icon="smartphone" size="block" className="sm:flex-1" onPress={() => setLinked(false)}>Hayır, bağlı değil</Button>
+      <YStack className="sm:flex-row gap-3 mt-2">
+        <Button icon="check" variant="secondary" size="block" className="sm:flex-1" selected={linked === true} onPress={() => {
+          setLinked(true)
+          onSelect(true)
+          onDownload()
+        }}>Evet, bağlı</Button>
+        <Button icon="smartphone" size="block" className="sm:flex-1" selected={linked === false} onPress={() => {
+          setLinked(false)
+          onSelect(false)
+        }}>Hayır, bağlı değil</Button>
       </YStack>
-      {linked !== null && (
-        <XStack className="rounded-card border border-primary bg-surface p-3 items-center justify-between gap-3">
-          <T className="flex-1">
-            {linked
-              ? 'Harika! Hesabınız zaten bağlı. Doğrudan Desktop App indirebilirsiniz.'
-              : 'Aşağıdaki 3 adımı izleyerek telefonunuzdaki oyunu Facebook veya Apple hesabına bağlayın.'}
-          </T>
-          <Pressable onPress={onDownload}><T v="label-md" className="text-primary underline">İndirmeye Git</T></Pressable>
-        </XStack>
-      )}
     </Card>
   )
 }
 
-const MockButton = ({ children, slim, className = '', textClassName = '' }) => (
-  <View className={`items-center rounded-card border border-outline-variant bg-surface ${slim ? 'py-[5px]' : 'py-2'} ${className}`}>
-    <T v="label-sm" className={textClassName}>{children}</T>
+const B = ({ children }: { children: ReactNode }) => (
+  <Text className="font-body text-body-md font-bold text-on-surface-variant">{children}</Text>
+)
+
+const GameShot = ({ src, alt }: { src: string; alt: string }) => (
+  <View className="w-full mt-auto rounded-sm border border-outline-variant bg-surface-container-low overflow-hidden" style={{ aspectRatio: 1.6 }}>
+    <Image src={src} width="100%" height="100%" objectFit="cover" alt={alt} />
   </View>
 )
 
-const Mockup = ({ title, icon, color, children }) => (
-  <YStack className="rounded-card border border-outline-variant bg-surface-container-low p-4 gap-3">
-    <XStack className="justify-between items-center border-b border-outline-variant pb-2">
-      <T v="label-sm">{title}</T>
-      <Icon name={icon} color={color} />
-    </XStack>
-    {children}
-  </YStack>
-)
-
-const PhoneStep = ({ n, title, text, children }) => (
-  <Card className="w-full md:flex-1 gap-3">
+const PhoneStep = ({ n, title, image, children }: { n: number; title: string; image: string; children: ReactNode }) => (
+  <Card className="w-full lg:flex-1 gap-3">
     <XStack className="items-center gap-3">
-      <NumberBadge n={n} size={32} />
+      <NumberBadge n={n} size={40} />
       <T v="title-md" className="flex-1">{title}</T>
     </XStack>
-    <T className="text-on-surface-variant">{text}</T>
-    {children}
+    <T className="text-on-surface-variant mb-1">{children}</T>
+    <GameShot src={image} alt={title} />
   </Card>
 )
+const ConnectGame = ({
+  sectionRef,
+  onDownload,
+}: RefProps & { onDownload: () => void }) => {
+  const [linked, setLinked] = useState<boolean | null>(true)
 
-const ConnectGame = ({ sectionRef, onDownload }) => (
-  <Section sectionRef={sectionRef} className="bg-surface">
-    <Heading eyebrow="KOLAY BAĞLANTI" title="Oyununuzu bağlayın" subtitle="Birkaç basit adımda oyununuzu tanıtalım. Endişelenmeyin, her aşamada size yardımcı olacağız." />
-    <ConnectQuestion onDownload={onDownload} />
-    <Heading small title="Telefonunuzdaki oyunu hazırlayın" subtitle="Bu işlemi yalnızca bir kez yapmanız yeterlidir." />
-    <YStack className="md:flex-row gap-5">
-      <PhoneStep n={1} title="Oyunun ayarlarını açın" text="Telefonunuzda Township oyununu açın. Ekranın sağ üst köşesindeki menü simgesine basın, ardından dişli (Ayarlar) simgesine dokunun.">
-        <Mockup title="SETTINGS (AYARLAR)" icon="settings" color="on-surface-variant">
-          <XStack className="gap-2">
-            <MockButton className="flex-1">Support</MockButton>
-            <MockButton className="flex-1 bg-primary border-primary" textClassName="text-on-primary">Save Progress</MockButton>
-          </XStack>
-        </Mockup>
-      </PhoneStep>
-      <PhoneStep n={2} title="İlerlemenizi kaydedin" text={'"Save Progress" butonuna basın. Oyununuzu Facebook veya Apple hesabınıza bağlayarak köy ilerlemenizi buluta kaydedin.'}>
-        <Mockup title="SAVE PROGRESS" icon="cloud_done" color="primary">
-          <YStack className="gap-2">
-            <MockButton slim>Facebook ile Bağlan</MockButton>
-            <MockButton slim className="bg-inverse-surface border-inverse-surface" textClassName="text-inverse-on-surface">Apple ile Bağlan</MockButton>
+  const onSelect = (linked: boolean) => {
+    setLinked(linked)
+  }
+
+  return (
+    <Section sectionRef={sectionRef} className="bg-surface">
+      <Heading
+        eyebrow="KOLAY BAĞLANTI"
+        title="Oyununuzu bağlayın"
+        subtitle="Birkaç basit adımda oyununuzu tanıtalım. Endişelenmeyin, her aşamada size yardımcı olacağız."
+      />
+
+      <ConnectQuestion onDownload={onDownload} onSelect={onSelect} />
+
+      {!linked ? (
+        <>
+          <Heading
+            small
+            title="Telefonunuzdaki oyunu hazırlayın"
+            subtitle="Oyundan Ayarlar menüsüne girip İlerlemeyi Kaydet(Save Progress) üzerinden sosyal medya hesabınızı bağlayın. Bu işlemi yalnızca bir kez yapmanız yeterlidir."
+          />
+
+          <YStack className="lg:flex-row gap-5">
+            <PhoneStep
+              n={1}
+              title="Ayarlar menüsünü açın"
+              image="/icons/settings-menu.png"
+            >
+              Telefonunuzda Township oyununu açın. Sağ üstteki mavi menü
+              simgesine basın ve açılan çubuktan yeşil{' '}
+              <B>Ayarlar (Dişli)</B> ikonuna dokunun.
+            </PhoneStep>
+
+            <PhoneStep
+              n={2}
+              title={'"Save Progress"e tıklayın'}
+              image="/icons/settings.png"
+            >
+              Açılan <B>Ayarlar</B> penceresinde sağ taraftaki mavi <B> İlerlemeyi Kaydet (Save Progress) </B>butonuna tıklayın.
+            </PhoneStep>
+
+            <PhoneStep
+              n={3}
+              title="Sosyal medya hesabına bağlayın"
+              image="/icons/save-process.png"
+            >
+              Karşınıza gelen ekranda size uygun olan <B>sosyal medya ile giriş</B> seçeneğine tıklayıp hesabınıza bağlanarak ilerlemenizi kaydedin.
+            </PhoneStep>
           </YStack>
-        </Mockup>
-      </PhoneStep>
-    </YStack>
-    <Card className="bg-surface-container-low flex-row items-center gap-3 p-4">
-      <NumberBadge n={3} size={32} />
-      <YStack className="flex-1">
-        <T v="title-md">Telefonunuzdaki oyunu kapatın</T>
-        <T className="text-on-surface-variant">Senkronizasyon çakışması olmaması için telefonunuzdaki ve diğer cihazlardaki Township oyununu tamamen kapatın.</T>
-      </YStack>
-    </Card>
-  </Section>
-)
+
+          <Card className="bg-surface-container-low flex-row items-center gap-4 p-5">
+            <NumberBadge n={4} size={40} />
+
+            <YStack className="flex-1">
+              <T v="title-md">Telefonunuzdaki oyunu kapatın</T>
+              <T className="text-on-surface-variant">
+                Sosyal medya bağlantısını tamamladıktan sonra, senkronizasyon
+                çakışması olmaması için telefonunuzdaki ve diğer cihazlardaki
+                Township oyununu tamamen kapatın.
+              </T>
+            </YStack>
+          </Card>
+        </>
+      ) : null}
+    </Section>
+  )
+}
 
 const Warning = () => (
   <YStack className="rounded-card border-2 border-secondary bg-surface p-5 gap-2">
@@ -317,14 +395,115 @@ const Warning = () => (
   </YStack>
 )
 
-const AppPerk = ({ icon, children }) => (
+const TownshipDownloadWarning = () => {
+  const { width } = useWindowDimensions();
+  const isWide = width >= 1024;
+
+  const openLink = () => {
+    Linking.openURL('https://playrix.com/games/township');
+  };
+
+  return (
+    <Card
+      style={{
+        borderWidth: 1,
+        borderColor: '$borderColor',
+        backgroundColor: '$surface',
+        padding: 24,
+        gap: 16,
+        width: '100%',
+        flexDirection: isWide ? 'row' : 'column',
+        alignItems: isWide ? 'center' : 'stretch',
+      }}
+    >
+      <YStack
+        style={{
+          width: '100%',
+          flex: isWide ? 17 : undefined,
+          minWidth: 0,
+          gap: 12,
+        }}
+      >
+        <XStack
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 8,
+          }}
+        >
+          <Icon name="warning" size={20} color="primary" />
+
+          <T v="title-md">
+            Bilgisayarınızda Township kurulu değil mi?
+          </T>
+        </XStack>
+
+        <T
+          style={{
+            color: '$onSurfaceVariant',
+          }}
+        >
+          Desktop App'in köyünüzü tanıyabilmesi için Township oyununu
+          resmi Playrix sayfasından bilgisayarınıza indirip aynı sosyal
+          medya hesabıyla bir kez giriş yapmanız gerekir.
+        </T>
+      </YStack>
+
+      <YStack
+        style={{
+          width: '100%',
+          flex: isWide ? 5 : undefined,
+          minWidth: 0,
+          justifyContent: 'center',
+        }}
+      >
+        <Pressable
+          onPress={openLink}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 10,
+            width: '100%',
+            borderRadius: 12,
+            borderWidth: 1,
+            borderColor: '$primary',
+            backgroundColor: '$surface',
+            paddingHorizontal: 20,
+            paddingVertical: 14,
+          }}
+        >
+          <Icon name="open_in_new" size={18} color="primary" />
+
+          <T
+            v="label-lg"
+            style={{
+              color: '$primary',
+              textAlign: 'center',
+            }}
+          >
+            Township Oyununu İndir
+          </T>
+        </Pressable>
+      </YStack>
+    </Card>
+  );
+};
+
+const AppPerk = ({ icon, children }: { icon: string; children: ReactNode }) => (
   <XStack className="items-center gap-[6px]">
     <Icon name={icon} color="primary" />
     <T v="label-sm">{children}</T>
   </XStack>
 )
 
-const DownloadButton = ({ icon, label, size, variant = 'primary', onPress }) => {
+type DownloadTownshipButtonProps = {
+  onPress: () => void;
+};
+
+
+
+const DownloadButton = ({ icon, label, size, variant = 'primary', onPress }: DownloadButtonProps) => {
   const { box, color } = VARIANTS[variant]
   return (
     <Pressable onPress={onPress} className={`flex-row items-center justify-between gap-3 rounded-full border px-5 py-[13px] ${box}`}>
@@ -337,7 +516,7 @@ const DownloadButton = ({ icon, label, size, variant = 'primary', onPress }) => 
   )
 }
 
-const DownloadCard = ({ onSelect }) => (
+const DownloadCard = ({ onSelect }: SelectProps) => (
   <Card className="border-2 border-primary p-8 gap-6 lg:flex-row lg:items-center">
     <YStack className="w-full lg:flex-[7] gap-3">
       <XStack className="items-center gap-2 flex-wrap">
@@ -363,22 +542,23 @@ const DownloadCard = ({ onSelect }) => (
   </Card>
 )
 
-const DownloadSection = ({ sectionRef, onSelect }) => (
+const DownloadSection = ({ sectionRef, onSelect }: RefProps & SelectProps) => (
   <Section sectionRef={sectionRef} className="bg-surface-container-low">
     <Heading eyebrow="BİLGİSAYARINIZDA" title="Şimdi bilgisayarınıza geçin" subtitle="Resmi uygulama üzerinden güvenli bağlantı. Tarayıcıdan dosya seçmeden, tek tıkla köyünüzü senkronize edin." />
     <Warning />
+    <TownshipDownloadWarning />
     <DownloadCard onSelect={onSelect} />
   </Section>
 )
 
-const SecurityRow = ({ icon, color, text }) => (
+const SecurityRow = ({ icon, color, text }: { icon: string; color: string; text: string }) => (
   <XStack className="items-center gap-3">
     <Icon name={icon} color={color} />
     <T className="flex-1">{text}</T>
   </XStack>
 )
 
-const Security = ({ sectionRef }) => (
+const Security = ({ sectionRef }: RefProps) => (
   <Section sectionRef={sectionRef} gap="gap-4" className="bg-surface">
     <Heading title="Güvenli ve anlaşılır bir deneyim" subtitle="Ne yapmanız gerektiğini her adımda açıkça gösteriyoruz." />
     <Card className="bg-surface-container-low w-full max-w-[672px] self-center gap-3">
@@ -387,7 +567,9 @@ const Security = ({ sectionRef }) => (
   </Section>
 )
 
-const FaqItem = ({ question, answer, open, onPress, last }) => (
+type FaqItemProps = { question: string; answer: string; open: boolean; last: boolean; onPress: () => void }
+
+const FaqItem = ({ question, answer, open, onPress, last }: FaqItemProps) => (
   <YStack className={last ? '' : 'border-b border-outline-variant'}>
     <Pressable className="flex-row items-center justify-between gap-3 px-5 py-4" onPress={onPress} aria-expanded={open}>
       <T v="title-md" className="flex-1">{question}</T>
@@ -397,8 +579,8 @@ const FaqItem = ({ question, answer, open, onPress, last }) => (
   </YStack>
 )
 
-const Faq = ({ sectionRef }) => {
-  const [openIndex, setOpenIndex] = useState(0)
+const Faq = ({ sectionRef }: RefProps) => {
+  const [openIndex, setOpenIndex] = useState<number | null>(0)
   return (
     <Section sectionRef={sectionRef} gap="gap-4" className="bg-surface-container-low">
       <Heading eyebrow="YARDIM" title="Sıkça sorulan sorular" subtitle="Aklınıza takılan soruların cevaplarını burada bulabilirsiniz." />
@@ -412,7 +594,7 @@ const Faq = ({ sectionRef }) => {
   )
 }
 
-const FooterColumn = ({ title, links }) => (
+const FooterColumn = ({ title, links }: { title: string; links: string[] }) => (
   <YStack className="w-full md:flex-1 gap-2">
     <T v="label-md">{title}</T>
     {links.map((link) => (
@@ -451,7 +633,7 @@ const Footer = () => (
   </YStack>
 )
 
-const Toast = ({ file }) => (
+const Toast = ({ file }: { file: string }) => (
   <XStack role="status" className="items-center gap-[10px] rounded-full bg-inverse-surface border border-outline-variant px-5 py-3" style={{ position: 'fixed', right: 24, bottom: 24, zIndex: 50, maxWidth: '90vw' }}>
     <Icon name="downloading" color="secondary-container" />
     <T v="label-md" className="text-inverse-on-surface shrink">{file} indiriliyor...</T>
@@ -459,12 +641,12 @@ const Toast = ({ file }) => (
 )
 
 export const LandingPage = () => {
-  const refs = { how: useRef(null), connect: useRef(null), download: useRef(null), security: useRef(null), faq: useRef(null) }
-  const goTo = (key) => {
+  const refs: Record<SectionKey, RefObject<any>> = { how: useRef(null), connect: useRef(null), download: useRef(null), security: useRef(null), faq: useRef(null) }
+  const goTo = (key: SectionKey) => {
     const top = refs[key].current?.getBoundingClientRect().top
-    window.scrollBy({ top: top - 68, behavior: 'smooth' })
+    if (top !== undefined) window.scrollBy({ top: top - 68, behavior: 'smooth' })
   }
-  const [file, setFile] = useState(null)
+  const [file, setFile] = useState<string | null>(null)
 
   useEffect(() => {
     if (!file) return
