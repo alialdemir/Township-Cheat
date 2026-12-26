@@ -1,6 +1,6 @@
 'use client'
 
-import { Image, Pressable, ScrollView, Text, View } from 'react-native'
+import { Text, View, html } from '@tamagui/tailwind'
 import { useTranslation } from '@repo/ui'
 
 type Product = {
@@ -36,190 +36,194 @@ const items: Product[] = [
 ]
 
 function Badge({ label, tone = 'neutral' }: { label: string; tone?: Product['badgeTone'] }) {
-  const styles = {
-    primary: { bg: '#006A38', fg: '#FFFFFF', border: '#006A38' },
-    secondary: { bg: '#FE932C', fg: '#663500', border: '#FE932C' },
-    tertiary: { bg: '#E21E49', fg: '#FFFFFF', border: '#E21E49' },
-    neutral: { bg: '#FFFFFF', fg: '#171D18', border: '#BDCABD' },
+  const toneClass = {
+    primary: 'bg-light-primary text-light-on-primary border-light-primary',
+    secondary: 'bg-light-secondary-container text-light-on-secondary-container border-light-secondary-container',
+    tertiary: 'bg-light-tertiary text-light-on-tertiary border-light-tertiary',
+    neutral: 'bg-light-surface text-light-on-surface border-light-outline-variant',
   }[tone || 'neutral']
   return (
-    <View style={{ position: 'absolute', top: 8, left: 8, backgroundColor: styles.bg, borderColor: styles.border, borderWidth: 1, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 9999 }}>
-      <Text style={{ color: styles.fg, fontSize: 11, fontWeight: '700' }}>{label}</Text>
+    <View className={`absolute top-[8px] left-[8px] px-[8px] py-[4px] rounded-full border ${toneClass}`}>
+      <Text className="font-label text-[11px] font-bold">{label}</Text>
     </View>
   )
 }
 
 function ProductCard({ p, onAdd }: { p: Product; onAdd: (p: Product) => void }) {
   return (
-    <View style={{ flexGrow: 1, flexBasis: 240, minWidth: 240, maxWidth: 360, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#BDCABD', borderRadius: 8, padding: 16, gap: 12, justifyContent: 'space-between' }}>
-      <View style={{ gap: 12 }}>
-        <View style={{ width: '100%', aspectRatio: 1, backgroundColor: '#EFF5ED', borderRadius: 4, overflow: 'hidden' }}>
-          <Image source={{ uri: p.image }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+    <html.article className="flex-1 basis-[240px] min-w-[240px] max-w-[360px] flex flex-col justify-between bg-light-surface border border-light-outline-variant rounded-[8px] p-[16px] gap-[12px]">
+      <View className="flex flex-col gap-[12px]">
+        <View className="w-full aspect-square bg-light-surface-container-low rounded-[4px] overflow-hidden relative">
+          <html.img src={p.image} alt={p.title} className="w-full h-full object-cover" />
           {p.badge ? <Badge label={p.badge} tone={p.badgeTone} /> : null}
         </View>
-        <View style={{ gap: 4 }}>
-          <Text style={{ color: '#171D18', fontSize: 16, lineHeight: 22, fontWeight: '700' }}>{p.title}</Text>
-          <Text style={{ color: '#3E4A40', fontSize: 14, lineHeight: 20 }}>{p.subtitle}</Text>
-        </View>
+        <html.header className="flex flex-col gap-[4px]">
+          <Text className="font-title text-[16px] leading-[22px] font-bold text-light-on-surface">{p.title}</Text>
+          <Text className="font-body text-[14px] leading-[20px] text-light-on-surface-variant">{p.subtitle}</Text>
+        </html.header>
       </View>
-      <View style={{ borderTopWidth: 1, borderTopColor: '#BDCABD', paddingTop: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-        <Text style={{ color: '#171D18', fontSize: 18, fontWeight: '700' }}>{p.price}</Text>
-        <Pressable onPress={() => onAdd(p)} style={{ backgroundColor: '#006A38', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 9999 }}>
-          <Text style={{ color: '#FFFFFF', fontSize: 13, fontWeight: '700' }}>Sepete Ekle</Text>
-        </Pressable>
-      </View>
-    </View>
+      <html.footer className="flex items-center justify-between gap-[8px] pt-[12px] border-t border-light-outline-variant">
+        <Text className="font-mono text-[18px] font-bold text-light-on-surface tabular-nums">{p.price}</Text>
+        <html.button type="button" onClick={() => onAdd(p)} className="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-[14px] py-[10px] border border-light-primary">
+          <Text className="font-label text-[13px] font-bold text-light-on-primary">Sepete Ekle</Text>
+        </html.button>
+      </html.footer>
+    </html.article>
   )
 }
 
 function NavLink({ label, onPress, active }: { label: string; onPress: () => void; active?: boolean }) {
   return (
-    <Pressable onPress={onPress} style={{ paddingVertical: 8 }}>
-      <Text style={{ color: active ? '#006A38' : '#3E4A40', fontSize: 14, fontWeight: active ? '700' : '600' }}>{label}</Text>
-    </Pressable>
+    <html.button onClick={onPress} className="py-[8px] bg-transparent border-0">
+      <Text className={`font-label text-[14px] ${active ? 'font-bold text-light-primary' : 'font-semibold text-light-on-surface-variant'}`}>{label}</Text>
+    </html.button>
   )
 }
 
 export function StoreHomeScreen({ onOpenCart, onOpenCurrency, onOpenItems, onOpenDepot, onOpenLanding }: Props) {
   const { t } = useTranslation()
-  const add = (_p: Product) => {
-    // Frontend-only placeholder: cart state wiring comes with cart module.
-    onOpenCart()
-  }
+  const add = (_p: Product) => onOpenCart()
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: '#FFFFFF' }} contentContainerStyle={{ minHeight: '100%' }}>
-      <View style={{ backgroundColor: '#EFF5ED', borderBottomWidth: 1, borderBottomColor: '#BDCABD' }}>
-        <View style={{ maxWidth: 1280, width: '100%', alignSelf: 'center', paddingHorizontal: 24, paddingVertical: 8, flexDirection: 'row', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-          <View style={{ flexDirection: 'row', gap: 16, flexWrap: 'wrap' }}>
-            <Text style={{ color: '#3E4A40', fontSize: 12, fontWeight: '600' }}>Masaüstü Uygulaması: <Text style={{ color: '#006A38' }}>v2.4.0 Aktif</Text></Text>
-            <Text style={{ color: '#3E4A40', fontSize: 12, fontWeight: '600' }}>7/24 Güvenli Teslimat</Text>
+    <View className="flex-1 bg-light-surface">
+      <html.header className="bg-light-surface border-b-2 border-light-on-surface sticky top-0 z-30">
+        <View className="bg-light-surface-container-low border-b border-light-outline-variant">
+          <View className="max-w-[1280px] w-full self-center px-[24px] py-[8px] flex-row justify-between gap-[12px] flex-wrap">
+            <View className="flex-row gap-[16px] flex-wrap">
+              <Text className="font-label text-[12px] font-semibold text-light-on-surface-variant">Masaüstü Uygulaması: <Text className="text-light-primary">v2.4.0 Aktif</Text></Text>
+              <Text className="font-label text-[12px] font-semibold text-light-on-surface-variant">7/24 Güvenli Teslimat</Text>
+            </View>
+            <html.button onClick={onOpenLanding} className="bg-transparent border-0 p-0">
+              <Text className="font-label text-[12px] font-semibold text-light-on-surface-variant">Tanıtım &amp; İndirme</Text>
+            </html.button>
           </View>
-          <Pressable onPress={onOpenLanding}><Text style={{ color: '#3E4A40', fontSize: 12, fontWeight: '600' }}>Tanıtım & İndirme</Text></Pressable>
         </View>
-      </View>
 
-      <View style={{ borderBottomWidth: 2, borderBottomColor: '#171D18', backgroundColor: '#FFFFFF' }}>
-        <View style={{ maxWidth: 1280, width: '100%', alignSelf: 'center', paddingHorizontal: 24, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
-          <Pressable onPress={onOpenLanding} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <View style={{ width: 40, height: 40, borderRadius: 8, backgroundColor: '#006A38', alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 16 }}>T</Text>
+        <View className="max-w-[1280px] w-full self-center px-[24px] py-[14px] flex-row items-center justify-between gap-[16px] flex-wrap">
+          <html.button onClick={onOpenLanding} className="flex-row items-center gap-[10px] bg-transparent border-0 p-0 text-left">
+            <View className="w-[40px] h-[40px] rounded-[8px] bg-light-primary items-center justify-center">
+              <Text className="text-light-on-primary font-headline text-[16px] font-extrabold">T</Text>
             </View>
             <View>
-              <Text style={{ color: '#171D18', fontSize: 20, fontWeight: '800' }}>TOWNSHIP</Text>
-              <Text style={{ color: '#6E7A6F', fontSize: 11, fontWeight: '700', letterSpacing: 0.5 }}>MARKET</Text>
+              <Text className="font-headline text-[20px] font-extrabold text-light-on-surface">TOWNSHIP</Text>
+              <Text className="font-label text-[11px] font-bold tracking-[0.5px] text-light-outline">MARKET</Text>
             </View>
-          </Pressable>
+          </html.button>
 
-          <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-            <View style={{ backgroundColor: '#EFF5ED', borderWidth: 1, borderColor: '#BDCABD', borderRadius: 9999, paddingHorizontal: 12, paddingVertical: 8 }}>
-              <Text style={{ color: '#6E7A6F', fontSize: 13 }}>{t('header.searchPlaceholder')}</Text>
+          <View className="flex-row gap-[12px] items-center flex-wrap">
+            <View className="bg-light-surface-container-low border border-light-outline-variant rounded-full px-[12px] py-[8px] min-w-[220px]">
+              <Text className="font-body text-[13px] text-light-outline">{t('header.searchPlaceholder')}</Text>
             </View>
-            <Pressable onPress={onOpenCart} style={{ backgroundColor: '#006A38', paddingHorizontal: 16, paddingVertical: 10, borderRadius: 9999 }}>
-              <Text style={{ color: '#FFFFFF', fontSize: 13, fontWeight: '700' }}>{t('header.cart')} (0)</Text>
-            </Pressable>
+            <html.button onClick={onOpenCart} className="inline-flex items-center justify-center rounded-full bg-light-primary px-[16px] py-[10px] border border-light-primary">
+              <Text className="font-label text-[13px] font-bold text-light-on-primary">{t('header.cart')} (0)</Text>
+            </html.button>
           </View>
         </View>
-        <View style={{ borderTopWidth: 1, borderTopColor: '#BDCABD', backgroundColor: '#FAFCF8' }}>
-          <View style={{ maxWidth: 1280, width: '100%', alignSelf: 'center', paddingHorizontal: 24, paddingVertical: 4, flexDirection: 'row', gap: 20, flexWrap: 'wrap' }}>
+
+        <View className="border-t border-light-outline-variant bg-[#FAFCF8]">
+          <View className="max-w-[1280px] w-full self-center px-[24px] py-[4px] flex-row gap-[20px] flex-wrap">
             <NavLink label={t('nav.home')} onPress={() => {}} active />
             <NavLink label={t('nav.currencyPacks')} onPress={onOpenCurrency} />
             <NavLink label={t('nav.itemMarket')} onPress={onOpenItems} />
             <NavLink label={t('nav.automationDepot')} onPress={onOpenDepot} />
           </View>
         </View>
-      </View>
+      </html.header>
 
-      <View style={{ maxWidth: 1280, width: '100%', alignSelf: 'center', paddingHorizontal: 24, paddingVertical: 32, gap: 48 }}>
-        <View style={{ flexDirection: 'row', gap: 16, flexWrap: 'wrap', alignItems: 'stretch' }}>
-          <View style={{ flex: 2, minWidth: 300, backgroundColor: '#EFF5ED', borderWidth: 1, borderColor: '#BDCABD', borderRadius: 12, padding: 28, gap: 16, justifyContent: 'center' }}>
-            <View style={{ alignSelf: 'flex-start', backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#BDCABD', borderRadius: 9999, paddingHorizontal: 10, paddingVertical: 5 }}>
-              <Text style={{ color: '#006A38', fontSize: 11, fontWeight: '700' }}>GÜVENLİ &amp; HIZLI TESLİMAT</Text>
+      <html.main className="flex-1 max-w-[1280px] w-full mx-auto px-[24px] py-[32px] flex flex-col gap-[48px]">
+        <html.section aria-label="Öne Çıkan Kampanyalar" className="grid grid-cols-1 lg:grid-cols-4 gap-[16px] items-stretch">
+          <View className="lg:col-span-3 bg-light-surface-container-low border border-light-outline-variant rounded-[12px] p-[28px] gap-[16px] justify-center">
+            <View className="self-start bg-light-surface border border-light-outline-variant rounded-full px-[10px] py-[5px]">
+              <Text className="font-label text-[11px] font-bold text-light-primary">GÜVENLİ &amp; HIZLI TESLİMAT</Text>
             </View>
-            <Text style={{ color: '#171D18', fontSize: 40, lineHeight: 44, fontWeight: '800', letterSpacing: -0.5, maxWidth: 620 }}>
+            <Text className="font-headline text-[40px] leading-[44px] font-extrabold tracking-[-0.5px] text-light-on-surface max-w-[620px]">
               {t('landing.heroTitle')}
             </Text>
-            <Text style={{ color: '#3E4A40', fontSize: 16, lineHeight: 24, maxWidth: 620 }}>
+            <Text className="font-body text-[16px] leading-[24px] text-light-on-surface-variant max-w-[620px]">
               T-Cash, Altın Sikke ve Ambar/Arazi genişletme malzemelerini güvenle alın; teslimatı masaüstü uygulamasıyla köyünüze senkronlayın.
             </Text>
-            <View style={{ flexDirection: 'row', gap: 12, flexWrap: 'wrap' }}>
-              <Pressable onPress={onOpenCurrency} style={{ backgroundColor: '#006A38', paddingHorizontal: 20, paddingVertical: 14, borderRadius: 9999 }}>
-                <Text style={{ color: '#FFFFFF', fontSize: 14, fontWeight: '700' }}>T-Cash &amp; Altın Al</Text>
-              </Pressable>
-              <Pressable onPress={onOpenLanding} style={{ borderWidth: 1, borderColor: '#BDCABD', paddingHorizontal: 20, paddingVertical: 14, borderRadius: 9999, backgroundColor: '#FFFFFF' }}>
-                <Text style={{ color: '#171D18', fontSize: 14, fontWeight: '700' }}>Desktop App İndir</Text>
-              </Pressable>
+            <View className="flex-row gap-[12px] flex-wrap">
+              <html.button onClick={onOpenCurrency} className="inline-flex items-center justify-center rounded-full bg-light-primary px-[20px] py-[14px] border border-light-primary">
+                <Text className="font-label text-[14px] font-bold text-light-on-primary">T-Cash &amp; Altın Al</Text>
+              </html.button>
+              <html.button onClick={onOpenLanding} className="inline-flex items-center justify-center rounded-full bg-light-surface px-[20px] py-[14px] border border-light-outline-variant">
+                <Text className="font-label text-[14px] font-bold text-light-on-surface">Desktop App İndir</Text>
+              </html.button>
             </View>
           </View>
 
-          <View style={{ flex: 1, minWidth: 240, backgroundColor: '#006A38', borderRadius: 12, padding: 24, justifyContent: 'space-between', gap: 16 }}>
-            <View style={{ gap: 8 }}>
-              <Text style={{ color: '#D7F5DE', fontSize: 12, fontWeight: '700' }}>ÖNE ÇIKAN PAKET</Text>
-              <Text style={{ color: '#FFFFFF', fontSize: 28, lineHeight: 34, fontWeight: '800' }}>500 T-Cash</Text>
-              <Text style={{ color: '#E8F5EA', fontSize: 14, lineHeight: 20 }}>En çok tercih edilen paket. Köyünüz için hızlı destek.</Text>
+          <View className="lg:col-span-1 bg-light-primary rounded-[12px] p-[24px] justify-between gap-[16px]">
+            <View className="gap-[8px]">
+              <Text className="font-label text-[12px] font-bold text-[#D7F5DE]">ÖNE ÇIKAN PAKET</Text>
+              <Text className="font-headline text-[28px] leading-[34px] font-extrabold text-light-on-primary">500 T-Cash</Text>
+              <Text className="font-body text-[14px] leading-[20px] text-[#E8F5EA]">En çok tercih edilen paket. Köyünüz için hızlı destek.</Text>
             </View>
-            <View style={{ gap: 10 }}>
-              <Text style={{ color: '#FFFFFF', fontSize: 28, fontWeight: '800' }}>349,00 TL</Text>
-              <Pressable onPress={onOpenCurrency} style={{ backgroundColor: '#FFFFFF', paddingHorizontal: 16, paddingVertical: 12, borderRadius: 9999, alignSelf: 'flex-start' }}>
-                <Text style={{ color: '#006A38', fontSize: 13, fontWeight: '800' }}>Paketi Gör</Text>
-              </Pressable>
+            <View className="gap-[10px]">
+              <Text className="font-headline text-[28px] font-extrabold text-light-on-primary">349,00 TL</Text>
+              <html.button onClick={onOpenCurrency} className="self-start inline-flex items-center justify-center rounded-full bg-light-surface px-[16px] py-[12px] border border-light-surface">
+                <Text className="font-label text-[13px] font-extrabold text-light-primary">Paketi Gör</Text>
+              </html.button>
             </View>
           </View>
-        </View>
+        </html.section>
 
-        <View style={{ gap: 16 }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12, flexWrap: 'wrap' }}>
-            <View style={{ gap: 4 }}>
-              <Text style={{ color: '#171D18', fontSize: 22, lineHeight: 28, fontWeight: '800' }}>POPÜLER PAKETLER</Text>
-              <Text style={{ color: '#3E4A40', fontSize: 14, lineHeight: 20 }}>En çok tercih edilen T-Cash ve Altın Sikke paketleri.</Text>
+        <html.section className="flex flex-col gap-[16px]">
+          <View className="flex-row justify-between items-end gap-[12px] flex-wrap">
+            <View className="gap-[4px]">
+              <Text className="font-headline text-[22px] leading-[28px] font-extrabold text-light-on-surface">POPÜLER PAKETLER</Text>
+              <Text className="font-body text-[14px] leading-[20px] text-light-on-surface-variant">En çok tercih edilen T-Cash ve Altın Sikke paketleri.</Text>
             </View>
-            <Pressable onPress={onOpenCurrency}><Text style={{ color: '#006A38', fontSize: 14, fontWeight: '700' }}>Tüm Paketleri Gör →</Text></Pressable>
+            <html.button onClick={onOpenCurrency} className="bg-transparent border-0 p-0">
+              <Text className="font-label text-[14px] font-bold text-light-primary">Tüm Paketleri Gör →</Text>
+            </html.button>
           </View>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
+          <View className="flex-row flex-wrap gap-[16px]">
             {featured.map((p) => <ProductCard key={p.id} p={p} onAdd={add} />)}
           </View>
-        </View>
+        </html.section>
 
-        <View style={{ gap: 16 }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12, flexWrap: 'wrap' }}>
-            <View style={{ gap: 4 }}>
-              <Text style={{ color: '#171D18', fontSize: 22, lineHeight: 28, fontWeight: '800' }}>POPÜLER OYUN İÇİ İTEMLER</Text>
-              <Text style={{ color: '#3E4A40', fontSize: 14, lineHeight: 20 }}>Ambar büyütme, arazi açma ve maden kazısı için hazır malzeme setleri.</Text>
+        <html.section className="flex flex-col gap-[16px]">
+          <View className="flex-row justify-between items-end gap-[12px] flex-wrap">
+            <View className="gap-[4px]">
+              <Text className="font-headline text-[22px] leading-[28px] font-extrabold text-light-on-surface">POPÜLER OYUN İÇİ İTEMLER</Text>
+              <Text className="font-body text-[14px] leading-[20px] text-light-on-surface-variant">Ambar büyütme, arazi açma ve maden kazısı için hazır malzeme setleri.</Text>
             </View>
-            <Pressable onPress={onOpenItems}><Text style={{ color: '#006A38', fontSize: 14, fontWeight: '700' }}>Tüm İtemleri Filtrele →</Text></Pressable>
+            <html.button onClick={onOpenItems} className="bg-transparent border-0 p-0">
+              <Text className="font-label text-[14px] font-bold text-light-primary">Tüm İtemleri Filtrele →</Text>
+            </html.button>
           </View>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
+          <View className="flex-row flex-wrap gap-[16px]">
             {items.map((p) => <ProductCard key={p.id} p={p} onAdd={add} />)}
           </View>
-        </View>
-      </View>
+        </html.section>
+      </html.main>
 
-      <View style={{ borderTopWidth: 1, borderTopColor: '#BDCABD', backgroundColor: '#FFFFFF', paddingVertical: 32, marginTop: 16 }}>
-        <View style={{ maxWidth: 1280, width: '100%', alignSelf: 'center', paddingHorizontal: 24, gap: 20 }}>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 24, justifyContent: 'space-between' }}>
-            <View style={{ minWidth: 220, maxWidth: 360, gap: 8 }}>
-              <Text style={{ color: '#171D18', fontSize: 18, fontWeight: '800' }}>Township Market</Text>
-              <Text style={{ color: '#3E4A40', fontSize: 14, lineHeight: 20 }}>Township oyuncuları için güvenli T-Cash, Altın ve oyun içi item platformu.</Text>
+      <html.footer className="border-t border-light-outline-variant bg-light-surface py-[32px] mt-[16px]">
+        <View className="max-w-[1280px] w-full self-center px-[24px] gap-[20px]">
+          <View className="flex-row flex-wrap gap-[24px] justify-between">
+            <View className="min-w-[220px] max-w-[360px] gap-[8px]">
+              <Text className="font-headline text-[18px] font-extrabold text-light-on-surface">Township Market</Text>
+              <Text className="font-body text-[14px] leading-[20px] text-light-on-surface-variant">Township oyuncuları için güvenli T-Cash, Altın ve oyun içi item platformu.</Text>
             </View>
-            <View style={{ minWidth: 160, gap: 8 }}>
-              <Text style={{ color: '#171D18', fontSize: 12, fontWeight: '800' }}>MAĞAZA</Text>
-              <Pressable onPress={onOpenCurrency}><Text style={{ color: '#3E4A40', fontSize: 14 }}>T-Cash &amp; Altın Paketleri</Text></Pressable>
-              <Pressable onPress={onOpenItems}><Text style={{ color: '#3E4A40', fontSize: 14 }}>İtem Pazarı</Text></Pressable>
-              <Pressable onPress={onOpenDepot}><Text style={{ color: '#3E4A40', fontSize: 14 }}>Otomasyon &amp; Ambar</Text></Pressable>
+            <View className="min-w-[160px] gap-[8px]">
+              <Text className="font-label text-[12px] font-extrabold text-light-on-surface">MAĞAZA</Text>
+              <html.button onClick={onOpenCurrency} className="bg-transparent border-0 p-0 text-left"><Text className="font-body text-[14px] text-light-on-surface-variant">T-Cash &amp; Altın Paketleri</Text></html.button>
+              <html.button onClick={onOpenItems} className="bg-transparent border-0 p-0 text-left"><Text className="font-body text-[14px] text-light-on-surface-variant">İtem Pazarı</Text></html.button>
+              <html.button onClick={onOpenDepot} className="bg-transparent border-0 p-0 text-left"><Text className="font-body text-[14px] text-light-on-surface-variant">Otomasyon &amp; Ambar</Text></html.button>
             </View>
-            <View style={{ minWidth: 160, gap: 8 }}>
-              <Text style={{ color: '#171D18', fontSize: 12, fontWeight: '800' }}>DESTEK &amp; YASAL</Text>
-              <Text style={{ color: '#3E4A40', fontSize: 14 }}>Yardım Merkezi</Text>
-              <Text style={{ color: '#3E4A40', fontSize: 14 }}>Gizlilik Politikası</Text>
-              <Text style={{ color: '#3E4A40', fontSize: 14 }}>Kullanım Şartları</Text>
+            <View className="min-w-[160px] gap-[8px]">
+              <Text className="font-label text-[12px] font-extrabold text-light-on-surface">DESTEK &amp; YASAL</Text>
+              <Text className="font-body text-[14px] text-light-on-surface-variant">Yardım Merkezi</Text>
+              <Text className="font-body text-[14px] text-light-on-surface-variant">Gizlilik Politikası</Text>
+              <Text className="font-body text-[14px] text-light-on-surface-variant">Kullanım Şartları</Text>
             </View>
           </View>
-          <View style={{ borderTopWidth: 1, borderTopColor: '#BDCABD', paddingTop: 16, flexDirection: 'row', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-            <Text style={{ color: '#6E7A6F', fontSize: 12 }}>© 2026 Township Market. Tüm hakları saklıdır.</Text>
-            <Text style={{ color: '#6E7A6F', fontSize: 12 }}>Playrix ile bağlantılı değildir.</Text>
+          <View className="border-t border-light-outline-variant pt-[16px] flex-row justify-between gap-[8px] flex-wrap">
+            <Text className="font-body text-[12px] text-light-outline">© 2026 Township Market. Tüm hakları saklıdır.</Text>
+            <Text className="font-body text-[12px] text-light-outline">Playrix ile bağlantılı değildir.</Text>
           </View>
         </View>
-      </View>
-    </ScrollView>
+      </html.footer>
+    </View>
   )
 }
