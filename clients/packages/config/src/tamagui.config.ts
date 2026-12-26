@@ -1,17 +1,20 @@
-import { createTamagui, createFont } from '@tamagui/web'
-import { bodyFont, headingFont } from './fonts'
+import { createTamagui } from '@tamagui/web'
+import { defaultConfig } from '@tamagui/config/v6'
+import { bodyFont, headingFont, monoFont } from './fonts'
 import { animationsApp } from './animationsApp'
 import { themes } from './themes'
-import { defaultConfig } from '@tamagui/config/v5'
 
-const monoFont = createFont({
-  family: 'ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace',
-  size: bodyFont.size,
-  lineHeight: bodyFont.lineHeight,
-  weight: bodyFont.weight,
-  letterSpacing: bodyFont.letterSpacing,
-  face: bodyFont.face,
-})
+const spacing = {
+  'gutter-xs': 4,
+  'gutter-sm': 8,
+  'gutter-md': 16,
+  'gutter-lg': 24,
+  'gutter-xl': 32,
+  section: 48,
+  'page-margin': 24,
+}
+
+const radius = { sm: 4, card: 8, md: 12, lg: 16, full: 9999 }
 
 export const config = createTamagui({
   ...defaultConfig,
@@ -24,12 +27,14 @@ export const config = createTamagui({
     br: 'borderRadius',
     animation: 'animation',
   } as const,
-  // The v5 default config enables `onlyAllowShorthands`, which rejects every longhand
-  // style prop (backgroundColor, alignItems, paddingHorizontal, ...) at the type level.
-  // The codebase relies on longhand props, so keep both longhand and shorthand allowed.
   settings: {
     ...defaultConfig.settings,
     onlyAllowShorthands: false,
+  },
+  tokens: {
+    ...defaultConfig.tokens,
+    space: { ...defaultConfig.tokens.space, ...spacing },
+    radius: { ...defaultConfig.tokens.radius, ...radius },
   },
   animations: animationsApp,
   fonts: {

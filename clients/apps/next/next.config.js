@@ -9,10 +9,11 @@ module.exports = {
     'react-native-web',
     '@tamagui/react-native-svg',
     '@tamagui/next-theme',
-    '@tamagui/lucide-icons',
+    'lucide-react-native',
     'expo-linking',
     'expo-constants',
     'expo-modules-core',
+    '@tamagui/tailwind',
   ],
   experimental: {
     scrollRestoration: true,

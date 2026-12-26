@@ -12,8 +12,8 @@
   },
   "packageManager": "yarn@4.5.0",
   "dependencies": {
-    "@tamagui/config": "2.0.0-rc.16",
-    "@tamagui/next-theme": "2.0.0-rc.16",
+    "@tamagui/config": "3.3.3",
+    "@tamagui/next-theme": "3.3.3",
     "app": "0.0.0",
     "next": "16.1.1",
     "raf": "^3.4.1",
@@ -21,15 +21,18 @@
     "react-dom": "19.0.0",
     "react-native": "0.79.2",
     "react-native-web": "^0.21.2",
-    "tamagui": "2.0.0-rc.16",
+    "tamagui": "3.3.3",
     "vercel": "latest"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
-    "@tamagui/next-plugin": "2.0.0-rc.16",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tamagui/next-plugin": "3.3.3",
     "@types/node": "^20.14.1",
     "next-compose-plugins": "^2.2.1",
     "next-transpile-modules": "^10.0.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
     "tree-kill": "^1.2.2",
     "vitest": "^2.1.1"
   }

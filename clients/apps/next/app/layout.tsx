@@ -1,3 +1,4 @@
+import './globals.css'
 import { criticalCss } from './critical-css'
 import type { Metadata } from 'next'
 import { NextTamaguiProvider } from 'app/provider/NextTamaguiProvider'
