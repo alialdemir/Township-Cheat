@@ -87,23 +87,10 @@ export function StoreHomeScreen({ onOpenCart, onOpenCurrency, onOpenItems, onOpe
   return (
     <View className="flex-1 bg-light-surface">
       <html.header className="bg-light-surface border-b-2 border-light-on-surface sticky top-0 z-30">
-        <View className="bg-light-surface-container-low border-b border-light-outline-variant">
-          <View className="max-w-[1280px] w-full self-center px-[24px] py-[8px] flex-row justify-between gap-[12px] flex-wrap">
-            <View className="flex-row gap-[16px] flex-wrap">
-              <Text className="font-label text-[12px] font-semibold text-light-on-surface-variant">Masaüstü Uygulaması: <Text className="text-light-primary">v2.4.0 Aktif</Text></Text>
-              <Text className="font-label text-[12px] font-semibold text-light-on-surface-variant">7/24 Güvenli Teslimat</Text>
-            </View>
-            <html.button onClick={onOpenLanding} className="bg-transparent border-0 p-0">
-              <Text className="font-label text-[12px] font-semibold text-light-on-surface-variant">Tanıtım &amp; İndirme</Text>
-            </html.button>
-          </View>
-        </View>
 
         <View className="max-w-[1280px] w-full self-center px-[24px] py-[14px] flex-row items-center justify-between gap-[16px] flex-wrap">
           <html.button onClick={onOpenLanding} className="flex-row items-center gap-[10px] bg-transparent border-0 p-0 text-left">
-            <View className="w-[40px] h-[40px] rounded-[8px] bg-light-primary items-center justify-center">
-              <Text className="text-light-on-primary font-headline text-[16px] font-extrabold">T</Text>
-            </View>
+            <html.img src="/images/logo.png" alt="Township Market" className="w-[40px] h-[40px] rounded-[8px] object-cover" />
             <View>
               <Text className="font-headline text-[20px] font-extrabold text-light-on-surface">TOWNSHIP</Text>
               <Text className="font-label text-[11px] font-bold tracking-[0.5px] text-light-outline">MARKET</Text>

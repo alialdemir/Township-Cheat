@@ -24,9 +24,7 @@ export function LandingScreen({ onGoStore, onDownloadApp, onLogin }: Props) {
       <html.header className="bg-light-surface border-b border-light-outline-variant">
         <View className="max-w-[1280px] w-full self-center px-[24px] py-[14px] flex-row items-center justify-between gap-[16px] flex-wrap">
           <View className="flex-row items-center gap-[10px]">
-            <View className="w-[40px] h-[40px] rounded-[8px] bg-light-primary items-center justify-center">
-              <Text className="text-light-on-primary font-headline text-[16px] font-bold">T</Text>
-            </View>
+            <html.img src="/images/logo.png" alt="Township Market" className="w-[40px] h-[40px] rounded-[8px] object-cover" />
             <View>
               <Text className="font-headline text-[18px] font-bold text-light-on-surface">Township Market</Text>
               <Text className="font-label text-[12px] font-semibold text-light-outline">Masaüstü Uygulaması</Text>
