@@ -1,0 +1,15 @@
+{
+  "name": "@my/query",
+  "version": "0.0.1",
+  "private": true,
+  "types": "./src",
+  "main": "src/index.tsx",
+  "module:jsx": "src",
+  "sideEffects": [
+    "*.css"
+  ],
+  "dependencies": {
+    "@my/core": "0.0.1",
+    "@tanstack/react-query": "^5.90.21"
+  }
+}

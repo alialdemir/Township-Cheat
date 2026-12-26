@@ -10,10 +10,17 @@ import type { ReactNode } from 'react'
 import { useServerInsertedHTML } from 'next/navigation'
 import { NextThemeProvider, useRootTheme } from '@tamagui/next-theme'
 import { config } from '@my/ui'
+import type { Provider as LeProvider } from '@my/core'
 import { Provider } from 'app/provider'
 import { StyleSheet } from 'react-native'
 
-export const NextTamaguiProvider = ({ children }: { children: ReactNode }) => {
+export const NextTamaguiProvider = ({
+  providerContainer,
+  children,
+}: {
+  providerContainer: LeProvider
+  children: ReactNode
+}) => {
   const [theme, setTheme] = useRootTheme()
 
   useServerInsertedHTML(() => {
@@ -64,6 +71,7 @@ export const NextTamaguiProvider = ({ children }: { children: ReactNode }) => {
       }}
     >
       <Provider
+        providerContainer={providerContainer}
         disableRootThemeClass
         defaultTheme={theme || 'light'}
       >

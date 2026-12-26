@@ -18,8 +18,11 @@
   },
   "dependencies": {
     "@my/config": "0.0.1",
+    "@my/core": "0.0.1",
     "@tamagui/tailwind": "3.3.3",
     "@tamagui/toast": "3.3.3",
+    "i18next": "^26.4.2",
+    "react-i18next": "^17.0.15",
     "tamagui": "3.3.3"
   },
   "devDependencies": {

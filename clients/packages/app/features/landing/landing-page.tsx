@@ -1,16 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Core } from '@my/ui'
-import { ConnectGame } from './components/connect-game'
-import { DownloadSection } from './components/download'
-import { Faq } from './components/faq'
-import { Footer } from './components/footer'
-import { Header } from './components/header'
-import { Hero } from './components/hero'
-import { HowItWorks } from './components/how-it-works'
-import { Security } from './components/security'
-import { Toast } from './components/toast'
+import { Common, Core, Landing } from '@my/ui'
 import { useLandingSections } from './use-landing-sections'
 
 export const LandingPage = () => {
@@ -25,21 +16,21 @@ export const LandingPage = () => {
 
   return (
     <Core.YStack className="w-full bg-surface">
-      <Header goTo={goTo} />
-      <Hero goTo={goTo} />
-      <HowItWorks sectionRef={refs.how} />
-      <ConnectGame
+      <Landing.Header goTo={goTo} />
+      <Landing.Hero goTo={goTo} />
+      <Landing.HowItWorks sectionRef={refs.how} />
+      <Landing.ConnectGame
         sectionRef={refs.connect}
         onDownload={() => goTo('download')}
       />
-      <DownloadSection
+      <Landing.DownloadSection
         sectionRef={refs.download}
         onSelect={setFile}
       />
-      <Security sectionRef={refs.security} />
-      <Faq sectionRef={refs.faq} />
-      <Footer />
-      {file && <Toast file={file} />}
+      <Landing.Security sectionRef={refs.security} />
+      <Landing.Faq sectionRef={refs.faq} />
+      <Landing.Footer />
+      {file && <Common.Toast file={file} />}
     </Core.YStack>
   )
 }

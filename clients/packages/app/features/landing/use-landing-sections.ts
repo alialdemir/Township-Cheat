@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, type RefObject } from 'react'
-import type { SectionKey } from './types'
+import type { SectionKey } from '@my/ui'
 
 export function useLandingSections() {
   const refs: Record<SectionKey, RefObject<any>> = {
