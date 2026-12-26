@@ -1,0 +1,69 @@
+'use client'
+
+import { Core } from '@my/ui'
+import { FOOTER } from '../content'
+
+const FooterColumn = ({ title, links }: { title: string; links: string[] }) => (
+  <Core.YStack className="w-full md:flex-1 gap-2">
+    <Core.T v="label-md">{title}</Core.T>
+    {links.map((link) => (
+      <Core.Pressable
+        key={link}
+        className="self-start"
+      >
+        <Core.T className="text-on-surface-variant">{link}</Core.T>
+      </Core.Pressable>
+    ))}
+  </Core.YStack>
+)
+
+const Payments = () => (
+  <Core.YStack className="w-full md:flex-1 gap-2">
+    <Core.T v="label-md">GÜVENLİ ÖDEME</Core.T>
+    <Core.XStack className="gap-2 flex-wrap">
+      {['iyzico', 'Visa / Mastercard', 'Troy'].map((name) => (
+        <Core.View
+          key={name}
+          className="rounded-card border border-outline-variant bg-surface-container-low px-3 py-1"
+        >
+          <Core.T v="label-sm">{name}</Core.T>
+        </Core.View>
+      ))}
+    </Core.XStack>
+    <Core.T
+      v="label-sm"
+      className="text-on-surface-variant"
+    >
+      256-Bit SSL & 3D Secure ile güvenli ödeme
+    </Core.T>
+  </Core.YStack>
+)
+
+export const Footer = () => (
+  <Core.YStack className="w-full bg-surface">
+    <Core.YStack className="w-full max-w-[1280px] mx-auto px-page-margin py-gutter-xl gap-6 md:flex-row">
+      <Core.YStack className="w-full md:flex-1 gap-2">
+        <Core.T v="title-lg">Township Market</Core.T>
+        <Core.T className="text-on-surface-variant">
+          Township oyuncuları için uygulama destekli T-Cash, Altın ve oyun içi malzeme platformu.
+        </Core.T>
+      </Core.YStack>
+      {Object.entries(FOOTER).map(([title, links]) => (
+        <FooterColumn
+          key={title}
+          title={title}
+          links={links}
+        />
+      ))}
+      <Payments />
+    </Core.YStack>
+    <Core.View className="border-t border-outline-variant py-3 px-6 items-center">
+      <Core.T
+        v="label-sm"
+        className="text-on-surface-variant text-center"
+      >
+        © 2026 Township Market — Tüm hakları saklıdır.
+      </Core.T>
+    </Core.View>
+  </Core.YStack>
+)
