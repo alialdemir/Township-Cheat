@@ -1,5 +1,6 @@
-import { LandingScreen } from '@repo/app'
+import { redirect } from 'next/navigation'
 
 export default function Page() {
-  return <LandingScreen />
+  // Auth gate will be wired later; landing is the guest entry point.
+  redirect('/tanitim')
 }

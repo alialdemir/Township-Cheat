@@ -1,5 +1,5 @@
-import { LegalScreen } from '@repo/app'
+import { ComingSoonRoute } from '../../components/ComingSoonRoute'
 
 export default function Page() {
-  return <LegalScreen />
+  return <ComingSoonRoute moduleKey="nav.legal" plannedOrder={15} />
 }

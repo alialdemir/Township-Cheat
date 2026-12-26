@@ -8739,6 +8739,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"lucide-react@npm:^1.96.0":
+  version: 1.96.0
+  resolution: "lucide-react@npm:1.96.0"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/91c6a502faab2f5c74516feab32cbc6caecb6bafb2b9a53d0366dfb0b8ed02170d9c237c8270f136eaf7ccfe56754c6354c115b7ede9a22e6b0e76d0ebb30374
+  languageName: node
+  linkType: hard
+
 "magic-string@npm:0.30.21, magic-string@npm:^0.30.21":
   version: 0.30.21
   resolution: "magic-string@npm:0.30.21"
@@ -9364,6 +9377,7 @@ __metadata:
   resolution: "monorepo@workspace:."
   dependencies:
     "@biomejs/biome": "npm:^2.6.12"
+    lucide-react: "npm:^1.96.0"
     turbo: "npm:^2.11.17"
     typescript: "npm:^7.1.2"
   languageName: unknown

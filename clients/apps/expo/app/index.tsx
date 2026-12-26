@@ -1,5 +1,5 @@
-import { LandingScreen } from '@repo/app'
+import { Redirect } from 'expo-router'
 
 export default function Page() {
-  return <LandingScreen />
+  return <Redirect href="/tanitim" />
 }
