@@ -4,6 +4,7 @@ export * from './SwitchThemeButton'
 export * as Core from './components/core'
 export * as Common from './components/common'
 export * as Landing from './components/landing'
+export * from './i18n'
 export type {
   BoxProps,
   ButtonProps,

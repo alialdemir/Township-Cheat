@@ -12,6 +12,7 @@ import { NextThemeProvider, useRootTheme } from '@tamagui/next-theme'
 import { config } from '@my/ui'
 import type { Provider as LeProvider } from '@my/core'
 import { Provider } from 'app/provider'
+import type { Provider as LeProvider } from '@my/core'
 import { StyleSheet } from 'react-native'
 
 export const NextTamaguiProvider = ({
@@ -72,7 +73,6 @@ export const NextTamaguiProvider = ({
     >
       <Provider
         providerContainer={providerContainer}
-        disableRootThemeClass
         defaultTheme={theme || 'light'}
       >
         {children}
