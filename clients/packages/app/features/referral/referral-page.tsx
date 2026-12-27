@@ -1,6 +1,6 @@
 'use client'
 
-import { Core, Landing, Referral } from '@my/ui'
+import { Core, Header, Landing, Referral } from '@my/ui'
 import { useSectionScroll } from './use-section-scroll'
 
 export function ReferralPage() {

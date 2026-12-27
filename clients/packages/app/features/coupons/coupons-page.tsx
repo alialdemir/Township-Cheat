@@ -1,9 +1,9 @@
 'use client'
 
-import { Core, Coupons, Landing } from '@my/ui'
+import { Core, Coupons, Header, Landing } from '@my/ui'
 import { useSectionScroll } from './use-section-scroll'
 
-export function CouponsPage() {
+export const CouponsPage = () => {
   const { goTo } = useSectionScroll()
 
   return (
@@ -11,7 +11,7 @@ export function CouponsPage() {
       <Header />
       <Core.View className="max-w-7xl w-full mx-auto px-[24px] py-[32px] flex flex-col gap-[24px]">
         <Coupons.Hero />
-        <Coupons.YeniKuponKodu />
+        <Coupons.YeniKuponKodu goTo={goTo} />
       </Core.View>
       <Landing.Footer />
     </Core.View>

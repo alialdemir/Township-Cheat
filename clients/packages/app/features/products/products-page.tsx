@@ -1,10 +1,8 @@
 'use client'
 
-import { Core, Landing, Products } from '@my/ui'
-import { useSectionScroll } from './use-section-scroll'
+import { Core, Header, Landing, Products } from '@my/ui'
 
 export function ProductsPage() {
-  const { goTo } = useSectionScroll()
 
   return (
     <Core.View className="min-h-screen bg-surface">
