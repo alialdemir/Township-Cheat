@@ -1,8 +1,7 @@
 'use client'
 
-import { Core, Image } from '@my/ui'
-import { NAV } from './content'
-import type { GoToProps } from './types'
+import { Core, GoToProps, Image } from '@my/ui'
+import { NAV } from '../../components/landing/content'
 import { useRouter } from 'solito/navigation'
 
 const Logo = () => {
