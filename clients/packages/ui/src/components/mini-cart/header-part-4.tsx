@@ -32,11 +32,12 @@ export function HeaderPart4() {
             <Core.Icon
               name="home"
               size={20}
-              color="on-surface"
+              color="inverse-on-surface"
             />
             <Core.T
               v="label-sm"
               className="shrink min-w-0"
+              color="inverse-on-surface"
             >
               {'Ana Sayfa'}
             </Core.T>
@@ -52,7 +53,21 @@ export function HeaderPart4() {
               tone="on-surface"
               className="shrink min-w-0"
             >
-              {'T-Cash & Altın'}
+              {'T-Cash'}
+            </Core.T>
+          </Core.Pressable>
+          <Core.Pressable className="flex items-center gap-[6px] px-[12px] py-[4px] rounded-full bg-surface-container-low border border-outline-variant hover:bg-surface-container shrink-0 flex-row">
+            <Image
+              src="/icons/9fc02f16-6d1a-5826-adfc-0883f019b468.svg"
+              alt=""
+              className="w-4 h-4 shrink-0"
+            />
+            <Core.T
+              v="label-sm"
+              tone="on-surface"
+              className="shrink min-w-0"
+            >
+              {'Altın'}
             </Core.T>
           </Core.Pressable>
           {HEADER_PART_4_ITEMS.map((item) => (

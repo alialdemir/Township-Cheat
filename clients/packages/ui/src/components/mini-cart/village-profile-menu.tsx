@@ -5,7 +5,7 @@ import { useState } from 'react'
 import * as Core from '../core'
 import { Image } from 'tamagui'
 
-export function HeaderPart1() {
+export function VillageProfileMenu() {
   const [open, setOpen] = useState(false)
 
   return (

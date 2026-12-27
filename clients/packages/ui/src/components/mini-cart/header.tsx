@@ -4,7 +4,7 @@
 import { useState } from 'react'
 import * as Core from '../core'
 import { Image, Input } from 'tamagui'
-import { HeaderPart1 } from './header-part-1'
+import { VillageProfileMenu } from './village-profile-menu'
 import { HeaderPart2 } from './header-part-2'
 import { HeaderPart3 } from './header-part-3'
 import { HeaderPart4 } from './header-part-4'
@@ -59,7 +59,7 @@ export function Header() {
 
         {/* Right Actions */}
         <Core.View className="flex items-center gap-2 md:gap-3 shrink-0 relative flex-row">
-          <HeaderPart1 />
+          <VillageProfileMenu />
 
 
           {/* Cart */}
@@ -77,7 +77,7 @@ export function Header() {
               </Core.T>
 
               <Core.View className="flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-tertiary flex-row">
-                <Core.T v="mono" tone="on-tertiary">
+                <Core.T v="mono" tone="on-primary">
                   {'2'}
                 </Core.T>
               </Core.View>
