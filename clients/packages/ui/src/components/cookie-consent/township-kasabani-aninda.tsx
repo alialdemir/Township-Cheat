@@ -70,7 +70,7 @@ export function TownshipKasabaniAninda() {
       <Core.View className="flex flex-col justify-between bg-surface border border-outline-variant rounded p-[16px] gap-[12px] shrink min-w-0">
         <Core.View className="w-full aspect-square bg-surface-container-low rounded-sm overflow-hidden relative flex items-center justify-center flex-row">
           <Image
-            src="/icons/7735102a-ed5a-588e-93b6-5ba6c1cf7671.png"
+            src="/icons/e6a2f7df-d81b-5101-8fba-9c5e32951027.png"
             alt="Township T-Cash Paketi"
             className="w-full h-full object-cover"
           />
@@ -104,7 +104,7 @@ export function TownshipKasabaniAninda() {
       <Core.View className="flex flex-col justify-between bg-surface border border-outline-variant rounded p-[16px] gap-[12px] shrink min-w-0">
         <Core.View className="w-full aspect-square bg-surface-container-low rounded-sm overflow-hidden relative flex items-center justify-center flex-row">
           <Image
-            src="/icons/8f5424a9-93db-5c74-9523-0a03a2fd3b60.png"
+            src="/icons/715b9d84-8562-5ce2-88d4-836142afcb06.png"
             alt="Township Altın Paketi"
             className="w-full h-full object-cover"
           />

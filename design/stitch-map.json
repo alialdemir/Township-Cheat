@@ -26,10 +26,13 @@
   "otomasyon_tar_m_hasat_farming_automation_farming/code.html": "automation-farming",
   "sepet_sipari_zeti_cart/code.html": "cart",
   "sosyal_ak_ve_kooperatif_yard_m_community/code.html": "community",
-  "tan_t_c_landing_desktop_app_i_ndir_download/code.html": "download-2",
+  "tan_t_c_landing_desktop_app_i_ndir_download/code.html": "landing",
   "township_wiki_a_klamal_rehber_ba_ar_mlar_wiki_achievements/code.html": "wiki-achievements",
   "township_wiki_seviye_ve_yap_rehberi_wiki/code.html": "wiki",
   "yak_nda_haz_rlan_yor_coming_soon_coming_soon/code.html": "coming-soon",
   "yasal_metinler_ve_erez_ayarlar_legal/code.html": "legal",
-  "ye_il_para_ve_alt_n_paketleri_tcash_coins/code.html": "tcash-coins"
+  "ye_il_para_ve_alt_n_paketleri_tcash_coins/code.html": "tcash-coins",
+  "admin_kategori_olu_turma_ve_y_netimi_admin_categories/code.html": "categories",
+  "admin_kupon_kodu_olu_turma_ve_y_netimi_admin_coupons/code.html": "coupons",
+  "admin_r_n_ekleme_ve_y_netimi_admin_products/code.html": "products"
 }

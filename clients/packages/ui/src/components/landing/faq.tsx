@@ -1,65 +1,85 @@
 'use client'
 
+import * as Core from '../core'
 import { useState } from 'react'
-import { Core } from '@my/ui'
-import { FAQS } from './content'
-import type { RefProps } from './types'
+import { FAQ_ITEMS } from './content.generated'
+import { Rich } from './rich'
 
-type FaqItemProps = {
-  question: string
-  answer: string
-  open: boolean
-  last: boolean
-  onPress: () => void
+function FaqItem({ item }: { item: (typeof FAQ_ITEMS)[number] }) {
+  const [open, setOpen] = useState(item.open)
+  return (
+    <Core.View>
+      <Core.Pressable
+        className="w-full px-[20px] py-[16px] flex items-center justify-between gap-[12px] text-left flex-row"
+        aria-expanded={open}
+        onPress={() => setOpen(!open)}
+      >
+        <Core.T
+          v="title-md"
+          tone="on-surface"
+        >
+          {item.title}
+        </Core.T>
+        <Core.Icon
+          name={open ? 'remove' : 'add'}
+          size={20}
+          color="on-surface-variant"
+        />
+      </Core.Pressable>
+      {open && (
+        <Core.View className="px-[20px] pb-[16px]">
+          <Core.T
+            v="body-md"
+            tone="on-surface-variant"
+          >
+            <Rich value={item.description} />
+          </Core.T>
+        </Core.View>
+      )}
+    </Core.View>
+  )
 }
 
-const FaqItem = ({ question, answer, open, onPress, last }: FaqItemProps) => (
-  <Core.YStack className={last ? '' : 'border-b border-outline-variant'}>
-    <Core.Pressable
-      className="flex-row items-center justify-between gap-3 px-5 py-4"
-      onPress={onPress}
-      aria-expanded={open}
-    >
-      <Core.T
-        v="title-md"
-        className="flex-1"
-      >
-        {question}
-      </Core.T>
-      <Core.Icon
-        name={open ? 'remove' : 'add'}
-        color="on-surface-variant"
-      />
-    </Core.Pressable>
-    {open && <Core.T className="px-5 pb-4 text-on-surface-variant">{answer}</Core.T>}
-  </Core.YStack>
-)
-
-export const Faq = ({ sectionRef }: RefProps) => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0)
+export function Faq() {
   return (
-    <Core.Section
-      sectionRef={sectionRef}
-      gap="gap-4"
-      className="bg-surface-container-low"
+    <Core.View
+      className="py-[32px]"
+      id="sss"
     >
-      <Core.Heading
-        eyebrow="YARDIM"
-        title="Sıkça sorulan sorular"
-        subtitle="Aklınıza takılan soruların cevaplarını burada bulabilirsiniz."
-      />
-      <Core.Card className="p-0 w-full max-w-[848px] self-center">
-        {FAQS.map(([q, a], i) => (
-          <FaqItem
-            key={q}
-            question={q}
-            answer={a}
-            open={openIndex === i}
-            last={i === FAQS.length - 1}
-            onPress={() => setOpenIndex(openIndex === i ? null : i)}
-          />
-        ))}
-      </Core.Card>
-    </Core.Section>
+      <Core.View className="max-w-4xl mx-auto px-[24px] flex flex-col gap-[16px] w-full">
+        <Core.View className="text-center flex flex-col gap-[4px]">
+          <Core.T
+            v="label-sm"
+            tone="primary"
+            className="tracking-wider"
+          >
+            {'YARDIM'}
+          </Core.T>
+          {/* biome-ignore lint/a11y/useSemanticElements: Tamagui Text */}
+          <Core.T
+            role="heading"
+            aria-level={2}
+            v="headline-lg"
+            tone="on-surface"
+          >
+            {'Sıkça sorulan sorular'}
+          </Core.T>
+          <Core.T
+            v="body-md"
+            tone="on-surface-variant"
+          >
+            {'Aklınıza takılan soruların kısa ve net yanıtlarını burada bulabilirsiniz.'}
+          </Core.T>
+        </Core.View>
+        <Core.View className="bg-surface border border-outline-variant rounded divide-y divide-outline-variant">
+          {FAQ_ITEMS.map((item) => (
+            <FaqItem
+              key={String(item.title)}
+              item={item}
+            />
+          ))}
+        </Core.View>
+      </Core.View>
+    </Core.View>
   )
 }

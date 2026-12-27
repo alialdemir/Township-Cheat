@@ -1,5 +1,0 @@
-export * from './hero'
-export * from './how-it-works'
-export * from './download'
-export * from './security'
-export * from './faq'

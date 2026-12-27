@@ -1,8 +1,7 @@
 'use client'
 
-import { Core, Image } from '@my/ui'
-import { NAV } from './content'
-import type { GoToProps } from './types'
+import { Core, GoToProps, Image } from '@my/ui'
+import { NAV } from '../../components/landing/content'
 import { useRouter } from 'solito/navigation'
 
 const Logo = () => {
@@ -74,27 +73,33 @@ const HeaderDownload = ({ onPress }: { onPress: () => void }) => (
   </>
 )
 
-export const LandingHeader = ({ goTo }: GoToProps) => (
-  <Core.View
-    className="w-full bg-surface border-b border-outline-variant px-page-margin py-[14px]"
-    style={{ position: 'sticky', top: 0, zIndex: 30 }}
-  >
-    <Core.XStack className="w-full max-w-[1232px] mx-auto items-center justify-between gap-3">
-      <Logo />
-      <Core.XStack className="hidden lg:flex gap-4 xl:gap-6">
-        {NAV.map(([label, key]) => (
+export const LandingHeader = ({ goTo }: GoToProps) => {
+  const router = useRouter()
+
+  return (
+    <Core.View
+      className="w-full bg-surface border-b border-outline-variant px-page-margin py-[14px]"
+      style={{ position: 'sticky', top: 0, zIndex: 30 }}
+    >
+      <Core.XStack className="w-full max-w-[1232px] mx-auto items-center justify-between gap-3">
+        <Logo />
+        <Core.XStack className="hidden lg:flex gap-4 xl:gap-6">
+          {NAV.map(([label, key]) => (
+            <NavLink
+              key={key}
+              label={label}
+              onPress={() => goTo(key)}
+            />
+          ))}
           <NavLink
-            key={key}
-            label={label}
-            onPress={() => goTo(key)}
+            label="Mağaza Vitrin"
+            active
+
+            onPress={() => router.push('home')}
           />
-        ))}
-        <NavLink
-          label="Mağaza Vitrin"
-          active
-        />
+        </Core.XStack>
+        <HeaderDownload onPress={() => goTo('download')} />
       </Core.XStack>
-      <HeaderDownload onPress={() => goTo('download')} />
-    </Core.XStack>
-  </Core.View>
-)
+    </Core.View>
+  )
+}
