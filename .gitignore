@@ -46,3 +46,8 @@ thumbs.db
 
 # turbo build log
 **/.turbo/*
+/python/chatgpt_profile/Default
+/python/chatgpt_profile
+python/debug_page.html
+python/error_1.png
+python/errors.json
