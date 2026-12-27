@@ -1,0 +1,93 @@
+'use client'
+
+import * as Core from '../core'
+import { Image } from 'tamagui'
+import { SEVIYE_ATLAMA_TABLOSU_PART_6_ITEMS } from './content.generated'
+
+function SeviyeAtlamaTablosuPart6Item({
+  item,
+}: { item: (typeof SEVIYE_ATLAMA_TABLOSU_PART_6_ITEMS)[number] }) {
+  return (
+    <td className="py-[12px] px-[16px] align-top">
+      <Core.T
+        v="body-md"
+        tone="on-surface"
+      >
+        {item.description}
+      </Core.T>
+    </td>
+  )
+}
+
+export function SeviyeAtlamaTablosuPart6() {
+  return (
+    <tr className="wiki-row hover:bg-surface-container-low transition-colors">
+      <td className="py-[12px] px-[16px] align-top">
+        <Core.View className="flex items-center gap-[6px] flex-row">
+          <Image
+            src="/icons/7012e0fe-ce70-5fc6-a98f-e9c33d8694f0.svg"
+            alt=""
+            className="w-4 h-4 shrink-0"
+          />
+          <Core.T
+            v="mono"
+            tone="info"
+          >
+            {'Lv. 5'}
+          </Core.T>
+        </Core.View>
+      </td>
+      <td className="py-[12px] px-[16px] align-top">
+        <Core.View className="flex items-center gap-[4px] flex-row">
+          <Image
+            src="/icons/0e1ab4a7-f15e-51c0-846d-febee98e724b.svg"
+            alt=""
+            className="w-4 h-4 shrink-0"
+          />
+          <Core.T
+            v="mono"
+            tone="on-surface"
+          >
+            {'160 XP'}
+          </Core.T>
+        </Core.View>
+      </td>
+      <td className="py-[12px] px-[16px] align-top">
+        <Core.View className="flex flex-col gap-[4px]">
+          <Core.View className="flex items-center gap-[4px] flex-row">
+            <Image
+              src="/icons/9fc02f16-6d1a-5826-adfc-0883f019b468.svg"
+              alt=""
+              className="w-3.5 h-3.5"
+            />
+            <Core.T
+              v="mono"
+              tone="secondary"
+            >
+              {'+150 Altın'}
+            </Core.T>
+          </Core.View>
+          <Core.View className="flex items-center gap-[4px] flex-row">
+            <Image
+              src="/icons/4bcaacc8-d34c-5f15-9f81-3ba3240a0604.svg"
+              alt=""
+              className="w-3.5 h-3.5"
+            />
+            <Core.T
+              v="mono"
+              tone="primary"
+            >
+              {'+2 T-Cash'}
+            </Core.T>
+          </Core.View>
+        </Core.View>
+      </td>
+      {SEVIYE_ATLAMA_TABLOSU_PART_6_ITEMS.map((item) => (
+        <SeviyeAtlamaTablosuPart6Item
+          key={String(item.description)}
+          item={item}
+        />
+      ))}
+    </tr>
+  )
+}

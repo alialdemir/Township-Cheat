@@ -1,0 +1,5 @@
+export * from './hero'
+export * from './one-cikan-yesil'
+export * from './populer-oyun-ici'
+export * from './trend-kategoriler'
+export * from './how-it-works'

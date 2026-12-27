@@ -2,7 +2,7 @@
 
 import { Core } from '@my/ui'
 
-export const Toast = ({ file }: { file: string }) => (
+export const Toast = ({ file }: { file: string | null }) => (
   // biome-ignore lint/a11y/useSemanticElements: Tamagui View renders as a div; role provides live-region semantics
   <Core.XStack
     role="status"

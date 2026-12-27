@@ -9,7 +9,7 @@ import '@tamagui/font-inter/css/700.css'
 import type { ReactNode } from 'react'
 import { useServerInsertedHTML } from 'next/navigation'
 import { NextThemeProvider, useRootTheme } from '@tamagui/next-theme'
-import { config } from '@my/ui'
+import { CartProvider, config } from '@my/ui'
 import type { Provider as LeProvider } from '@my/core'
 import { Provider } from 'app/provider'
 import type { Provider as LeProvider } from '@my/core'
@@ -75,7 +75,7 @@ export const NextTamaguiProvider = ({
         providerContainer={providerContainer}
         defaultTheme={theme || 'light'}
       >
-        {children}
+        <CartProvider>{children}</CartProvider>
       </Provider>
     </NextThemeProvider>
   )

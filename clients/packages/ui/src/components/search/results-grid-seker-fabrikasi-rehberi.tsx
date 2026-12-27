@@ -1,0 +1,75 @@
+'use client'
+
+import * as Core from '../core'
+
+export function ResultsGridSekerFabrikasiRehberi() {
+  return (
+    <Core.View className="search-card bg-surface border border-outline-variant rounded p-[16px] flex flex-col justify-between gap-[12px] shrink min-w-0">
+      <Core.View className="flex items-start gap-[12px] flex-row">
+        <Core.View className="w-14 h-14 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0 flex-row">
+          <Core.Icon
+            name="menu_book"
+            size={20}
+            color="secondary"
+          />
+        </Core.View>
+        <Core.View className="flex flex-col gap-[4px] min-w-0 shrink min-w-0">
+          <Core.View className="flex items-center gap-[8px] flex-row">
+            <Core.T
+              v="label-sm"
+              tone="secondary"
+              className="px-[8px] py-[2px] rounded-full bg-surface-container-low border border-outline-variant shrink min-w-0"
+            >
+              {'Township Wiki'}
+            </Core.T>
+            <Core.T
+              v="mono"
+              tone="info"
+              className="shrink min-w-0 tabular-nums"
+            >
+              {'Seviye 7'}
+            </Core.T>
+          </Core.View>
+          {/* biome-ignore lint/a11y/useSemanticElements: Tamagui Text */}
+          <Core.T
+            role="heading"
+            aria-level={2}
+            v="title-md"
+            tone="on-surface"
+          >
+            {'Şeker Fabrikası Rehberi'}
+          </Core.T>
+          <Core.T
+            v="body-md"
+            tone="on-surface-variant"
+          >
+            {'Kurulum: 350 Altın • İnşa: 1 saat • 3 ürün açar.'}
+          </Core.T>
+        </Core.View>
+      </Core.View>
+      <Core.View className="flex items-center justify-between gap-[8px] pt-[12px] border-t border-outline-variant flex-row">
+        <Core.T
+          v="mono"
+          tone="on-surface-variant"
+          className="shrink min-w-0"
+        >
+          {'Yapı & Seviye Tablosu'}
+        </Core.T>
+        <Core.Pressable className="flex items-center gap-[6px] px-[16px] py-[6px] rounded-full bg-surface-container-low border border-outline-variant hover:bg-surface-container flex-row shrink min-w-0">
+          <Core.T
+            v="label-sm"
+            tone="on-surface"
+            className="shrink min-w-0"
+          >
+            {"Wiki'de Aç"}
+          </Core.T>
+          <Core.Icon
+            name="open_in_new"
+            size={20}
+            color="on-surface"
+          />
+        </Core.Pressable>
+      </Core.View>
+    </Core.View>
+  )
+}

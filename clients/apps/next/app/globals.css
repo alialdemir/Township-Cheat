@@ -10,3 +10,6 @@
 /* Scan shared workspace packages for Tailwind class usage */
 @source "../../../packages/ui/src";
 @source "../../../packages/app";
+*{
+  outline: none !important;
+}

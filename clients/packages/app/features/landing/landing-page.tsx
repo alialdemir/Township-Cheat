@@ -16,7 +16,7 @@ export const LandingPage = () => {
 
   return (
     <Core.YStack className="w-full bg-surface">
-      <Landing.Header goTo={goTo} />
+      <Landing.LandingHeader goTo={goTo} />
       <Landing.Hero goTo={goTo} />
       <Landing.HowItWorks sectionRef={refs.how} />
       <Landing.ConnectGame
@@ -29,7 +29,7 @@ export const LandingPage = () => {
       />
       <Landing.Security sectionRef={refs.security} />
       <Landing.Faq sectionRef={refs.faq} />
-      <Landing.Footer />
+      <Landing.Footer backgroundClassName="bg-surface" />
       {file && <Common.Toast file={file} />}
     </Core.YStack>
   )

@@ -1,0 +1,1 @@
+python3 python/stitch2tamagui.py

@@ -1,0 +1,5 @@
+export * from './hero'
+export * from './trending-category-ler'
+export * from './featured-featured-yesi'
+export * from './populer-oyun-i'
+export * from './how-it-works'
