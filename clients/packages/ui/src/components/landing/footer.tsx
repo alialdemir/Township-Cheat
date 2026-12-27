@@ -39,8 +39,10 @@ const Payments = () => (
   </Core.YStack>
 )
 
-export const Footer = () => (
-  <Core.YStack className="w-full bg-surface">
+export const Footer = ({
+  backgroundClassName = 'bg-surface-container-low',
+}: { backgroundClassName?: string }) => (
+  <Core.YStack className={`w-full ${backgroundClassName}`}>
     <Core.YStack className="w-full max-w-[1280px] mx-auto px-page-margin py-gutter-xl gap-6 md:flex-row">
       <Core.YStack className="w-full md:flex-1 gap-2">
         <Core.T v="title-lg">Township Market</Core.T>

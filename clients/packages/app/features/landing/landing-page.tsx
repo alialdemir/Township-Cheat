@@ -29,7 +29,7 @@ export const LandingPage = () => {
       />
       <Landing.Security sectionRef={refs.security} />
       <Landing.Faq sectionRef={refs.faq} />
-      <Landing.Footer />
+      <Landing.Footer backgroundClassName="bg-surface" />
       {file && <Common.Toast file={file} />}
     </Core.YStack>
   )
