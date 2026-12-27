@@ -1015,7 +1015,7 @@ export function __NAME__Page() {
 
   return (
     <Core.View className="min-h-screen bg-surface">
-      <Landing.Header goTo={goTo} />
+      <Header />
       <Core.View className="__MAIN__">
 __SECTIONS__
       </Core.View>

@@ -1,6 +1,6 @@
 'use client'
 
-import { Community, Core, Landing } from '@my/ui'
+import { Community, Core, Header, Landing } from '@my/ui'
 import { useSectionScroll } from './use-section-scroll'
 
 export function CommunityPage() {
@@ -8,7 +8,7 @@ export function CommunityPage() {
 
   return (
     <Core.View className="min-h-screen bg-surface">
-      <Landing.Header goTo={goTo} />
+      <Header />
       <Core.View className="max-w-7xl w-full mx-auto px-[24px] py-[24px] flex flex-col gap-[24px]">
         <Community.Hero />
         <Community.UygulamaKullanicilarindanI />

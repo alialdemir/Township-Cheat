@@ -8,7 +8,7 @@ export function CouponsPage() {
 
   return (
     <Core.View className="min-h-screen bg-surface">
-      <Landing.Header goTo={goTo} />
+      <Header />
       <Core.View className="max-w-7xl w-full mx-auto px-[24px] py-[32px] flex flex-col gap-[24px]">
         <Coupons.Hero />
         <Coupons.YeniKuponKodu />

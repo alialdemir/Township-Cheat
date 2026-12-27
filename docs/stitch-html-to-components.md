@@ -11,8 +11,9 @@
 
 ## Kopyalanabilir Prompt
 
-```markdown
+````markdown
 # Görev
+
 Sana stitch.google.com'dan çıkarılmış, tek dosyalık Tailwind HTML kodu verilecek
 (ör. `design/code.html`, referans görsel `design/screen.png`).
 Bu HTML'i `clients/` monorepo'sunun gerçek dosya yapısına ve tasarım sistemine göre
@@ -26,21 +27,23 @@ Mevcut durum: Next.js uygulamasında yalnızca `/landing` rotası vardır
 `/landing` (veya verilen hedef rotayı) güncelleyerek üret.
 
 ## 0. Hazır bileşenler — Header ve Footer (kodlama YASAK)
+
 `Header` ve `Footer` zaten tasarlanıp kodlandı. Stitch HTML'indeki `<header>` ve
 `<footer>` bloklarını **yeniden kodlama, dönüştürme, düzenleme veya silme**;
 yalnızca aşağıdaki isimlerle import edip olduğu gibi kullan:
 
-| İsim | Dosya | Kullanım | İç yardımcılar (dokunma) |
-|---|---|---|---|
-| `Landing.Header` | `clients/packages/ui/src/components/landing/header.tsx` | `<Landing.Header goTo={goTo} />` | `Logo`, `NavLink`, `HeaderDownload` |
-| `Landing.Footer` | `clients/packages/ui/src/components/landing/footer.tsx` | `<Landing.Footer />` | `FooterColumn`, `Payments` |
+| İsim             | Dosya                                                   | Kullanım             | İç yardımcılar (dokunma)            |
+| ---------------- | ------------------------------------------------------- | -------------------- | ----------------------------------- |
+| `Landing.Header` | `clients/packages/ui/src/components/landing/header.tsx` | `<Header />`         | `Logo`, `NavLink`, `HeaderDownload` |
+| `Landing.Footer` | `clients/packages/ui/src/components/landing/footer.tsx` | `<Landing.Footer />` | `FooterColumn`, `Payments`          |
 
 `clients/packages/app/features/landing/landing-page.tsx` içinde ikisi de zaten
-sıralı: `<Landing.Header goTo={goTo} />` en üstte, `<Landing.Footer />` en altta.
+sıralı: `<Header />` en üstte, `<Landing.Footer />` en altta.
 Yeni HTML verildiğinde yalnızca aradaki `<main>` / `<section>` içeriğini üret;
 header ve footer için **dosya oluşturma veya değişiklik yapma**, sadece isimlerini koru.
 
 ## 1. Kaynağı analiz et
+
 - HTML dosyasını baştan sona incele (base64 görseller nedeniyle ~1 MB olabilir;
   dosyayı olduğu gibi kaynak koda kopyalama, bölüm bölüm oku).
 - `<main>`, `<section id="...">` ve HTML yorumlarını bölüm sınırları olarak kabul et;
@@ -50,32 +53,34 @@ header ve footer için **dosya oluşturma veya değişiklik yapma**, sadece isim
 - Metinleri Türkçe ve **birebir aynı** koru; kısaltma/çeviri yapma.
 
 ## 2. Hedef dosya yapısı (zorunlu)
+
 Bileşenler `features/` altında **durmaz**; tamamı `clients/packages/ui/src/components/`
 altında ortak / feature bazlı ayrılır. 670 satırlık tek dosya **yasak**:
 
 clients/packages/ui/src/components/
-  core/                       # temel primitive'ler (bkz. Bölüm 3)
-  common/                     # ortak bileşenler → @my/ui `Common`
-    toast.tsx                 # <Common.Toast file={...} />
-    index.ts
-  landing/                    # yalnızca /landing'e ait → @my/ui `Landing`
-    header.tsx                # HAZIR — dokunma (Landing.Header)
-    hero.tsx
-    how-it-works.tsx
-    connect-game.tsx
-    download.tsx
-    security.tsx
-    faq.tsx
-    footer.tsx                # HAZIR — dokunma (Landing.Footer)
-    content.ts                # NAV, STEPS, SECURITY, FAQS, FOOTER
-    types.ts                  # SectionKey, RefProps, GoToProps, SelectProps
-    index.ts
+core/ # temel primitive'ler (bkz. Bölüm 3)
+common/ # ortak bileşenler → @my/ui `Common`
+toast.tsx # <Common.Toast file={...} />
+index.ts
+landing/ # yalnızca /landing'e ait → @my/ui `Landing`
+header.tsx # HAZIR — dokunma (Landing.Header)
+hero.tsx
+how-it-works.tsx
+connect-game.tsx
+download.tsx
+security.tsx
+faq.tsx
+footer.tsx # HAZIR — dokunma (Landing.Footer)
+content.ts # NAV, STEPS, SECURITY, FAQS, FOOTER
+types.ts # SectionKey, RefProps, GoToProps, SelectProps
+index.ts
 clients/packages/app/features/<feature>/
-  <feature>-page.tsx          # yalnızca kompozisyon, ~40-60 satır; @my/ui'den import eder
-  use-<feature>-sections.ts   # ref'ler ve goTo kaydırma mantığı (gerekliyse)
-clients/apps/next/app/<route>/page.tsx  # feature kökünü import eden ince Next sayfası
+<feature>-page.tsx # yalnızca kompozisyon, ~40-60 satır; @my/ui'den import eder
+use-<feature>-sections.ts # ref'ler ve goTo kaydırma mantığı (gerekliyse)
+clients/apps/next/app/<route>/page.tsx # feature kökünü import eden ince Next sayfası
 
 Kurallar:
+
 - `clients/packages/app/features/**` altında **yeni `components/` klasörü açma**.
 - Bağımlılık yönü `app → ui` zorunlu; `packages/ui` asla `packages/app`'ten import
   etmez. Bu yüzden bölüm metinleri (`content.ts`) ve tipler (`types.ts`) ilgili
@@ -93,7 +98,9 @@ Kurallar:
   başka sayfa/feature ekleme, silme veya yeniden adlandırma yapma.
 
 ## 3. UI katmanı — `@my/ui` → `Core` / `Common` / `Landing`
+
 `clients/packages/ui/src/index.tsx` şunları dışa aktarır:
+
 - `export * from 'tamagui'` (isim çakışması olmaması için yeni bileşenler
   **asla** kök export'a `Button`, `Text`, `XStack`, `Header` gibi adlarla eklenmez)
 - `export * as Core from './components/core'` — temel primitive'ler
@@ -102,6 +109,7 @@ Kurallar:
 - Tipler: `Core` tipleri + `GoToProps`, `RefProps`, `SectionKey`, `SelectProps`
 
 `Core` içindeki hazır primitive'ler (önce bunları kullan):
+
 - Layout: `Core.View`, `Core.XStack`, `Core.YStack`, `Core.Pressable`
 - Tipografi: `Core.T` (`v` varyantı + `tone` rengi), `Core.B`, `Core.TYPE`, `Core.TONE_CLASS`
 - İkon: `Core.Icon` (`name`, `size`, `color`), `Core.IconColor`
@@ -111,6 +119,7 @@ Kurallar:
   `IconProps`, `Tone`, `TypographyVariant`
 
 Kurallar:
+
 - HTML'deki `<div>`, `<span>`, `<p>`, `<h1..h6>`, `<button>`, `<a>` etiketlerini
   **ham HTML olarak bırakma**; `Core.*` ve `@my/ui`'den `Image` ile karşıla.
 - Yeni bir **temel primitive** yalnızca en az 2 farklı feature'da tekrar
@@ -121,23 +130,25 @@ Kurallar:
   `Core.Pressable` için `cursor: 'pointer'` korunmalı, gerekirse açıkça yazılmalı.
 
 ## 4. Stitch → proje eşlemesi
-| Stitch HTML | Projedeki karşılığı |
-|---|---|
-| Tailwind CDN `<script>`, `tailwind.config`, `<style>` bloğu | Sil; HTML içine yeni Tailwind config veya `@theme` **ekleme**. Tokenlar `@my/config` içinde: renkler `packages/config/src/themes.ts`, boşluk/yarıçap `packages/config/src/tamagui.config.ts`, tipografi `packages/config/src/fonts.ts`. Sınıf adları `@tamagui/tailwind` + `@my/config` ile çözülür; CSS `apps/next/app/globals.css` üzerinden gelir. Eksik token varsa ilgili `packages/config/src` dosyasına ekle |
-| `bg-light-primary`, `text-light-on-primary`, `border-light-outline-variant`, `bg-light-surface-container-low` … | `light-` / `dark-` önekini **kaldır**: `bg-primary`, `tone="on-primary"`, `border-outline-variant`, `bg-surface-container-low`. Aydınlık/karanlık tema geçişi Tamagui tarafından yönetilir |
-| Font + boyut kombinasyonları (`font-heading text-4xl font-bold tracking-tight` …) | `Core.T v="display-lg" \| "headline-lg" \| "headline-md" \| "title-lg" \| "title-md" \| "body-lg" \| "body-md" \| "label-lg" \| "label-md" \| "label-sm" \| "mono"` |
-| Metin rengi sınıfı (`text-light-on-surface-variant` vb.) | `Core.T tone="on-surface-variant"` (bkz. `TONE_CLASS`). Renk + tipografi sınıflarını elle birleştirme; `text-on-surface` ile `text-on-primary` çakışır. `TONE_CLASS` dışında bir ton gerekiyorsa `typography.tsx` içindeki tabloya **statik** olarak ekle |
-| Dinamik renk (`text-${color}` / `bg-${variant}`) | **Yasak.** `TONE_CLASS`, `BUTTON_VARIANTS` gibi statik eşleme tabloları kullan; `@source` taraması ve `@tamagui/tailwind` yalnızca literal sınıfları görür |
-| `<span class="material-symbols-outlined">download</span>` | `<Core.Icon name="download" size={20} color="primary" />` (ikon adı ve statik `IconColor`) |
-| `style={{ color: '$onSurfaceVariant' }}` gibi `$` prefiksli inline token | **Yasak** (Tamagui v3'te geçersiz, tarayıcı yok sayar ve konsol uyarısı üretir). `tone` veya Tailwind sınıfı kullan |
-| `data-stitch-vh`, `data-*` yardımcı attribute'ları | Sil |
-| `min-h-[1024px]` | `min-h-screen` veya uygun yükseklik |
-| `max-w-7xl mx-auto py-gutter-xl px-page-margin` | `Core.Section` (dış `w-full border-b border-outline-variant px-page-margin py-gutter-xl`, iç `w-full max-w-[1232px] mx-auto`) veya aynı sınıflar |
-| `data:image/png;base64,...` / inline `<img>` | Base64 verisini `clients/apps/next/public/icons/<ad>.<uzantı>` olarak çıkar, TSX içinde `<Image src="/icons/<ad>.<uzantı>" ... />` kullan. Aynı görsel `public/icons/` içinde varsa yeniden kullan. TSX içine base64 **yazma** |
-| `<a href="#bolum">`, `<button>` | `Core.Pressable` / `Core.Button` + `onPress={() => goTo('bolum')}`. `Core.Button` sadece `variant="primary" \| "secondary" \| "outline"` ve `size="sm" \| "lg" \| "block"` kabul eder. `role="button"` + `tabIndex={0}` varsa Enter/Space için `onKeyDown` ekle; dış linklerde `Linking.openURL(...)` |
-| Accordion / seçilebilir kart `<button>`'ları (SSS, paket seçimi vb.) | Yerel `useState` + `Core.Pressable`/`Core.Card`, `aria-expanded` / `aria-pressed`, `selected` durumu |
+
+| Stitch HTML                                                                                                     | Projedeki karşılığı                                                                                                                                                                                                                                                                                                                                                                                                 |
+| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tailwind CDN `<script>`, `tailwind.config`, `<style>` bloğu                                                     | Sil; HTML içine yeni Tailwind config veya `@theme` **ekleme**. Tokenlar `@my/config` içinde: renkler `packages/config/src/themes.ts`, boşluk/yarıçap `packages/config/src/tamagui.config.ts`, tipografi `packages/config/src/fonts.ts`. Sınıf adları `@tamagui/tailwind` + `@my/config` ile çözülür; CSS `apps/next/app/globals.css` üzerinden gelir. Eksik token varsa ilgili `packages/config/src` dosyasına ekle |
+| `bg-light-primary`, `text-light-on-primary`, `border-light-outline-variant`, `bg-light-surface-container-low` … | `light-` / `dark-` önekini **kaldır**: `bg-primary`, `tone="on-primary"`, `border-outline-variant`, `bg-surface-container-low`. Aydınlık/karanlık tema geçişi Tamagui tarafından yönetilir                                                                                                                                                                                                                          |
+| Font + boyut kombinasyonları (`font-heading text-4xl font-bold tracking-tight` …)                               | `Core.T v="display-lg" \| "headline-lg" \| "headline-md" \| "title-lg" \| "title-md" \| "body-lg" \| "body-md" \| "label-lg" \| "label-md" \| "label-sm" \| "mono"`                                                                                                                                                                                                                                                 |
+| Metin rengi sınıfı (`text-light-on-surface-variant` vb.)                                                        | `Core.T tone="on-surface-variant"` (bkz. `TONE_CLASS`). Renk + tipografi sınıflarını elle birleştirme; `text-on-surface` ile `text-on-primary` çakışır. `TONE_CLASS` dışında bir ton gerekiyorsa `typography.tsx` içindeki tabloya **statik** olarak ekle                                                                                                                                                           |
+| Dinamik renk (`text-${color}` / `bg-${variant}`)                                                                | **Yasak.** `TONE_CLASS`, `BUTTON_VARIANTS` gibi statik eşleme tabloları kullan; `@source` taraması ve `@tamagui/tailwind` yalnızca literal sınıfları görür                                                                                                                                                                                                                                                          |
+| `<span class="material-symbols-outlined">download</span>`                                                       | `<Core.Icon name="download" size={20} color="primary" />` (ikon adı ve statik `IconColor`)                                                                                                                                                                                                                                                                                                                          |
+| `style={{ color: '$onSurfaceVariant' }}` gibi `$` prefiksli inline token                                        | **Yasak** (Tamagui v3'te geçersiz, tarayıcı yok sayar ve konsol uyarısı üretir). `tone` veya Tailwind sınıfı kullan                                                                                                                                                                                                                                                                                                 |
+| `data-stitch-vh`, `data-*` yardımcı attribute'ları                                                              | Sil                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `min-h-[1024px]`                                                                                                | `min-h-screen` veya uygun yükseklik                                                                                                                                                                                                                                                                                                                                                                                 |
+| `max-w-7xl mx-auto py-gutter-xl px-page-margin`                                                                 | `Core.Section` (dış `w-full border-b border-outline-variant px-page-margin py-gutter-xl`, iç `w-full max-w-[1232px] mx-auto`) veya aynı sınıflar                                                                                                                                                                                                                                                                    |
+| `data:image/png;base64,...` / inline `<img>`                                                                    | Base64 verisini `clients/apps/next/public/icons/<ad>.<uzantı>` olarak çıkar, TSX içinde `<Image src="/icons/<ad>.<uzantı>" ... />` kullan. Aynı görsel `public/icons/` içinde varsa yeniden kullan. TSX içine base64 **yazma**                                                                                                                                                                                      |
+| `<a href="#bolum">`, `<button>`                                                                                 | `Core.Pressable` / `Core.Button` + `onPress={() => goTo('bolum')}`. `Core.Button` sadece `variant="primary" \| "secondary" \| "outline"` ve `size="sm" \| "lg" \| "block"` kabul eder. `role="button"` + `tabIndex={0}` varsa Enter/Space için `onKeyDown` ekle; dış linklerde `Linking.openURL(...)`                                                                                                               |
+| Accordion / seçilebilir kart `<button>`'ları (SSS, paket seçimi vb.)                                            | Yerel `useState` + `Core.Pressable`/`Core.Card`, `aria-expanded` / `aria-pressed`, `selected` durumu                                                                                                                                                                                                                                                                                                                |
 
 ## 5. Kod standardı (`clients/biome.json`)
+
 - 2 boşluk girinti, `lineWidth: 100`, tek tırnak, JSX'te çift tırnak, noktalı virgül yok,
   `trailingCommas: es5`, `attributePosition: multiline`.
 - Tipleri `import type` ile içe aktar (`useImportType: "error"`).
@@ -149,6 +160,7 @@ Kurallar:
   `clients/packages/app/features/landing/landing-page.tsx`).
 
 ## 6. Doğrulama (bitirmeden önce çalıştır)
+
 ```bash
 cd /Users/ali/Documents/GitHub/Township-Cheat/clients
 yarn biome check packages/app/features/<feature> packages/ui/src/components
@@ -182,6 +194,8 @@ adların tanımlı olduğunu doğrula; eksik olanı ekle:
 - HTML'deki breakpoint'ler Tailwind varsayılanıdır: `sm` 640, `md` 768, `lg` 1024 (hepsi min-width).
   Proje `media` ayarı farklıysa responsive sınıfların sonucunu ayrıca doğrula.
 ```
+````
+
 - Repoda başka dosyalarda **önceden var olan** TS hataları olabilir; yalnızca
   dokunduğun dosyalardaki hataları düzelt, ilgisiz dosyalara dokunma
   (`next.config.js` içinde `typescript.ignoreBuildErrors: true`).
@@ -196,12 +210,15 @@ adların tanımlı olduğunu doğrula; eksik olanı ekle:
   `grow` veya `h-full` verme; footer içeriğin üstüne biner.
 
 ## 9. Teslim raporu
+
 Bitişte şunları özetle:
+
 - Oluşturulan / güncellenen dosyaların listesi ve her birinin satır sayısı
 - HTML bölümlerinin → bileşen dosyalarına eşleme tablosu
 - `public/icons/` altına çıkarılan varlıklar
 - Token / sınıf dönüşümlerinde yapılan önemli kararlar
 - Biome, TS, build ve (yapıldıysa) tarayıcı doğrulama sonuçları
+
 ```
 
 ---
@@ -235,3 +252,4 @@ ve `@my/ui` üzerinden `Landing.*` / `Common.*` olarak kullanılır.
 - `clients/packages/config/src/fonts.ts` — tipografi ölçeği
 - `clients/apps/next/app/globals.css` — Tailwind v4 `@source` tarama ayarları
 - `clients/biome.json` — lint/format kuralları
+```
