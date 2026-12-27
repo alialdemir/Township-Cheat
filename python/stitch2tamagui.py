@@ -4,12 +4,17 @@
 Dönüşüm kural tabanlıdır (AI yok). Yalnızca HTML'deki özel <script> davranışları varsa
 yerel Ollama modeline küçük bir soru sorulur ve cevap <html>.stitch.json'a kaydedilir.
 
-  python3 stitch2tamagui.py design/code.html                 # ./stitch-out altına üretir
+  python3 stitch2tamagui.py --repo .                         # design/* altındaki TÜM sayfalar
+  python3 stitch2tamagui.py design/* --repo .                # aynısı
+  python3 stitch2tamagui.py design/code.html                 # tek sayfa, ./stitch-out altına
   python3 stitch2tamagui.py design/code.html --repo .        # repoya yazar (.bak yedekli)
   python3 stitch2tamagui.py design/code.html --repo . --no-ai
+Klasör ve rota adı <title> içindeki son '/' sonrasından alınır.
 Header/Footer asla üretilmez. Yalnızca Python 3.8+ standart kütüphanesi gerekir.
 """
-import argparse, base64, hashlib, json, os, re, shutil, sys, unicodedata, urllib.request
+import argparse, base64, hashlib, json, os, re, shutil, sys, unicodedata, urllib.request, uuid
+from html import unescape
+from urllib.parse import unquote
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -523,45 +528,80 @@ def indent(code, base=4):
     return '\n'.join(out)
 
 
+def feature_name(html_path, override=None):
+    """Klasör adı: <title> içindeki son '/' işaretinden sonrası."""
+    raw = override
+    if not raw:
+        m = re.search(r'<title[^>]*>(.*?)</title>', html_path.read_text(encoding='utf-8'),
+                      re.S | re.I)
+        title = unescape(m.group(1)).strip().rstrip('/ ') if m else ''
+        if '/' in title:
+            raw = title.rsplit('/', 1)[1]
+        else:  # "/" yoksa son ayraçtan (— – | :) sonrası, o da yoksa başlığın tamamı
+            raw = re.split(r'\s+[—–|:-]\s+|\s*[—–|]\s*', title)[-1]
+            raw = '-'.join(slug(raw).split('-')[:6]) if raw else ''
+        if not raw:
+            sys.exit('<title> boş veya yok; --feature <ad> verin.')
+    if not re.search(r'[^\W_]', raw):
+        sys.exit(f'Geçersiz klasör adı: "{raw}"')
+    name = slug(raw)
+    if name in ('core', 'common') or name[0].isdigit():
+        name = 'page-' + name
+    return name
+
+
 class Generator:
-    def __init__(self, html, out):
+    def __init__(self, html, out, feature):
         self.html, self.out = html, out
-        self.ui = out / 'clients/packages/ui/src/components/landing'
-        self.app = out / 'clients/packages/app/features/landing'
+        self.feature, self.ns = feature, pascal(feature)
+        self.ui = out / 'clients/packages/ui/src/components' / feature
+        self.app = out / 'clients/packages/app/features' / feature
         self.public = out / 'clients/apps/next/public/icons'
         self.content, self.written, self.images, self.warnings = [], [], {}, []
 
     def write(self, path, text):
         path.parent.mkdir(parents=True, exist_ok=True)
         if path.exists() and path.read_text(encoding='utf-8') != text:
-            shutil.copy2(path, path.with_name(path.name + '.bak'))
+            backup, n = path.with_name(path.name + '.bak'), 2
+            while backup.exists():
+                backup, n = path.with_name(f'{path.name}.bak{n}'), n + 1
+            shutil.copy2(path, backup)
         path.write_text(text, encoding='utf-8')
         self.written.append(path)
+
+    def keep(self, data, name):
+        """public/icons altına GUID adıyla kopyalar."""
+        guid = uuid.uuid5(uuid.NAMESPACE_URL, hashlib.sha256(data).hexdigest())
+        target = self.public / f'{guid}{Path(name).suffix.lower()}'
+        self.public.mkdir(parents=True, exist_ok=True)
+        if not target.exists():
+            target.write_bytes(data)
+        return f'/icons/{target.name}'
 
     def image(self, src, alt):
         if src in self.images:
             return self.images[src]
         m = re.match(r'data:image/([\w+.-]+);base64,(.*)', src, re.S)
-        self.public.mkdir(parents=True, exist_ok=True)
+        local = self.html.parent / unquote(src)
         if m:
             ext = {'jpeg': 'jpg', 'svg+xml': 'svg'}.get(m.group(1), m.group(1))
-            data = base64.b64decode(m.group(2))
-            name = f'{slug(alt)[:40]}.{ext}'
-            old = self.public / name
-            if old.exists() and old.read_bytes() != data:
-                name = f'{slug(alt)[:40]}-{hashlib.sha1(data).hexdigest()[:8]}.{ext}'
-            (self.public / name).write_bytes(data)
+            url = self.keep(base64.b64decode(m.group(2)), f'{slug(alt)}.{ext}')
         elif src.startswith(('http:', 'https:', '/icons/')):
             return src
+        elif local.is_file():
+            url = self.keep(local.read_bytes(), local.name)
         else:
-            name = Path(src).name
-            local = self.html.parent / src
-            if local.is_file():
-                shutil.copy2(local, self.public / name)
-            else:
-                self.warnings.append(f'Görsel bulunamadı: {src} -> public/icons/{name} elle eklenmeli')
-        self.images[src] = f'/icons/{name}'
-        return self.images[src]
+            url = f'/icons/{Path(src).name}'
+            self.warnings.append(f'Görsel bulunamadı: {src} -> public{url} elle eklenmeli')
+        self.images[src] = url
+        return url
+
+    def copy_folder(self):
+        """HTML yanındaki images/ klasörünün tamamını kopyalar (asıllar silinmez)."""
+        for local in sorted((self.html.parent / 'images').glob('*')):
+            if local.is_file() and not local.name.startswith('.'):
+                src = f'images/{local.name}'
+                self.images[src] = self.keep(local.read_bytes(), local.name)
 
     def write_component(self, f, body):
         everything = '\n'.join(f.locals) + body
@@ -626,13 +666,12 @@ class Generator:
         data = m.group(0)
         if 'xmlns=' not in data:
             data = data.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"', 1)
-        name = f'svg-{hashlib.sha1(data.encode()).hexdigest()[:8]}.svg'
-        self.public.mkdir(parents=True, exist_ok=True)
-        (self.public / name).write_text(data, encoding='utf-8')
+        url = self.keep(data.encode(), 'icon.svg')
         cls = re.search(r'<svg[^>]*\sclass="([^"]*)"', data)
-        return f'<img src="/icons/{name}" alt="" class="{cls.group(1) if cls else ""}">'
+        return f'<img src="{url}" alt="" class="{cls.group(1) if cls else ""}">'
 
     def run(self):
+        self.copy_folder()
         source = self.html.read_text(encoding='utf-8')
         source = re.sub(r'<svg\b.*?</svg>', self.svg, source, flags=re.S)
         tree = Tree()
@@ -646,9 +685,14 @@ class Generator:
                   and k.attrs.get('role') != 'status' and 'hidden' not in k.attrs]
         sections, used = [], set()
         for i, sec in enumerate(blocks):
-            key = sec.attrs.get('id') or ('hero' if i == 0 else f'section-{i + 1}')
+            heading = next((x for x in sec.walk() if re.match(r'h[1-6]$', x.tag)), None)
+            title = ''.join(x.text for x in heading.walk()).strip() if heading else ''
+            key = sec.attrs.get('id') or ('hero' if i == 0 else
+                  '-'.join(slug(title).split('-')[:3]) if title else f'section-{i + 1}')
             stem = NAMES.get(key) or ALIASES.get(key) or slug(key)
-            while stem in used or stem in ('header', 'footer'):
+            if stem[0].isdigit():  # TS adı rakamla başlayamaz
+                stem = 'section-' + stem
+            while stem in used or stem in ('header', 'footer', 'content', 'rich'):
                 stem += '-2'
             used.add(stem)
             name = pascal(stem)
@@ -679,7 +723,10 @@ class Generator:
 
         index = self.ui / 'index.ts'
         old = index.read_text(encoding='utf-8') if index.exists() else ''
-        add = [f"export * from './{s}'" for s in ['header', *[x[1] for x in sections], 'footer']]
+        stems = [x[1] for x in sections]
+        if self.feature == 'landing':
+            stems = ['header', *stems, 'footer']
+        add = [f"export * from './{s}'" for s in stems]
         new = [line for line in add if line not in old]
         self.write(index, old + ('\n' if old and not old.endswith('\n') else '')
                    + ''.join(line + '\n' for line in new))
@@ -688,9 +735,34 @@ class Generator:
         for key, stem, name in sections:
             src = (self.ui / f'{stem}.tsx').read_text(encoding='utf-8')
             prop = ' goTo={goTo}' if f'function {name}({{ goTo }}' in src else ''
-            tags.append(f'      <Landing.{name}{prop} />')
+            tags.append(f'      <{self.ns}.{name}{prop} />')
         self.write(self.app / 'use-section-scroll.ts', HOOK)
-        self.write(self.app / 'landing-page.tsx', PAGE.replace('__SECTIONS__', '\n'.join(tags)))
+        imports = ', '.join(sorted({'Core', 'Landing', self.ns}))  # Header/Footer hep Landing'den
+        page = (PAGE.replace('__SECTIONS__', '\n'.join(tags))
+                .replace('__IMPORTS__', imports).replace('__NAME__', self.ns))
+        self.write(self.app / f'{self.feature}-page.tsx', page)
+        self.register()
+
+    def register(self):
+        """Namespace export'u ve Next rotasını ekler."""
+        index = self.out / 'clients/packages/ui/src/index.tsx'
+        line = f"export * as {self.ns} from './components/{self.feature}'"
+        if index.is_file():
+            old = index.read_text(encoding='utf-8')
+            if f"'./components/{self.feature}'" not in old:
+                self.write(index, old.rstrip('\n') + '\n' + line + '\n')
+        else:
+            self.warnings.append(f'ui/src/index.tsx içine elle ekleyin: {line}')
+        apps = self.out / 'clients/apps/next/app'
+        route = apps / self.feature / 'page.tsx'
+        if route.exists():
+            return  # var olan rotaya dokunulmaz
+        sample = apps / 'landing/page.tsx'
+        text = sample.read_text(encoding='utf-8') if sample.is_file() else ''
+        found = re.search(r"from '([^']*features/)landing", text)
+        base = found.group(1) if found else 'app/features/'
+        self.write(route, ROUTE.replace('__NAME__', self.ns)
+                   .replace('__PATH__', f'{base}{self.feature}/{self.feature}-page'))
 
 
 RICH = """'use client'
@@ -728,10 +800,10 @@ export function useSectionScroll() {
 
 PAGE = """'use client'
 
-import { Core, Landing } from '@my/ui'
+import { __IMPORTS__ } from '@my/ui'
 import { useSectionScroll } from './use-section-scroll'
 
-export function LandingPage() {
+export function __NAME__Page() {
   const { goTo } = useSectionScroll()
 
   return (
@@ -820,26 +892,25 @@ def behaviours(html_path, model, use_ai):
     return config
 
 
-if __name__ == '__main__':
-    p = argparse.ArgumentParser(description=__doc__,
-                                formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('html', type=Path)
-    p.add_argument('--repo', type=Path, help='repo kökü (clients/ içeren dizin)')
-    p.add_argument('--out', type=Path, default=Path('stitch-out'))
-    p.add_argument('--model', default='qwen3.5:4b', help='Ollama modeli')
-    p.add_argument('--no-ai', action='store_true', help='Ollama hiç çağrılmasın')
-    args = p.parse_args()
-    if args.repo and not (args.repo / 'clients').is_dir():
-        sys.exit(f'{args.repo} altında clients/ yok.')
-    if not args.html.is_file():
-        sys.exit(f'{args.html} bulunamadı.')
-    config = behaviours(args.html, args.model, not args.no_ai)
+ROUTE = """'use client'
+
+import { __NAME__Page } from '__PATH__'
+
+export default function Page() {
+  return <__NAME__Page />
+}
+"""
+
+def convert(html, args, feature):
+    for table in (NAMES, CHOICES, SHOW_WHEN, TEXTS, SPLIT):
+        table.clear()  # bir sayfanın ayarı diğerine taşınmasın
+    config = behaviours(html, args.model, not args.no_ai)
     NAMES.update(config.get('names', {}))
     CHOICES.update({k: tuple(v) for k, v in config.get('choices', {}).items()})
     SHOW_WHEN.update(config.get('show_when', {}))
     TEXTS.update(config.get('texts', {}))
     SPLIT.update(config.get('split', []))
-    g = Generator(args.html, args.repo or args.out)
+    g = Generator(html, args.repo or args.out, feature)
     g.run()
     if args.repo:  # projedeki biome.json ile biçimlendir
         import subprocess
@@ -851,6 +922,83 @@ if __name__ == '__main__':
     for path in g.written:
         lines = len(path.read_text(encoding='utf-8').splitlines())
         print(f'{lines:4} satır  {path}' + ('  (!150+)' if lines > 150 else ''))
-    print(f'{len(g.images)} görsel -> {g.public}')
+    print(f'{len(set(g.images.values()))} görsel -> {g.public}')
     for w in g.warnings:
         print('UYARI:', w)
+
+
+def assign_names(pages, root, override):
+    """Her HTML'e benzersiz ve kalıcı bir klasör adı verir (stitch-map.json)."""
+    map_path = root / 'stitch-map.json'
+    saved = json.loads(map_path.read_text(encoding='utf-8')) if map_path.is_file() else {}
+    names = {}
+    for html in pages:
+        key = html.relative_to(root).as_posix()
+        if override:
+            name = feature_name(html, override)
+        elif key in saved:
+            name = saved[key]
+        else:
+            base = name = feature_name(html)
+            n = 2
+            while name in saved.values():  # aynı title: -2, -3 ...
+                name, n = f'{base}-{n}', n + 1
+        saved[key] = names[html] = name
+    map_path.write_text(json.dumps(saved, ensure_ascii=False, indent=2), encoding='utf-8')
+    return names
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('sources', type=Path, nargs='*',
+                   help='design/* gibi birden çok klasör/dosya; varsayılan: design/*')
+    p.add_argument('--repo', type=Path, help='repo kökü (clients/ içeren dizin)')
+    p.add_argument('--out', type=Path, help='repoya yazmak yerine bu klasöre üret')
+    p.add_argument('--feature', help='yalnızca tek dosyada: klasör/rota adı')
+    p.add_argument('--model', default='qwen3.5:4b', help='Ollama modeli')
+    p.add_argument('--no-ai', action='store_true', help='Ollama hiç çağrılmasın')
+    args = p.parse_args()
+    if not args.repo and not args.out:  # proje klasöründen çalıştırıldıysa repoyu kendin bul
+        here = Path.cwd()
+        args.repo = next((d for d in [here, *here.parents] if (d / 'clients').is_dir()), None)
+    args.out = args.out or Path('stitch-out')
+    if args.repo and not (args.repo / 'clients').is_dir():
+        sys.exit(f'{args.repo} altında clients/ yok.')
+    sources = args.sources or sorted(((args.repo or Path('.')) / 'design').glob('*'))
+    if not sources:
+        sys.exit('design/ altında bir şey yok.')
+    pages, roots = [], []
+    for source in sources:
+        if not source.exists():
+            sys.exit(f'{source} bulunamadı.')
+        source = source.resolve()
+        # ad listesi hep aynı yerde dursun: en yakın design/ klasörü
+        design = next((d for d in [source, *source.parents] if d.name == 'design'), None)
+        roots.append(design or (source if source.is_dir() else source.parent))
+        if source.is_dir():
+            pages += sorted(x for x in source.rglob('*.html') if 'node_modules' not in x.parts)
+        elif source.suffix.lower() == '.html':
+            pages.append(source)  # design/* içindeki .md, .png vb. atlanır
+    pages = list(dict.fromkeys(pages))
+    root = Path(os.path.commonpath(roots))
+    if args.feature and len(pages) != 1:
+        sys.exit('--feature yalnızca tek HTML dosyasıyla kullanılır.')
+    if not pages:
+        sys.exit('Verilen yollarda .html dosyası yok.')
+    print(f'Hedef: {(args.repo or args.out).resolve()}')
+    print(f'stitch2tamagui v8 | {len(pages)} sayfa')
+    failed = []
+    for html, feature in assign_names(pages, root, args.feature).items():
+        print(f'\n=== {html.relative_to(root)} -> {feature} ===')
+        try:
+            convert(html, args, feature)
+        except (Exception, SystemExit) as error:  # biri bozuksa diğerleri sürsün
+            failed.append(f'{html.relative_to(root)}: {error}')
+            print('HATA:', error)
+    if failed:
+        sys.exit('\nÇevrilemeyen sayfalar:\n' + '\n'.join(failed))
+
+
+if __name__ == '__main__':
+    main()
