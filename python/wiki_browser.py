@@ -91,7 +91,7 @@ REWRITING RULES:
 8. Maintain an informative and engaging gaming guide tone.
 9. Preserve useful details.
 10. Never invent information.
-11. Verdiğim contenti özetle ve 7000 karakteri geçme.
+11. Summarize the content I provide in a minimum of 7,000 and a maximum of 8,000 characters.
 
 FACTUAL ACCURACY:
 
