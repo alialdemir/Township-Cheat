@@ -23,3 +23,4 @@ declare module 'tamagui' {
   interface TamaguiCustomConfig extends Conf {}
 }
 export * as Home from './components/home'
+export * as TcashCoins from './components/tcash-coins'
