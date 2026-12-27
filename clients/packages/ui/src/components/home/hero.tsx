@@ -44,7 +44,7 @@ export function Hero() {
             className="text-pretty max-w-prose"
           >
             {
-              'T-Cash, Altın Sikke ve Ambar/Arazi genişletme malzemelerini Kopazar güvencesiyle 7/24 anında teslim al.'
+              'T-Cash, Altın ve Ambar/Arazi genişletme malzemelerini Kopazar güvencesiyle 7/24 anında teslim al.'
             }
           </Core.T>
         </Core.View>
@@ -72,7 +72,7 @@ export function Hero() {
       <Core.Pressable className="flex flex-col justify-between bg-surface border border-outline-variant rounded p-[16px] gap-[12px] transition-colors duration-state-change hover:bg-surface-container-low shrink min-w-0">
         <Core.View className="w-full aspect-square bg-surface-container-low rounded-sm overflow-hidden relative flex items-center justify-center flex-row">
           <Image
-            src="/icons/dff433f2-92a9-5f14-9b32-1a1fa1b498b6.jpg"
+            src="/icons/7735102a-ed5a-588e-93b6-5ba6c1cf7671.png"
             alt="Township T-Cash Paketi"
             className="w-full h-full object-cover"
           />
@@ -105,8 +105,8 @@ export function Hero() {
       <Core.Pressable className="flex flex-col justify-between bg-surface border border-outline-variant rounded p-[16px] gap-[12px] transition-colors duration-state-change hover:bg-surface-container-low shrink min-w-0">
         <Core.View className="w-full aspect-square bg-surface-container-low rounded-sm overflow-hidden relative flex items-center justify-center flex-row">
           <Image
-            src="/icons/8b92b0fe-1478-55f5-b9ed-87607f7a9a7a.png"
-            alt="Township Altın Sikke Sandığı"
+            src="/icons/8f5424a9-93db-5c74-9523-0a03a2fd3b60.png"
+            alt="Township Altın Sandığı"
             className="w-full h-full object-cover"
           />
           <Core.T
@@ -125,7 +125,7 @@ export function Hero() {
             v="title-lg"
             tone="on-surface"
           >
-            {'Altın Sikke Paketleri'}
+            {'Altın Paketleri'}
           </Core.T>
           <Core.T
             v="body-md"

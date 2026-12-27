@@ -1,0 +1,15 @@
+{
+  "script": "bd3db49f4f53",
+  "choices": {
+    "save-queue-btn": [
+      "save-queue-btn",
+      "auto-toast-text"
+    ]
+  },
+  "show_when": {
+    "auto-toast": "save-queue-btn"
+  },
+  "texts": {
+    "auto-toast-text": "Üretim modu güncellendi"
+  }
+}

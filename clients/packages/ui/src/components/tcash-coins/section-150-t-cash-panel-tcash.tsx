@@ -77,7 +77,7 @@ export function Section150TCashPanelTcash() {
     >
       {SECTION_150_T_CASH_PANEL_TCASH_ITEMS.map((item) => (
         <Section150TCashPanelTcashItem
-          key={String(item.alt)}
+          key={String(item.src)}
           item={item}
         />
       ))}

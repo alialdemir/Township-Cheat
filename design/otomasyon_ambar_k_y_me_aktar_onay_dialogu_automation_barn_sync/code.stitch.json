@@ -1,0 +1,23 @@
+{
+  "script": "41f0116b6744",
+  "choices": {
+    "btn-dialog-close-x": [
+      "btn-dialog-close-x",
+      "sync-confirm-dialog"
+    ],
+    "btn-dialog-cancel": [
+      "btn-dialog-cancel",
+      ""
+    ],
+    "btn-dialog-confirm": [
+      "btn-dialog-confirm",
+      ""
+    ]
+  },
+  "show_when": {
+    "auto-toast": "btn-dialog-confirm"
+  },
+  "texts": {
+    "auto-toast-text": "559 parça YeşilVadi köyüne aktarıldı!"
+  }
+}

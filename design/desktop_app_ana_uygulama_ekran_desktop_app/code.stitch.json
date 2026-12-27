@@ -1,0 +1,41 @@
+{
+  "script": "93138404a455",
+  "choices": {
+    "mode-local": [
+      "mode-local",
+      "mode-desc"
+    ],
+    "mode-cloud": [
+      "mode-cloud",
+      "mode-desc"
+    ],
+    "refresh-depot-btn": [
+      "refresh-depot-btn",
+      ""
+    ],
+    "sync-now-btn": [
+      "sync-now-btn",
+      ""
+    ],
+    "ambar-prev-btn": [
+      "ambar-prev-btn",
+      "ambar-page-info"
+    ],
+    "ambar-next-btn": [
+      "ambar-next-btn",
+      "ambar-page-info"
+    ],
+    "add-virtual-btn": [
+      "add-virtual-btn",
+      ""
+    ]
+  },
+  "show_when": {
+    "app-toast": "add-virtual-btn"
+  },
+  "texts": {
+    "mode-desc": "Yerel işlemci + zaman damgalı hafif veritabanı aktif.",
+    "last-refresh-time": "Canlı Veri • Son Okuma: Şimdi",
+    "sync-now-label": "Aktarılıyor..."
+  }
+}

@@ -21,7 +21,7 @@ export function HeroTownshipTCash() {
     <Core.View className="lg:col-span-3 flex flex-col sm:flex-row items-start sm:items-center gap-[16px] shrink min-w-0">
       <Core.View className="w-24 h-24 rounded bg-surface border border-outline-variant overflow-hidden shrink-0">
         <Image
-          src="/icons/dff433f2-92a9-5f14-9b32-1a1fa1b498b6.jpg"
+          src="/icons/7735102a-ed5a-588e-93b6-5ba6c1cf7671.png"
           alt="Township T-Cash"
           className="w-full h-full object-cover"
         />
@@ -54,7 +54,7 @@ export function HeroTownshipTCash() {
           className="max-w-prose"
         >
           {
-            'Township hesabınıza 7/24 anında T-Cash ve Altın Sikke yükleyin. Doğrudan mağaza garantisiyle komisyonsuz alışveriş.'
+            'Township hesabınıza 7/24 anında T-Cash ve Altın yükleyin. Doğrudan mağaza garantisiyle komisyonsuz alışveriş.'
           }
         </Core.T>
         <Core.View className="flex flex-wrap items-center gap-[8px] pt-[4px] flex-row">

@@ -1,0 +1,255 @@
+import type { Tone } from '../core'
+import type { RichValue } from './rich'
+
+export const SECTION_2_ITEMS: {
+  label: string
+  tone: Tone
+  step: string
+  src: string
+  alt: string
+  cls: string
+}[] = [
+  {
+    label: 'Aktif Fabrika',
+    tone: 'primary',
+    step: '8 / 10',
+    src: '/icons/3a24aaec-4ced-510a-abb7-e0041632d8be.png',
+    alt: '',
+    cls: 'w-10 h-10 object-contain shrink-0',
+  },
+  {
+    label: 'Kuyruktaki Ürün',
+    tone: 'on-surface',
+    step: '46 Adet',
+    src: '/icons/fe4754fa-d3f0-5d97-b4d4-07e0ffe3246f.png',
+    alt: '',
+    cls: 'w-10 h-10 object-contain shrink-0',
+  },
+  {
+    label: 'Extra Hat (TM Coin)',
+    tone: 'info',
+    step: '14 Hat • 250 TM',
+    src: '/icons/3537119a-d031-5aec-abcb-f57b5c733a12.png',
+    alt: 'TM Coin',
+    cls: 'w-9 h-9 object-contain shrink-0',
+  },
+  {
+    label: 'Ortalama Hız',
+    tone: 'secondary',
+    step: '3x Aktif',
+    src: '/icons/9d8b2d06-8f02-5a21-831d-e009e878c68b.svg',
+    alt: '',
+    cls: 'w-9 h-9 object-contain shrink-0',
+  },
+]
+
+export const EKMEK_FABRIKASI_EKMEK_FABRIKASI_ITEMS: { src: string; label: string }[] = [
+  { src: '/icons/3a24aaec-4ced-510a-abb7-e0041632d8be.png', label: 'Ekmek' },
+  { src: '/icons/30a62294-8b59-5547-a59a-bb62dbaa3b9a.png', label: 'Kurabiye' },
+  { src: '/icons/b363a939-f055-59ea-84fc-78d48d08f737.png', label: 'Simit' },
+  { src: '/icons/9ebb1f1b-1094-5509-a76b-6c8091566ab8.png', label: 'Pizza' },
+  { src: '/icons/365928c6-3e33-5705-845a-c9bf0e934187.png', label: 'Donut' },
+  { src: '/icons/6a4f2f53-f36c-5605-80a1-31f052740db9.png', label: 'Tost Ekmeği' },
+]
+
+export const EKMEK_FABRIKASI_ITEMS: {
+  src: string
+  alt: string
+  title: string
+  tone: Tone
+  label: string
+  tone2: Tone
+  label2: string
+  cls: string
+  src2: string
+  label3: string
+  src3: string
+  label4: string
+  src4: string
+  label5: string
+  label6: RichValue
+  tone3: Tone
+  step: string
+  cls2: string
+}[] = [
+  {
+    src: '/icons/8d77a58d-047b-52ed-acac-26eedbc6caf8.png',
+    alt: 'Süt Fabrikası',
+    title: 'Süt Fabrikası',
+    tone: 'primary',
+    label: 'Çalışıyor • 2 Extra Fabrika • 2x Hız',
+    tone2: 'on-surface',
+    label2: 'Detay & Kuyruk',
+    cls: 'px-[12px] py-[6px] rounded-full bg-surface-container-low border border-outline-variant shrink-0 hover:bg-surface-container',
+    src2: '/icons/ad10953a-7537-5997-a220-357fb23a1212.png',
+    label3: 'Krema',
+    src3: '/icons/b3850b53-0598-558c-a2ca-68079f56abc5.png',
+    label4: 'Peynir',
+    src4: '/icons/513882c7-8f70-567e-a675-0433dcbb076e.png',
+    label5: 'Yoğurt',
+    label6: [{ t: 'Mod: ' }, { t: 'Sırayla Üret', bold: true }],
+    tone3: 'secondary',
+    step: 'Kalan: 28 dk',
+    cls2: 'bg-surface border border-outline-variant rounded p-[16px] flex flex-col gap-[12px] min-w-0 shrink min-w-0',
+  },
+  {
+    src: '/icons/fe4754fa-d3f0-5d97-b4d4-07e0ffe3246f.png',
+    alt: 'Şeker Fabrikası',
+    title: 'Şeker Fabrikası',
+    tone: 'primary',
+    label: 'Çalışıyor • 3 Extra Fabrikaya Böl • 3x Hız',
+    tone2: 'on-primary',
+    label2: 'Detay & Kuyruk',
+    cls: 'px-[12px] py-[6px] rounded-full bg-primary shrink-0 hover:bg-primary-container',
+    src2: '/icons/fe4754fa-d3f0-5d97-b4d4-07e0ffe3246f.png',
+    label3: 'Şeker',
+    src3: '/icons/62da0d63-1727-5052-923b-3c1986f74db5.png',
+    label4: 'Şurup',
+    src4: '/icons/084d2b10-bdac-5a18-9014-e9507a5b4a51.png',
+    label5: 'Karamel',
+    label6: [{ t: 'Mod: ' }, { t: 'Karışık Üret (3 Hat)', bold: true }],
+    tone3: 'secondary',
+    step: 'Kalan: 18 dk',
+    cls2: 'bg-surface border-2 border-primary rounded p-[16px] flex flex-col gap-[12px] min-w-0 shrink min-w-0',
+  },
+  {
+    src: '/icons/2f5403a9-0be1-50d9-8f9c-542ec4067d80.png',
+    alt: 'Tekstil Fabrikası',
+    title: 'Tekstil Fabrikası',
+    tone: 'primary',
+    label: 'Çalışıyor • 2 Extra Fabrika • 2x Hız',
+    tone2: 'on-surface',
+    label2: 'Detay & Kuyruk',
+    cls: 'px-[12px] py-[6px] rounded-full bg-surface-container-low border border-outline-variant shrink-0 hover:bg-surface-container',
+    src2: '/icons/2f5403a9-0be1-50d9-8f9c-542ec4067d80.png',
+    label3: 'Pamuklu Kumaş',
+    src3: '/icons/f948fe51-3838-5ff8-b408-ce718bcc1c16.png',
+    label4: 'Yünlü Kumaş',
+    src4: '/icons/7a39eabb-d08c-5867-ae87-293c30fc9b1e.png',
+    label5: 'İpek Kumaş',
+    label6: [{ t: 'Mod: ' }, { t: 'Sırayla Üret', bold: true }],
+    tone3: 'secondary',
+    step: 'Kalan: 35 dk',
+    cls2: 'bg-surface border border-outline-variant rounded p-[16px] flex flex-col gap-[12px] min-w-0 shrink min-w-0',
+  },
+  {
+    src: '/icons/9885fad7-c010-56eb-bcc5-d07e62e8c70e.png',
+    alt: 'Kâğıt Fabrikası',
+    title: 'Kâğıt Fabrikası',
+    tone: 'primary',
+    label: 'Çalışıyor • 1 Hat • 2x Hız',
+    tone2: 'on-surface',
+    label2: 'Detay & Kuyruk',
+    cls: 'px-[12px] py-[6px] rounded-full bg-surface-container-low border border-outline-variant shrink-0 hover:bg-surface-container',
+    src2: '/icons/9885fad7-c010-56eb-bcc5-d07e62e8c70e.png',
+    label3: 'Kâğıt',
+    src3: '/icons/df43dd81-c6bf-5bbb-af62-08b3cfe5452f.png',
+    label4: 'Karton',
+    src4: '/icons/bebbec39-8582-5cd6-9fd4-c6d43d3dff6a.png',
+    label5: 'Renkli Kâğıt',
+    label6: [{ t: 'Mod: ' }, { t: 'Sırayla Üret', bold: true }],
+    tone3: 'secondary',
+    step: 'Kalan: 22 dk',
+    cls2: 'bg-surface border border-outline-variant rounded p-[16px] flex flex-col gap-[12px] min-w-0 shrink min-w-0',
+  },
+  {
+    src: '/icons/57dad2a6-bc83-5239-aa95-445ad5c95b5f.png',
+    alt: 'Dondurma Fabrikası',
+    title: 'Dondurma Fabrikası',
+    tone: 'primary',
+    label: 'Çalışıyor • 2 Extra Fabrika • 3x Hız',
+    tone2: 'on-surface',
+    label2: 'Detay & Kuyruk',
+    cls: 'px-[12px] py-[6px] rounded-full bg-surface-container-low border border-outline-variant shrink-0 hover:bg-surface-container',
+    src2: '/icons/57dad2a6-bc83-5239-aa95-445ad5c95b5f.png',
+    label3: 'Vanilyalı Dondurma',
+    src3: '/icons/c92d2e4d-319b-5d04-a8c0-73f5d827091f.png',
+    label4: 'Çikolatalı Dondurma',
+    src4: '/icons/0219131b-1a93-5333-9f73-6e0a91169c13.png',
+    label5: 'Meyveli Dondurma',
+    label6: [{ t: 'Mod: ' }, { t: 'Karışık Üret', bold: true }],
+    tone3: 'secondary',
+    step: 'Kalan: 16 dk',
+    cls2: 'bg-surface border border-outline-variant rounded p-[16px] flex flex-col gap-[12px] min-w-0 shrink min-w-0',
+  },
+  {
+    src: '/icons/fefdd5a0-b47a-5a95-a54d-57315ec45c6e.png',
+    alt: 'Atıştırmalık Fabrikası',
+    title: 'Atıştırmalık Fabrikası',
+    tone: 'primary',
+    label: 'Çalışıyor • 1 Hat • 2x Hız',
+    tone2: 'on-surface',
+    label2: 'Detay & Kuyruk',
+    cls: 'px-[12px] py-[6px] rounded-full bg-surface-container-low border border-outline-variant shrink-0 hover:bg-surface-container',
+    src2: '/icons/fefdd5a0-b47a-5a95-a54d-57315ec45c6e.png',
+    label3: 'Patlamış Mısır',
+    src3: '/icons/da981e7d-a1cb-5691-9d74-5816931574d6.png',
+    label4: 'Cips',
+    src4: '/icons/f3b0179f-dc2b-505e-8563-aebe4a5f766e.png',
+    label5: 'Kraker',
+    label6: [{ t: 'Mod: ' }, { t: 'Sırayla Üret', bold: true }],
+    tone3: 'secondary',
+    step: 'Kalan: 19 dk',
+    cls2: 'bg-surface border border-outline-variant rounded p-[16px] flex flex-col gap-[12px] min-w-0 shrink min-w-0',
+  },
+  {
+    src: '/icons/68a4c031-b1d1-5146-a679-d28f25b06bde.png',
+    alt: 'Oyuncak Fabrikası',
+    title: 'Oyuncak Fabrikası',
+    tone: 'on-surface-variant',
+    label: 'Beklemede • 1 Hat • 1x Hız',
+    tone2: 'on-surface',
+    label2: 'Kuyruk Kur',
+    cls: 'px-[12px] py-[6px] rounded-full bg-surface-container-low border border-outline-variant shrink-0 hover:bg-surface-container',
+    src2: '/icons/68a4c031-b1d1-5146-a679-d28f25b06bde.png',
+    label3: 'Oyuncak Ayı',
+    src3: '/icons/a207e02f-1d85-58c5-bd23-f71978418a5b.png',
+    label4: 'Top',
+    src4: '/icons/68a4c031-b1d1-5146-a679-d28f25b06bde.png',
+    label5: 'Oyuncak Tren',
+    label6: [{ t: 'Mod: ' }, { t: 'Boşta', bold: true }],
+    tone3: 'on-surface-variant',
+    step: 'Hazır',
+    cls2: 'bg-surface border border-outline-variant rounded p-[16px] flex flex-col gap-[12px] min-w-0 shrink min-w-0',
+  },
+  {
+    src: '/icons/e375daa7-3a09-556a-a0c1-2195c3a8b839.png',
+    alt: 'Ayakkabı Fabrikası',
+    title: 'Ayakkabı Fabrikası',
+    tone: 'primary',
+    label: 'Çalışıyor • 2 Extra Fabrika • 2x Hız',
+    tone2: 'on-surface',
+    label2: 'Detay & Kuyruk',
+    cls: 'px-[12px] py-[6px] rounded-full bg-surface-container-low border border-outline-variant shrink-0 hover:bg-surface-container',
+    src2: '/icons/755c052d-0c32-5ef6-a0ca-5fa0e468f5ef.png',
+    label3: 'Spor Ayakkabı',
+    src3: '/icons/e375daa7-3a09-556a-a0c1-2195c3a8b839.png',
+    label4: 'Deri Ayakkabı',
+    src4: '/icons/e375daa7-3a09-556a-a0c1-2195c3a8b839.png',
+    label5: 'Bot',
+    label6: [{ t: 'Mod: ' }, { t: 'Karışık Üret', bold: true }],
+    tone3: 'secondary',
+    step: 'Kalan: 24 dk',
+    cls2: 'bg-surface border border-outline-variant rounded p-[16px] flex flex-col gap-[12px] min-w-0 shrink min-w-0',
+  },
+  {
+    src: '/icons/bb589688-9cca-54ca-89b3-02168b6ef83f.png',
+    alt: 'Mobilya Fabrikası',
+    title: 'Mobilya Fabrikası',
+    tone: 'on-surface-variant',
+    label: 'Beklemede • 1 Hat • 1x Hız',
+    tone2: 'on-surface',
+    label2: 'Kuyruk Kur',
+    cls: 'px-[12px] py-[6px] rounded-full bg-surface-container-low border border-outline-variant shrink-0 hover:bg-surface-container',
+    src2: '/icons/bb589688-9cca-54ca-89b3-02168b6ef83f.png',
+    label3: 'Sandalye',
+    src3: '/icons/221501a4-c0e6-59f5-8f9b-4f0e87051296.png',
+    label4: 'Masa',
+    src4: '/icons/bb589688-9cca-54ca-89b3-02168b6ef83f.png',
+    label5: 'Koltuk',
+    label6: [{ t: 'Mod: ' }, { t: 'Boşta', bold: true }],
+    tone3: 'on-surface-variant',
+    step: 'Hazır',
+    cls2: 'bg-surface border border-outline-variant rounded p-[16px] flex flex-col gap-[12px] min-w-0 shrink min-w-0',
+  },
+]

@@ -1,6 +1,6 @@
 import type { IconColor, IconProps, Tone } from '../core'
 
-export const TREND_KATEGORILER_ITEMS: {
+export const TRENDING_CATEGORY_LER_ITEMS: {
   src: string
   cls: string
   title: string
@@ -13,13 +13,13 @@ export const TREND_KATEGORILER_ITEMS: {
     description: '7 farklı paket • Stokta',
   },
   {
-    src: '/icons/c11f3bd8-4eab-58b2-8757-31c2f1fa618e.svg',
+    src: '/icons/7c237dc3-51a7-5552-926f-a9267ccabe91.svg',
     cls: 'w-7 h-7 object-contain',
-    title: 'Altın Sikke',
+    title: 'Altın',
     description: '50K - 2M arası paketler',
   },
   {
-    src: '/icons/afff0312-cbb4-541d-ae7e-0d0824c97f42.png',
+    src: '/icons/22ceee5f-85a9-58bb-a90b-38425003b18c.png',
     cls: 'w-8 h-8 object-contain',
     title: 'Ambar Malzemeleri',
     description: 'Çekiç, Çivi, Boya setleri',
@@ -32,7 +32,7 @@ export const TREND_KATEGORILER_ITEMS: {
   },
 ]
 
-export const ONE_CIKAN_YESIL_150_T_CASH_ITEMS: {
+export const FEATURED_FEATURED_YESI_150_T_CASH_ITEMS: {
   src: string
   alt: string
   tone: Tone
@@ -43,7 +43,7 @@ export const ONE_CIKAN_YESIL_150_T_CASH_ITEMS: {
   step: string
 }[] = [
   {
-    src: '/icons/dff433f2-92a9-5f14-9b32-1a1fa1b498b6.jpg',
+    src: '/icons/613e610f-eba1-508b-b492-3025ddbea23f.png',
     alt: '150 T-Cash',
     tone: 'primary',
     cls: 'absolute top-[8px] left-[8px] px-[8px] py-[2px] rounded-full bg-surface border border-outline-variant',
@@ -53,7 +53,7 @@ export const ONE_CIKAN_YESIL_150_T_CASH_ITEMS: {
     step: '119,00 TL',
   },
   {
-    src: '/icons/2814c0c5-3f24-50aa-b5f4-2f99a1dc4741.png',
+    src: '/icons/7735102a-ed5a-588e-93b6-5ba6c1cf7671.png',
     alt: '500 T-Cash',
     tone: 'on-tertiary',
     cls: 'absolute top-[8px] left-[8px] px-[8px] py-[2px] rounded-full bg-tertiary',
@@ -63,28 +63,28 @@ export const ONE_CIKAN_YESIL_150_T_CASH_ITEMS: {
     step: '349,00 TL',
   },
   {
-    src: '/icons/8b92b0fe-1478-55f5-b9ed-87607f7a9a7a.png',
-    alt: '250.000 Altın Sikke',
+    src: '/icons/842feab5-f583-5bba-b2f2-4db0a0f889b0.png',
+    alt: '250.000 Altın',
     tone: 'on-secondary',
     cls: 'absolute top-[8px] left-[8px] px-[8px] py-[2px] rounded-full bg-secondary',
     label: 'Popüler',
-    title: '250.000 Altın Sikke',
+    title: '250.000 Altın',
     description: 'Fabrika & Dekorasyon Paketi',
     step: '189,00 TL',
   },
   {
-    src: '/icons/8b92b0fe-1478-55f5-b9ed-87607f7a9a7a.png',
-    alt: '1.000.000 Altın Sikke',
+    src: '/icons/8f5424a9-93db-5c74-9523-0a03a2fd3b60.png',
+    alt: '1.000.000 Altın',
     tone: 'on-tertiary',
     cls: 'absolute top-[8px] left-[8px] px-[8px] py-[2px] rounded-full bg-tertiary',
     label: '%25 Avantaj',
-    title: '1.000.000 Altın Sikke',
+    title: '1.000.000 Altın',
     description: 'Mega Kasaba Hazinesi',
     step: '599,00 TL',
   },
 ]
 
-export const POPULER_OYUN_ICI_ITEMS: {
+export const POPULER_OYUN_I_ITEMS: {
   src: string
   alt: string
   src2: string
@@ -99,11 +99,11 @@ export const POPULER_OYUN_ICI_ITEMS: {
   step: string
 }[] = [
   {
-    src: '/icons/afff0312-cbb4-541d-ae7e-0d0824c97f42.png',
+    src: '/icons/22ceee5f-85a9-58bb-a90b-38425003b18c.png',
     alt: 'Çekiç',
-    src2: '/icons/7bafe164-0cd0-5293-9f75-ec8726b7a3b2.png',
+    src2: '/icons/fb99c99c-b95e-5211-93a1-c35c8ffbd943.png',
     alt2: 'Çivi',
-    src3: '/icons/0c1220db-0061-5b2b-a09d-3eaa47b0dab9.png',
+    src3: '/icons/d859bdec-a62c-53db-aaf8-afa415b176dd.png',
     alt3: 'Kırmızı Boya',
     tone: 'on-surface',
     cls: 'absolute top-[8px] left-[8px] px-[8px] py-[2px] rounded-full bg-surface border border-outline-variant shrink min-w-0',
@@ -113,11 +113,11 @@ export const POPULER_OYUN_ICI_ITEMS: {
     step: '145,00 TL',
   },
   {
-    src: '/icons/e5aab15f-72bd-5429-a1f5-d71ace968c21.png',
+    src: '/icons/37dba9a0-1b85-5b95-84a3-002fcb4d3452.png',
     alt: 'Kürek',
-    src2: '/icons/a656c526-ea14-59aa-b9ce-48ad6a297e6b.png',
+    src2: '/icons/3545ed55-2dc5-5e74-9a8e-dca0b49766ba.png',
     alt2: 'Testere',
-    src3: '/icons/55e7464c-3cfd-526a-80ea-0ec742f13a6a.png',
+    src3: '/icons/3a40412b-b49a-5a98-98f7-97e768ddff9c.png',
     alt3: 'Balta',
     tone: 'on-surface',
     cls: 'absolute top-[8px] left-[8px] px-[8px] py-[2px] rounded-full bg-surface border border-outline-variant shrink min-w-0',
@@ -129,9 +129,9 @@ export const POPULER_OYUN_ICI_ITEMS: {
   {
     src: '/icons/62267a18-ec1b-54b9-9f6d-873ec7498dc3.png',
     alt: 'Kazma',
-    src2: '/icons/556342ad-97fe-5a08-82a6-d77fce41e2af.png',
+    src2: '/icons/b0ca1e85-f2e7-5836-9f1f-afd40775d8db.png',
     alt2: 'Dinamit',
-    src3: '/icons/36aa6c8e-d6e9-5497-99c9-ac0cd8d5d0af.png',
+    src3: '/icons/5b05dfad-a64b-5f86-b202-7172074ac124.png',
     alt3: 'TNT',
     tone: 'on-tertiary',
     cls: 'absolute top-[8px] left-[8px] px-[8px] py-[2px] rounded-full bg-tertiary shrink min-w-0',

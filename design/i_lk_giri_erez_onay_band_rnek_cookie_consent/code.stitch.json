@@ -1,0 +1,26 @@
+{
+  "script": "7e330cfbd2ef",
+  "choices": {
+    "btn-toggle-customize": [
+      "btn-toggle-customize",
+      ""
+    ],
+    "btn-banner-essential": [
+      "btn-banner-essential",
+      ""
+    ],
+    "btn-banner-accept": [
+      "btn-banner-accept",
+      ""
+    ],
+    "btn-reopen-banner": [
+      "btn-reopen-banner",
+      "cookie-consent-banner"
+    ]
+  },
+  "show_when": {
+    "banner-preferences-drawer": "btn-toggle-customize",
+    "cookie-consent-banner": "btn-reopen-banner"
+  },
+  "texts": {}
+}

@@ -1,0 +1,38 @@
+{
+  "script": "60c9bd613fbf",
+  "choices": {
+    "ambar-prev-btn": [
+      "ambar-prev-btn",
+      "ambar-page-buttons"
+    ],
+    "ambar-next-btn": [
+      "ambar-next-btn",
+      "ambar-page-buttons"
+    ],
+    "btn-sync-ambar": [
+      "btn-sync-ambar",
+      "sync-confirm-dialog"
+    ],
+    "btn-refresh-ambar": [
+      "btn-refresh-ambar",
+      "last-refresh-label"
+    ],
+    "btn-dialog-close-x": [
+      "btn-dialog-close-x",
+      "sync-confirm-dialog"
+    ],
+    "btn-dialog-cancel": [
+      "btn-dialog-cancel",
+      "sync-confirm-dialog"
+    ],
+    "btn-dialog-confirm": [
+      "btn-dialog-confirm",
+      "sync-confirm-dialog"
+    ]
+  },
+  "show_when": {
+    "auto-toast": "btn-refresh-ambar",
+    "sync-confirm-dialog": "btn-sync-ambar"
+  },
+  "texts": {}
+}

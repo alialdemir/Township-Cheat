@@ -11,9 +11,9 @@ export function HomePage() {
       <Landing.Header goTo={goTo} />
       <Core.View className="max-w-7xl w-full mx-auto px-[24px] py-[32px] flex flex-col gap-[48px]">
         <Home.Hero />
-        <Home.TrendKategoriler />
-        <Home.OneCikanYesil />
-        <Home.PopulerOyunIci />
+        <Home.TrendingCategoryLer />
+        <Home.FeaturedFeaturedYesi />
+        <Home.PopulerOyunI />
         <Home.HowItWorks />
       </Core.View>
       <Landing.Footer />

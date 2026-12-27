@@ -1,0 +1,14 @@
+{
+  "script": "ce118e4f7eda",
+  "choices": {
+    "sepet-coupon-apply": [
+      "sepet-coupon-apply",
+      ""
+    ]
+  },
+  "show_when": {
+    "coupon-discount-row": "sepet-coupon-apply",
+    "sepet-coupon-msg": "sepet-coupon-apply"
+  },
+  "texts": {}
+}

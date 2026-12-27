@@ -1,0 +1,21 @@
+{
+  "script": "76554ddeeee2",
+  "choices": {
+    "batch-start-btn": [
+      "batch-start-btn",
+      ""
+    ],
+    "fabrika-prev-btn": [
+      "fabrika-prev-btn",
+      ""
+    ],
+    "fabrika-next-btn": [
+      "fabrika-next-btn",
+      ""
+    ]
+  },
+  "show_when": {
+    "auto-toast": "batch-start-btn"
+  },
+  "texts": {}
+}

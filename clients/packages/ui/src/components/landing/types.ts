@@ -1,6 +1,6 @@
 import type { Ref } from 'react'
 
-export type SectionKey = 'how' | 'connect' | 'download' | 'security' | 'faq'
+export type SectionKey = 'how' | 'connect' | 'download' | 'security' | 'township-wiki' | 'faq'
 
 export type RefProps = { sectionRef: Ref<any> }
 export type GoToProps = { goTo: (key: SectionKey) => void }

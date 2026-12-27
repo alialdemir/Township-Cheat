@@ -1,0 +1,19 @@
+{
+  "script": "e6169fe997a0",
+  "choices": {
+    "copy-ref-btn": [
+      "copy-ref-btn",
+      "ref-result-box"
+    ],
+    "claim-ref-btn": [
+      "claim-ref-btn",
+      "ref-result-box"
+    ]
+  },
+  "show_when": {
+    "ref-result-box": "claim-ref-btn"
+  },
+  "texts": {
+    "copy-ref-btn": "Kopyalandı"
+  }
+}

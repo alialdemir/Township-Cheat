@@ -1,0 +1,17 @@
+{
+  "script": "46f5586495aa",
+  "choices": {
+    "sync-btn": [
+      "sync-btn",
+      "village-popover-btn"
+    ],
+    "resync-btn": [
+      "resync-btn",
+      "village-popover-btn"
+    ]
+  },
+  "show_when": {
+    "sync-toast": "resync-btn"
+  },
+  "texts": {}
+}

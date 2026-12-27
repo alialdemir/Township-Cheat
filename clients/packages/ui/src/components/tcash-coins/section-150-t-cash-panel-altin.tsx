@@ -12,7 +12,7 @@ function Section150TCashPanelAltinItem({
       <Core.View className="flex flex-col gap-[12px]">
         <Core.View className="w-full aspect-square bg-surface-container-low rounded-sm overflow-hidden relative">
           <Image
-            src="/icons/8b92b0fe-1478-55f5-b9ed-87607f7a9a7a.png"
+            src={item.src}
             alt={item.alt}
             className="w-full h-full object-cover"
           />
@@ -70,7 +70,7 @@ export function Section150TCashPanelAltin() {
     >
       {SECTION_150_T_CASH_PANEL_ALTIN_ITEMS.map((item) => (
         <Section150TCashPanelAltinItem
-          key={String(item.alt)}
+          key={String(item.src)}
           item={item}
         />
       ))}
