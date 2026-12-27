@@ -25,6 +25,68 @@ ALIASES = {
     'kolay-baglanti': 'connect-game', 'fiyatlar': 'pricing', 'paketler': 'packages',
     'ozellikler': 'features', 'hakkimizda': 'about', 'iletisim': 'contact', 'yorumlar': 'reviews',
 }
+
+# Türkçe HTML kimlikleri ve başlıkları dosya/route adlarına taşınırken İngilizceleştirilir.
+# Görünen metinlere (TEXTS ve HTML içerikleri) kesinlikle uygulanmaz.
+TR_PHRASES = {
+    'ana sayfa': 'home', 'anasayfa': 'home', 'trend kategoriler': 'trending-categories',
+    'trend kategorileri': 'trending-categories', 'öne çıkanlar': 'featured',
+    'öne çıkan': 'featured', 'nasıl çalışır': 'how-it-works',
+    'sıkça sorulan sorular': 'frequently-asked-questions',
+    'sikca sorulan sorular': 'frequently-asked-questions',
+    'bize ulaşın': 'contact-us', 'bizimle iletişime geçin': 'contact-us',
+    'hakkımızda': 'about-us', 'oyuna bağlan': 'connect-game',
+    'oyun bağlantısı': 'game-connection', 'kolay bağlantı': 'easy-connection',
+    'paketler ve fiyatlar': 'plans-and-pricing', 'kullanım şartları': 'terms-of-use',
+    'gizlilik politikası': 'privacy-policy', 'yardım merkezi': 'help-center',
+    'müşteri yorumları': 'customer-reviews', 'kullanıcı yorumları': 'user-reviews',
+    'indirme': 'download', 'indir': 'download', 'özellikler': 'features',
+    'fiyatlar': 'pricing', 'paketler': 'plans', 'güvenlik': 'security',
+    'hakkımızda': 'about-us', 'iletişim': 'contact', 'yorumlar': 'reviews',
+    'sss': 'faq', 'anasayfa': 'home', 'başlangıç': 'getting-started',
+}
+TR_WORDS = {
+    'ana': 'home', 'sayfa': 'page', 'trend': 'trending', 'kategori': 'category',
+    'kategoriler': 'categories', 'kategorisi': 'category', 'kategorileri': 'categories',
+    'öne': 'featured', 'çıkan': 'featured', 'cikan': 'featured', 'hakkimizda': 'about',
+    'hakkımızda': 'about', 'iletisim': 'contact', 'iletişim': 'contact',
+    'nasil': 'how', 'nasıl': 'how', 'calisir': 'works', 'çalışır': 'works',
+    'sss': 'faq', 'sikca': 'frequently', 'sıkça': 'frequently', 'sorulan': 'asked',
+    'sorular': 'questions', 'guvenlik': 'security', 'güvenlik': 'security',
+    'indir': 'download', 'indirme': 'download', 'masaustu': 'desktop', 'masaüstü': 'desktop',
+    'kolay': 'easy', 'baglanti': 'connection', 'bağlantı': 'connection',
+    'fiyatlar': 'pricing', 'fiyat': 'price', 'paketler': 'plans', 'paket': 'plan',
+    'ozellikler': 'features', 'özellikler': 'features', 'yorumlar': 'reviews',
+    'yorum': 'review', 'iletisim': 'contact', 'ilet': 'contact', 'hizmetler': 'services',
+    'urunler': 'products', 'ürünler': 'products', 'urun': 'product', 'ürün': 'product',
+    'kayit': 'sign-up', 'kayıt': 'sign-up', 'giris': 'login', 'giriş': 'login',
+    'hesap': 'account', 'profil': 'profile', 'ayarlar': 'settings', 'destek': 'support',
+    'yardim': 'help', 'yardım': 'help', 'baslangic': 'getting-started',
+    'başlangıç': 'getting-started', 'iletisim': 'contact', 'ulasin': 'contact',
+    'ulaşın': 'contact', 'kullanim': 'usage', 'kullanım': 'usage',
+    'gizlilik': 'privacy', 'politikasi': 'policy', 'politikası': 'policy',
+    'sartlari': 'terms', 'şartları': 'terms', 'merkezi': 'center', 'merkez': 'center',
+    'musteri': 'customer', 'müşteri': 'customer', 'kullanici': 'user', 'kullanıcı': 'user',
+    'etkinlikler': 'events', 'haberler': 'news', 'blog': 'blog', 'sss': 'faq',
+}
+
+def english_slug(value):
+    """Türkçe başlık/ID değerini İngilizce dosya ve URL slug'ına dönüştürür."""
+    normalized = unescape(str(value or '')).strip().lower()
+    normalized = re.sub(r'[-_/]+', ' ', normalized)
+    normalized = re.sub(r'[^\w\s-]', ' ', normalized, flags=re.UNICODE)
+    normalized = ' '.join(normalized.split())
+    if normalized in TR_PHRASES:
+        return TR_PHRASES[normalized]
+    # Önce Türkçe kelimeleri çevir, bilinmeyen/İngilizce kelimeleri koru.
+    words = []
+    for word in normalized.split():
+        translated = TR_WORDS.get(word, word)
+        words.extend(translated.split('-'))
+    result = slug('-'.join(words))
+    return result or 'section'
+
+
 # <html>.stitch.json ve (gerekirse) yerel AI tarafından doldurulur
 NAMES, CHOICES, SHOW_WHEN, TEXTS, SPLIT = {}, {}, {}, {}, set()
 
@@ -486,9 +548,9 @@ class File:
         heading = next((x for x in node.walk() if re.match(r'h[1-6]$', x.tag)), None)
         title = ''.join(x.text for x in heading.walk()) if heading else ''
         self.parts = getattr(self, 'parts', 0) + 1
-        key = node.attrs.get('id') or '-'.join(slug(title).split('-')[:3]) if title \
+        key = node.attrs.get('id') or '-'.join(english_slug(title).split('-')[:3]) if title \
             else node.attrs.get('id') or f'part-{self.parts}'
-        stem = f'{self.stem}-{slug(key)}'
+        stem = f'{self.stem}-{english_slug(key)}'
         name = self.name + pascal(key)
         f = File(self.gen, stem, name)
         f.root = node
@@ -601,12 +663,12 @@ def feature_name(html_path, override=None):
             raw = title.rsplit('/', 1)[1]
         else:  # "/" yoksa son ayraçtan (— – | :) sonrası, o da yoksa başlığın tamamı
             raw = re.split(r'\s+[—–|:-]\s+|\s*[—–|]\s*', title)[-1]
-            raw = '-'.join(slug(raw).split('-')[:6]) if raw else ''
+            raw = '-'.join(english_slug(raw).split('-')[:6]) if raw else ''
         if not raw:
             sys.exit('<title> boş veya yok; --feature <ad> verin.')
     if not re.search(r'[^\W_]', raw):
         sys.exit(f'Geçersiz klasör adı: "{raw}"')
-    name = slug(raw)
+    name = english_slug(raw)
     if name in ('core', 'common') or name[0].isdigit():
         name = 'page-' + name
     return name
@@ -754,8 +816,8 @@ class Generator:
             heading = next((x for x in sec.walk() if re.match(r'h[1-6]$', x.tag)), None)
             title = ''.join(x.text for x in heading.walk()).strip() if heading else ''
             key = sec.attrs.get('id') or ('hero' if i == 0 else
-                  '-'.join(slug(title).split('-')[:3]) if title else f'section-{i + 1}')
-            stem = NAMES.get(key) or ALIASES.get(key) or slug(key)
+                  '-'.join(english_slug(title).split('-')[:3]) if title else f'section-{i + 1}')
+            stem = english_slug(NAMES.get(key) or ALIASES.get(key) or key)
             if stem[0].isdigit():  # TS adı rakamla başlayamaz
                 stem = 'section-' + stem
             while stem in used or stem in ('header', 'footer', 'content', 'rich'):
@@ -827,15 +889,54 @@ class Generator:
             imports.append("import type { RichValue } from './rich'")
         self.write(self.ui / 'content.generated.ts', '\n'.join(imports) + '\n\n' + body)
 
+        # index.ts dosyasını append etmek yerine bu HTML'in güncel çıktısından üret.
+        # Eski sürüm yalnızca yeni export'ları ekliyordu; HTML'den kaldırılan bir
+        # section'ın .tsx dosyası ve export'u kaldığı için artık var olmayan
+        # content.generated sabitlerini import etmeye devam edebiliyordu.
         index = self.ui / 'index.ts'
-        old = index.read_text(encoding='utf-8') if index.exists() else ''
+        old_lines = index.read_text(encoding='utf-8').splitlines() if index.exists() else []
         stems = [x[1] for x in sections]
         if self.feature == 'landing':
             stems = ['header', *stems, 'footer']
-        add = [f"export * from './{s}'" for s in stems]
-        new = [line for line in add if line not in old]
-        self.write(index, old + ('\n' if old and not old.endswith('\n') else '')
-                   + ''.join(line + '\n' for line in new))
+
+        export_re = re.compile(r"^\s*export\s+\*\s+from\s+['\"]\./([^'\"]+)['\"]\s*;?\s*$")
+        old_generated = {m.group(1) for line in old_lines if (m := export_re.match(line))}
+        current_generated = set(stems)
+
+        # Yalnızca index.ts tarafından daha önce yönetilen ve artık üretilmeyen
+        # bileşenleri temizle. Her eski section'ın bölünmüş alt bileşenleri de
+        # <section>-*.tsx biçiminde tutulur.
+        for stale in sorted(old_generated - current_generated):
+            candidates = [self.ui / f'{stale}.tsx', *self.ui.glob(f'{stale}-*.tsx')]
+            for candidate in candidates:
+                if candidate.is_file():
+                    candidate.unlink()
+
+        # Kullanıcının elle eklediği, export * formatında olmayan satırları koru.
+        manual_lines = [line for line in old_lines if not export_re.match(line)]
+        generated_lines = [f"export * from './{stem}'" for stem in stems]
+        index_text = '\n'.join([*manual_lines, *generated_lines]).rstrip() + '\n'
+        self.write(index, index_text)
+
+        # Oluşturulan her bileşenin import ettiği veri sabitinin aynı çalıştırmada
+        # content.generated.ts içinde gerçekten export edildiğini doğrula.
+        exported = set(re.findall(r"^export\s+const\s+([A-Za-z_$][\w$]*)\s*:", body, re.M))
+        missing_imports = set()
+        for component in self.ui.glob('*.tsx'):
+            if component.name in ('rich.tsx',):
+                continue
+            source = component.read_text(encoding='utf-8')
+            for match in re.finditer(
+                    r"import\s*\{([^}]+)\}\s*from\s*['\"]\./content\.generated['\"]",
+                    source):
+                names = {part.strip().split(' as ')[0].strip()
+                         for part in match.group(1).split(',') if part.strip()}
+                missing_imports.update(names - exported)
+        if missing_imports:
+            raise RuntimeError(
+                'content.generated.ts içinde export edilmeyen veri sabitleri import ediliyor: '
+                + ', '.join(sorted(missing_imports))
+                + '. Eski/uyumsuz bileşen dosyalarını kontrol edin.')
 
         tags = []
         for key, stem, name in sections:
@@ -1049,12 +1150,13 @@ def assign_names(pages, root, override):
         key = html.relative_to(root).as_posix()
         if override:
             name = feature_name(html, override)
-        elif key in saved:
-            name = saved[key]
         else:
+            # <title> her çalıştırmada tek kaynak: eski stitch-map.json adları
+            # HTML title değiştiğinde Türkçe/eski route adını geri getirmesin.
             base = name = feature_name(html)
             n = 2
-            while name in saved.values():  # aynı title: -2, -3 ...
+            used = {v for k, v in saved.items() if k != key}
+            while name in used:
                 name, n = f'{base}-{n}', n + 1
         saved[key] = names[html] = name
     map_path.write_text(json.dumps(saved, ensure_ascii=False, indent=2), encoding='utf-8')
