@@ -1,14 +1,21 @@
 export * from 'tamagui'
-export * from '@tamagui/toast'
-export * from './MyComponent'
 export { config, type Conf } from '@my/config'
-export * from './CustomToast'
 export * from './SwitchThemeButton'
-export * from './SwitchRouterButton'
-export * from './GalleryImage'
-export * from './components'
-export * from './landing'
-export * from './utils'
+export * as Core from './components/core'
+export * as Common from './components/common'
+export * as Landing from './components/landing'
+export * from './i18n'
+export type {
+  BoxProps,
+  ButtonProps,
+  ButtonSize,
+  ButtonVariant,
+  IconColor,
+  IconProps,
+  Tone,
+  TypographyVariant,
+} from './components/core'
+export type { GoToProps, RefProps, SectionKey, SelectProps } from './components/landing/types'
 
 // type augmentation for tamagui custom config
 import type { Conf } from '@my/config'

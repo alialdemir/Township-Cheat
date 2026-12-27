@@ -28,7 +28,9 @@
     "expo-font": "~14.0.10",
     "expo-linear-gradient": "~15.0.8",
     "expo-linking": "~8.0.11",
+    "expo-localization": "~17.0.8",
     "expo-router": "~6.0.21",
+    "expo-secure-store": "~15.0.8",
     "expo-splash-screen": "~31.0.13",
     "expo-status-bar": "~3.0.9",
     "expo-updates": "~29.0.16",
@@ -44,7 +46,7 @@
   "devDependencies": {
     "@babel/core": "^7.24.6",
     "@expo/metro-config": "~54.0.12",
-    "@tamagui/babel-plugin": "2.0.0-rc.16",
+    "@tamagui/babel-plugin": "2.7.7",
     "metro-minify-terser": "^0.81.0",
     "typescript": "~5.9.2"
   }

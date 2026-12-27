@@ -1,0 +1,12 @@
+/* Tailwind v4 - theme + utilities only (skip preflight to avoid conflicting with Tamagui reset) */
+@import 'tailwindcss/theme.css';
+@import 'tailwindcss/utilities.css';
+
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/600.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/jetbrains-mono/600.css';
+@import 'material-symbols/outlined.css';
+/* Scan shared workspace packages for Tailwind class usage */
+@source "../../../packages/ui/src";
+@source "../../../packages/app";

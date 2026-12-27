@@ -1,18 +1,27 @@
 'use client'
 
+// v3: native-only setup helpers removed for the web-only Next provider.
+// (these packages/entrypoints are not present in this repo's installed v3 set)
 import '@tamagui/core/reset.css'
 import '@tamagui/font-inter/css/400.css'
 import '@tamagui/font-inter/css/700.css'
-import '@tamagui/polyfill-dev'
 
 import type { ReactNode } from 'react'
 import { useServerInsertedHTML } from 'next/navigation'
 import { NextThemeProvider, useRootTheme } from '@tamagui/next-theme'
 import { config } from '@my/ui'
+import type { Provider as LeProvider } from '@my/core'
 import { Provider } from 'app/provider'
+import type { Provider as LeProvider } from '@my/core'
 import { StyleSheet } from 'react-native'
 
-export const NextTamaguiProvider = ({ children }: { children: ReactNode }) => {
+export const NextTamaguiProvider = ({
+  providerContainer,
+  children,
+}: {
+  providerContainer: LeProvider
+  children: ReactNode
+}) => {
   const [theme, setTheme] = useRootTheme()
 
   useServerInsertedHTML(() => {
@@ -63,7 +72,7 @@ export const NextTamaguiProvider = ({ children }: { children: ReactNode }) => {
       }}
     >
       <Provider
-        disableRootThemeClass
+        providerContainer={providerContainer}
         defaultTheme={theme || 'light'}
       >
         {children}

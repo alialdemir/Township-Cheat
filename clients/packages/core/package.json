@@ -1,0 +1,15 @@
+{
+  "name": "@my/core",
+  "version": "0.0.1",
+  "private": true,
+  "types": "./src",
+  "main": "src/index.tsx",
+  "module:jsx": "src",
+  "sideEffects": [
+    "*.css"
+  ],
+  "dependencies": {
+    "@tamagui/toast": "3.3.3",
+    "tamagui": "3.3.3"
+  }
+}

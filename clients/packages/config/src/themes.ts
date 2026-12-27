@@ -1,168 +1,160 @@
-import { createV5Theme } from '@tamagui/config/v5'
-import { v5ComponentThemes } from '@tamagui/themes/v5'
-import {
-  blue,
-  blueDark,
-  gray,
-  grayDark,
-  green,
-  greenDark,
-  orange,
-  orangeDark,
-  purple,
-  purpleDark,
-  red,
-  redDark,
-  yellow,
-  yellowDark,
-} from '@tamagui/colors'
+import { defaultConfig } from '@tamagui/config/v6'
 
-/**
- * Township Market Brand Colors
- * Harvest Amber / Warm Paper / Orchard Green
- */
-export const BRAND = {
-  primary: '#F5A623',
-  primaryDeep: '#835500',
-  primaryLight: '#FFD27A',
+const status = {
+  success: '#006A38',
+  'on-success': '#FFFFFF',
+  warning: '#904D00',
+  'on-warning': '#FFFFFF',
+  info: '#0369A1',
+  'on-info': '#FFFFFF',
+}
 
-  secondary: '#F7F4EA',
-  secondaryDark: '#EAE5D8',
-
-  yellow: '#F5A623',
-  orange: '#D98B17',
-  green: '#39834D',
-  red: '#A33B2C',
-
-  background: '#FFFDF7',
+const lightRoles = {
+  ...status,
+  primary: '#006A38',
+  'on-primary': '#FFFFFF',
+  'primary-container': '#008648',
+  'on-primary-container': '#F6FFF4',
+  secondary: '#904D00',
+  'on-secondary': '#FFFFFF',
+  'secondary-container': '#FE932C',
+  'on-secondary-container': '#663500',
+  tertiary: '#BA0035',
+  'on-tertiary': '#FFFFFF',
+  'tertiary-container': '#E21E49',
+  'on-tertiary-container': '#FFFBFF',
+  error: '#BA1A1A',
+  'on-error': '#FFFFFF',
+  'error-container': '#FFDAD6',
+  'on-error-container': '#93000A',
+  background: '#FFFFFF',
+  'on-background': '#171D18',
   surface: '#FFFFFF',
-  surfaceBand: '#F7F4EA',
-  surfaceHero: '#F2DB9F',
-
-  text: '#292719',
-  textMuted: '#635F53',
-  border: '#EAE5D8',
+  'surface-dim': '#D6DCD3',
+  'surface-bright': '#FFFFFF',
+  'surface-container-lowest': '#FFFFFF',
+  'surface-container-low': '#EFF5ED',
+  'surface-container': '#EAF0E7',
+  'surface-container-high': '#E4EAE1',
+  'surface-container-highest': '#DEE4DC',
+  'on-surface': '#171D18',
+  'surface-variant': '#D9E6D8',
+  'on-surface-variant': '#3E4A40',
+  outline: '#6E7A6F',
+  'outline-variant': '#BDCABD',
+  'inverse-surface': '#2C322C',
+  'inverse-on-surface': '#EDF2EA',
+  'inverse-primary': '#70DC93',
+  color: '#171D18',
+  borderColor: '#BDCABD',
 }
 
-/**
- * Light Palette
- */
-const lightPalette = [
-  '#FFFDF7',
-  '#F7F4EA',
-  '#F2DB9F',
-  '#EAE5D8',
-  '#D8CFB9',
-  '#B9AE94',
-  '#95896D',
-  '#835500',
-  '#694500',
-  '#493A20',
-  '#292719',
-  '#1D1B12',
-]
-
-/**
- * Dark Palette
- */
-const darkPalette = [
-  '#17160F',
-  '#201F17',
-  '#29271D',
-  '#383526',
-  '#504B39',
-  '#70694F',
-  '#978C6C',
-  '#C0B18B',
-  '#DCCDA9',
-  '#EEE4CB',
-  '#FFF8E8',
-  '#FFFFFF',
-]
-
-/**
- * Accent - Light
- */
-const accentLight = {
-  accent1: '#FFF8E8',
-  accent2: '#FFF1D5',
-  accent3: '#FFE7B5',
-  accent4: '#FFDA91',
-  accent5: '#FFCA69',
-  accent6: '#F9B83E',
-  accent7: '#F5A623',
-  accent8: '#F5A623',
-  accent9: '#D98B17',
-  accent10: '#835500',
-  accent11: '#694500',
-  accent12: '#292719',
+const darkRoles: typeof lightRoles = {
+  ...status,
+  primary: '#70DC93',
+  'on-primary': '#00391B',
+  'primary-container': '#35A462',
+  'on-primary-container': '#000B03',
+  secondary: '#FFB77D',
+  'on-secondary': '#4D2600',
+  'secondary-container': '#D97707',
+  'on-secondary-container': '#3C1C00',
+  tertiary: '#FFB3B6',
+  'on-tertiary': '#68001A',
+  'tertiary-container': '#FF5168',
+  'on-tertiary-container': '#1A0003',
+  error: '#FFB4AB',
+  'on-error': '#690005',
+  'error-container': '#93000A',
+  'on-error-container': '#FFDAD6',
+  background: '#0F1510',
+  'on-background': '#DEE4DC',
+  surface: '#0F1510',
+  'surface-dim': '#0F1510',
+  'surface-bright': '#353B35',
+  'surface-container-lowest': '#0A100B',
+  'surface-container-low': '#171D18',
+  'surface-container': '#1B211C',
+  'surface-container-high': '#252B26',
+  'surface-container-highest': '#303631',
+  'on-surface': '#DEE4DC',
+  'surface-variant': '#3E4A40',
+  'on-surface-variant': '#BDCABD',
+  outline: '#889488',
+  'outline-variant': '#3E4A40',
+  'inverse-surface': '#DEE4DC',
+  'inverse-on-surface': '#2C322C',
+  'inverse-primary': '#006D39',
+  color: '#DEE4DC',
+  borderColor: '#3E4A40',
 }
 
-/**
- * Accent - Dark
- */
-const accentDark = {
-  accent1: '#241B0D',
-  accent2: '#33250F',
-  accent3: '#493310',
-  accent4: '#624515',
-  accent5: '#805B1D',
-  accent6: '#A87521',
-  accent7: '#D18E26',
-  accent8: '#F5A623',
-  accent9: '#FFD27A',
-  accent10: '#FFE1A6',
-  accent11: '#FFEBC8',
-  accent12: '#FFF8E8',
+export const BRAND = {
+  primary: lightRoles.primary,
+  primaryDeep: '#006D39',
+  primaryLight: lightRoles['inverse-primary'],
+  secondary: lightRoles['surface-container-low'],
+  secondaryDark: lightRoles['surface-container'],
+  yellow: '#F5A623',
+  orange: lightRoles['secondary-container'],
+  green: lightRoles.success,
+  red: lightRoles.tertiary,
+  background: lightRoles.background,
+  surface: lightRoles.surface,
+  surfaceBand: lightRoles['surface-container-low'],
+  surfaceHero: lightRoles['surface-container'],
+  text: lightRoles['on-surface'],
+  textMuted: lightRoles['on-surface-variant'],
+  border: lightRoles['outline-variant'],
 }
 
-/**
- * Build Themes
- */
-const builtThemes = createV5Theme({
-  darkPalette,
-  lightPalette,
+const scale = (colors: string[]) =>
+  Object.fromEntries(colors.map((color, i) => [`accent${i + 1}`, color]))
 
-  componentThemes: v5ComponentThemes,
+const accentLight = scale([
+  '#F6FFF4',
+  '#EAF7EC',
+  '#D5EFDA',
+  '#B8E5C2',
+  '#93D8A6',
+  '#70DC93',
+  '#008648',
+  '#006A38',
+  '#005C30',
+  '#004F29',
+  '#00391B',
+  '#171D18',
+])
+const accentDark = scale([
+  '#0A100B',
+  '#0F1F14',
+  '#00391B',
+  '#00522A',
+  '#006D39',
+  '#008648',
+  '#35A462',
+  '#70DC93',
+  '#8BE6A7',
+  '#A8EFBC',
+  '#CCF7D7',
+  '#F6FFF4',
+])
 
-  accent: {
-    light: accentLight,
-    dark: accentDark,
-  },
+const base = defaultConfig.themes as any
 
-  childrenThemes: {
-    gray: {
-      light: gray,
-      dark: grayDark,
-    },
-    blue: {
-      light: blue,
-      dark: blueDark,
-    },
-    red: {
-      light: red,
-      dark: redDark,
-    },
-    yellow: {
-      light: yellow,
-      dark: yellowDark,
-    },
-    green: {
-      light: green,
-      dark: greenDark,
-    },
-    orange: {
-      light: orange,
-      dark: orangeDark,
-    },
-    purple: {
-      light: purple,
-      dark: purpleDark,
-    },
-  },
-})
+export const themes = Object.fromEntries(
+  Object.entries(base).map(([name, theme]: [string, any]) => {
+    const isDark = name.startsWith('dark')
+    const isMain = ['light', 'dark', 'light_accent', 'dark_accent'].includes(name)
+    return [
+      name,
+      {
+        ...theme,
+        ...(isDark ? darkRoles : lightRoles),
+        ...(isMain ? (isDark ? accentDark : accentLight) : {}),
+      },
+    ]
+  })
+) as any
 
-export type Themes = typeof builtThemes
-
-export const themes: Themes = builtThemes as any
-
+export type Themes = typeof themes

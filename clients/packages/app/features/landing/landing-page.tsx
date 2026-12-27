@@ -1,57 +1,36 @@
-//  'use client'
+'use client'
 
-import { isBackendEnabled, loginWithGameFile } from '../../lib/backend-api'
-import { readFileAsText, saveSession } from '../../lib/catalog'
-import { YStack, ScrollView } from 'tamagui'
-import {
-  LandingHeader,
-  PageContainer,
-  SectionTitle,
-  LandingHero,
-  HowItWorks,
-  FAQSection,
-  ConnectionWizard,
-  TrustSection,
-} from '@my/ui'
-import { SiteFooter } from '../site-footer'
+import { useEffect, useState } from 'react'
+import { Common, Core, Landing } from '@my/ui'
+import { useLandingSections } from './use-landing-sections'
 
 export const LandingPage = () => {
+  const { refs, goTo } = useLandingSections()
+  const [file, setFile] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!file) return
+    const timer = setTimeout(() => setFile(null), 3000)
+    return () => clearTimeout(timer)
+  }, [file])
+
   return (
-    <YStack flex={1} backgroundColor={'$background'}>
-      <LandingHeader />
-
-      <ScrollView flex={1}>
-        <LandingHero
-          isBackendEnabled={isBackendEnabled}
-          loginWithGameFile={loginWithGameFile}
-          readFileAsText={readFileAsText}
-          saveSession={saveSession}
-        />
-
-        <HowItWorks />
-
-        <ConnectionWizard
-          isBackendEnabled={isBackendEnabled}
-          loginWithGameFile={loginWithGameFile}
-          readFileAsText={readFileAsText}
-          saveSession={saveSession}
-        />
-
-        <TrustSection />
-
-        <PageContainer>
-          <YStack id="sss" paddingVertical="$7" gap="$4">
-            <SectionTitle
-              eyebrow="YARDIM"
-              title="Sıkça sorulan sorular"
-              description="Aklınıza takılan soruların cevaplarını burada bulabilirsiniz."
-            />
-            <FAQSection />
-          </YStack>
-        </PageContainer>
-
-        <SiteFooter />
-      </ScrollView>
-    </YStack>
+    <Core.YStack className="w-full bg-surface">
+      <Landing.Header goTo={goTo} />
+      <Landing.Hero goTo={goTo} />
+      <Landing.HowItWorks sectionRef={refs.how} />
+      <Landing.ConnectGame
+        sectionRef={refs.connect}
+        onDownload={() => goTo('download')}
+      />
+      <Landing.DownloadSection
+        sectionRef={refs.download}
+        onSelect={setFile}
+      />
+      <Landing.Security sectionRef={refs.security} />
+      <Landing.Faq sectionRef={refs.faq} />
+      <Landing.Footer />
+      {file && <Common.Toast file={file} />}
+    </Core.YStack>
   )
 }
