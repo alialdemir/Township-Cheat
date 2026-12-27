@@ -12,7 +12,7 @@ yerel Ollama modeline küçük bir soru sorulur ve cevap <html>.stitch.json'a ka
 Klasör ve rota adı <title> içindeki son '/' sonrasından alınır.
 Header/Footer asla üretilmez. Yalnızca Python 3.8+ standart kütüphanesi gerekir.
 """
-import argparse, base64, hashlib, json, os, re, shutil, sys, unicodedata, urllib.request, uuid
+import argparse, base64, hashlib, json, os, re, shutil, sys, unicodedata, urllib.request, uuid, zipfile
 from html import unescape
 from urllib.parse import unquote
 from html.parser import HTMLParser
@@ -38,7 +38,7 @@ VOID = {'img', 'br', 'meta', 'link', 'input', 'hr', 'source'}
 
 class Node:
     def __init__(self, tag, attrs=None, text=''):
-        self.tag, self.attrs, self.text, self.kids = tag, dict(attrs or []), text, []
+        self.tag, self.attrs, self.text, self.kids = tag, {k: v or '' for k, v in (attrs or [])}, text, []
 
     @property
     def cls(self):
@@ -107,6 +107,36 @@ def strip_theme(c):
     return re.sub(r'(?<=-)(light|dark)-', '', c)
 
 
+SPACING = {}  # HTML'deki tailwind.config spacing adları -> px değeri
+SPACE_CLASS = re.compile(
+    r'^((?:[a-z0-9-]+:)*)(-?)((?:p|m)[trblxy]?|gap(?:-[xy])?|space-[xy]|top|right|bottom|left|'
+    r'inset(?:-[xy])?)-([a-z0-9.-]+)$')
+
+
+def read_spacing(source):
+    block = re.search(r'\bspacing\s*:\s*\{(.*?)\}', source, re.S)
+    pairs = re.findall(r"""['"]?([\w-]+)['"]?\s*:\s*['"]([\d.]+(?:px|rem))['"]""",
+                       block.group(1) if block else '')
+    return dict(pairs)
+
+
+def exact_spacing(c):
+    """px-5 -> px-[20px], p-gutter-lg -> p-[24px]: proje token'larından bağımsız."""
+    m = SPACE_CLASS.match(c)
+    if not m:
+        return c
+    variant, sign, prop, value = m.groups()
+    if value in SPACING:
+        size = SPACING[value]
+    elif re.fullmatch(r'\d+(\.\d+)?', value):
+        size = f'{float(value) * 4:g}px'  # Tailwind ölçeği: 1 birim = 4px
+    elif value == 'px':
+        size = '1px'
+    else:
+        return c  # auto, full vb.
+    return f'{variant}{sign}{prop}-[{size}]'
+
+
 def split_style(classes, inherited):
     """Sınıfları ayırır: (kutu sınıfları, tipografi {v,tone,extra})."""
     box, typo = [], dict(inherited)
@@ -125,7 +155,11 @@ def split_style(classes, inherited):
             typo['extra'] = typo.get('extra', '') + ' ' + c
         else:
             if not c.startswith('faq-'):
-                box.append(strip_theme(c))
+                box.append(exact_spacing(strip_theme(c)))
+    if 'mx-auto' in box and any(c.startswith('max-w-') for c in box) and 'w-full' not in box:
+        box.append('w-full')
+    if typo.get('v') and typo.get('extra'):
+        typo['extra'] = ' '.join(c for c in typo['extra'].split() if not c.startswith('leading-'))
     if 'flex' in box or 'inline-flex' in box:
         if not any(c in ('flex-col', 'flex-row') for c in box):
             box.append('flex-row')
@@ -683,6 +717,7 @@ class Generator:
         blocks = [k for k in main.els
                   if k.tag not in ('header', 'footer', 'nav', 'script', 'style')
                   and k.attrs.get('role') != 'status' and 'hidden' not in k.attrs]
+        self.main_cls = ' '.join(split_style([c for c in main.cls if c != 'flex-1'], {})[0]) if main.tag == 'main' else ''
         sections, used = [], set()
         for i, sec in enumerate(blocks):
             heading = next((x for x in sec.walk() if re.match(r'h[1-6]$', x.tag)), None)
@@ -735,11 +770,11 @@ class Generator:
         for key, stem, name in sections:
             src = (self.ui / f'{stem}.tsx').read_text(encoding='utf-8')
             prop = ' goTo={goTo}' if f'function {name}({{ goTo }}' in src else ''
-            tags.append(f'      <{self.ns}.{name}{prop} />')
+            tags.append(f'        <{self.ns}.{name}{prop} />')
         self.write(self.app / 'use-section-scroll.ts', HOOK)
         imports = ', '.join(sorted({'Core', 'Landing', self.ns}))  # Header/Footer hep Landing'den
         page = (PAGE.replace('__SECTIONS__', '\n'.join(tags))
-                .replace('__IMPORTS__', imports).replace('__NAME__', self.ns))
+                .replace('__MAIN__', self.main_cls or 'w-full').replace('__IMPORTS__', imports).replace('__NAME__', self.ns))
         self.write(self.app / f'{self.feature}-page.tsx', page)
         self.register()
 
@@ -809,7 +844,9 @@ export function __NAME__Page() {
   return (
     <Core.View className="min-h-screen bg-surface">
       <Landing.Header goTo={goTo} />
+      <Core.View className="__MAIN__">
 __SECTIONS__
+      </Core.View>
       <Landing.Footer />
     </Core.View>
   )
@@ -904,6 +941,8 @@ export default function Page() {
 def convert(html, args, feature):
     for table in (NAMES, CHOICES, SHOW_WHEN, TEXTS, SPLIT):
         table.clear()  # bir sayfanın ayarı diğerine taşınmasın
+    SPACING.clear()
+    SPACING.update(read_spacing(html.read_text(encoding='utf-8')))
     config = behaviours(html, args.model, not args.no_ai)
     NAMES.update(config.get('names', {}))
     CHOICES.update({k: tuple(v) for k, v in config.get('choices', {}).items()})
@@ -948,6 +987,40 @@ def assign_names(pages, root, override):
     return names
 
 
+def find_pages(folder):
+    """.html/.htm (büyük-küçük harf fark etmez), kısayol klasörleri ve .zip'ler."""
+    pages, seen = [], set()
+    for top, dirs, files in os.walk(folder, followlinks=True):
+        real = os.path.realpath(top)
+        if real in seen:  # kısayol döngüsü
+            dirs.clear()
+            continue
+        seen.add(real)
+        dirs[:] = sorted(d for d in dirs if d not in ('node_modules', '.unzipped', '__MACOSX'))
+        for name in sorted(files):
+            path = Path(top) / name
+            if name.startswith('._'):
+                continue
+            if path.suffix.lower() in ('.html', '.htm'):
+                pages.append(path)
+            elif path.suffix.lower() == '.zip':
+                pages += unzip(path)
+    return pages
+
+
+def unzip(path):
+    """Zip'i yanındaki .unzipped/<ad>/ klasörüne bir kez açar; zip silinmez."""
+    target = path.parent / '.unzipped' / path.stem
+    try:
+        if not target.exists():
+            with zipfile.ZipFile(path) as archive:
+                archive.extractall(target)  # zipfile '..' ve mutlak yolları temizler
+    except (zipfile.BadZipFile, OSError, RuntimeError) as error:
+        print(f'UYARI: {path.name} açılamadı: {error}')
+        return []
+    return find_pages(target)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -972,22 +1045,25 @@ def main():
     for source in sources:
         if not source.exists():
             sys.exit(f'{source} bulunamadı.')
-        source = source.resolve()
+        source = source.absolute()  # kısayollar design/ altında kalsın
         # ad listesi hep aynı yerde dursun: en yakın design/ klasörü
         design = next((d for d in [source, *source.parents] if d.name == 'design'), None)
         roots.append(design or (source if source.is_dir() else source.parent))
         if source.is_dir():
-            pages += sorted(x for x in source.rglob('*.html') if 'node_modules' not in x.parts)
-        elif source.suffix.lower() == '.html':
+            pages += find_pages(source)
+        elif source.suffix.lower() == '.zip':
+            pages += unzip(source)
+        elif source.suffix.lower() in ('.html', '.htm'):
             pages.append(source)  # design/* içindeki .md, .png vb. atlanır
     pages = list(dict.fromkeys(pages))
     root = Path(os.path.commonpath(roots))
     if args.feature and len(pages) != 1:
         sys.exit('--feature yalnızca tek HTML dosyasıyla kullanılır.')
     if not pages:
-        sys.exit('Verilen yollarda .html dosyası yok.')
+        seen = [str(x) for s in sources for x in ([s] if s.is_file() else list(s.rglob('*'))[:15])]
+        sys.exit('HTML bulunamadı. Taranan yerde bunlar var:\n  ' + '\n  '.join(seen[:25]))
     print(f'Hedef: {(args.repo or args.out).resolve()}')
-    print(f'stitch2tamagui v8 | {len(pages)} sayfa')
+    print(f'stitch2tamagui v11 | {len(pages)} sayfa')
     failed = []
     for html, feature in assign_names(pages, root, args.feature).items():
         print(f'\n=== {html.relative_to(root)} -> {feature} ===')

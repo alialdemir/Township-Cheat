@@ -155,6 +155,32 @@ yarn biome check packages/app/features/<feature> packages/ui/src/components
 yarn tsc --noEmit -p apps/next/tsconfig.json 2>&1 | grep -E '<feature>|ui/src/components' || echo "NO ERRORS IN NEW FILES"
 yarn build
 cd apps/next && yarn next build
+
+## 7. Proje mimari notları (önce oku)
+- `design/ak_ve_kodlama_mant_mimari_not.md` ve `design/packages_config_packages_core_i18n_tipler.md`
+  dosyalarını ve varsa `DESIGN.md`'yi oku. Global ayarlar (tema, font, config) kurulu kabul edilir;
+  yeniden kurma, yalnızca eksik token'ı ekle. Notlardaki kod taslaktır: gerçek dosyalar farklıysa
+  gerçek dosyalar geçerlidir.
+- Çelişkide bu prompt geçerlidir: sınıflarda `light-` / `dark-` öneki yok; ikonlar `Core.Icon`.
+- Sabit metin kullanma: metinler `packages/core/src/i18n/tr.json` içine feature adıyla eklenir ve
+  `useTranslation()` ile okunur. Mevcut anahtarları koru. Metin birebir kalır.
+- Endpoint adları İngilizcedir ve `packages/core/src/services/apiClient.ts` içinden alınır.
+  Backend yazma.
+
+## 8. Boşluk, radius ve breakpoint (zorunlu kontrol)
+Kodlamadan önce `packages/config/src/tamagui.config.ts` ve `apps/next/app/globals.css` içinde şu
+adların tanımlı olduğunu doğrula; eksik olanı ekle:
+
+| Token | Değer |
+|---|---|
+| spacing `gutter-xs` / `sm` / `md` / `lg` / `xl` | 4 / 8 / 16 / 24 / 32 px |
+| spacing `section`, `page-margin` | 48 px, 24 px |
+| radius `sm` / varsayılan / `md` / `lg` | 4 / 8 / 12 / 16 px |
+
+- Değerler kaynak HTML'deki `tailwind.config` ile farklıysa HTML'deki değer esas alınır.
+- Sayısal sınıflar 1 birim = 4 px'tir (`py-3.5` = 14 px). Token tablosunda olmayan adımı kontrol et.
+- HTML'deki breakpoint'ler Tailwind varsayılanıdır: `sm` 640, `md` 768, `lg` 1024 (hepsi min-width).
+  Proje `media` ayarı farklıysa responsive sınıfların sonucunu ayrıca doğrula.
 ```
 - Repoda başka dosyalarda **önceden var olan** TS hataları olabilir; yalnızca
   dokunduğun dosyalardaki hataları düzelt, ilgisiz dosyalara dokunma
@@ -165,8 +191,11 @@ cd apps/next && yarn next build
   `packages/app` dizinlerini tarar; bu yüzden tüm sınıflar literal olmalı.
 - Mümkünse `http://localhost:3000/landing` üzerinde görsel kontrol yap; butonların
   rengi/imleci, ikonlar, görseller ve bölüm kaydırması çalışmalı.
+- Sayfa yerleşimi: `<main>` etiketinin sınıflarını (max-width, yan boşluk, `gap`) bölümleri saran
+  `Core.View` üzerinde koru ve `mx-auto` + `max-w-*` varsa `w-full` ekle. Bu kaba `flex-1`,
+  `grow` veya `h-full` verme; footer içeriğin üstüne biner.
 
-## 7. Teslim raporu
+## 9. Teslim raporu
 Bitişte şunları özetle:
 - Oluşturulan / güncellenen dosyaların listesi ve her birinin satır sayısı
 - HTML bölümlerinin → bileşen dosyalarına eşleme tablosu
@@ -206,113 +235,3 @@ ve `@my/ui` üzerinden `Landing.*` / `Common.*` olarak kullanılır.
 - `clients/packages/config/src/fonts.ts` — tipografi ölçeği
 - `clients/apps/next/app/globals.css` — Tailwind v4 `@source` tarama ayarları
 - `clients/biome.json` — lint/format kuralları
-
----
-
-## İstemci Altyapı Klasör Yapısı (`clients/`)
-
-LangueEdu `clients` yapısından uyarlanan yeniden kullanılabilir altyapı (domain-specific servis/model kopyalanmadı).
-
-```text
-clients/
-  apps/
-    expo/
-      app/_layout.tsx                 # Provider + providerContainer bağlar
-      utils/
-        provider-container.ts         # Expo storeProvider kabı
-        store-service.ts              # expo-secure-store tabanlı StoreProvider
-    next/
-      app/layout.tsx                  # RuntimeEnvScript + NextTamaguiProvider
-      utils/
-        provider-container.ts         # Web storeProvider kabı
-        runtime-env.tsx               # window.__ENV__ runtime config bridge
-        store-service.ts              # localStorage tabanlı StoreProvider
-  packages/
-    app/
-      provider/
-        NextTamaguiProvider.tsx       # Next theme + Tamagui + Provider sarmalayıcı
-        index.tsx                     # Tamagui + i18n + LeCommonProviders
-    common/
-      package.json                    # @my/common
-      tsconfig.json
-      src/
-        index.tsx
-        providers/
-          common.tsx                  # LeCommonProviders (Query + Context + Toast)
-          index.tsx
-          language.ts                 # ILanguageProvider (store-backed)
-          token.ts                    # ITokenProvider (store-backed)
-        utils/
-          http-adapter.ts             # Axios HttpClient + token refresh/interceptors
-          index.ts
-          service-container.ts        # DI container (httpClient/serviceBase)
-    core/
-      package.json                    # @my/core
-      tsconfig.json
-      src/
-        index.tsx
-        constants/
-          config-global.ts            # BASE_URL/API, CLIENT_ID, SESSION_KEY, UI_LANGUAGE_KEY
-          index.ts
-        contexts/
-          index.ts
-          provider-context.ts         # LeProviderContext (platform Provider)
-          service-context.ts          # LeServiceContext (DI container)
-        hooks/
-          index.ts
-          use-is-mobile.ts            # Tamagui media + Platform tabanlı
-          use-toast-bridge.ts         # toastEmitter -> UI toast köprüsü
-          use-toast.ts                # useToastController sarmalayıcı (success/error/warn/info)
-        services/
-          index.ts
-          service-base.ts             # HttpClientProvider + 401 refresh/retry
-        type/
-          index.tsx
-          common/
-            index.ts
-            result.ts                 # Result / ResultOf
-          providers/
-            container-service.ts      # IContainerService
-            http.ts                   # HttpClientProvider
-            index.ts
-            language.ts               # ILanguageProvider
-            provider.ts               # Provider (storeProvider)
-            store.ts                  # StoreProvider
-            token.ts                  # ITokenProvider
-          user/
-            token.ts                  # TokenModel
-        utils/
-          auth-events.ts              # session-expired event
-          compose-providers.tsx       # provider composition helper
-          error-message.ts            # API error message normalizer
-          index.ts
-          navigation.ts               # navigation helpers
-          toastEmitter.ts             # imperative toast event bus
-    query/
-      package.json                    # @my/query
-      tsconfig.json
-      src/
-        index.tsx
-        common/
-          client.tsx                  # getQueryClient + QueryProviders
-          index.ts
-    ui/
-      src/
-        i18n/
-          core.ts                     # initI18n/setUILanguage/useUILanguage
-          index.tsx
-          locale.native.ts            # expo-localization device locale
-          locale.ts                   # web navigator locale
-          locales/
-            en.ts
-            index.ts                  # lazy locale loading
-            tr.ts
-```
-
-### Bağlantı Akışı
-
-- `apps/*/utils/store-service.ts` + `provider-container.ts` platforma özel `StoreProvider` üretir.
-- `app/provider/index.tsx` Tamagui + I18next + `LeCommonProviders` kurar.
-- `LeCommonProviders` (`packages/common`) `TokenProvider`, `LanguageProvider`, `HttpClient`, `ServiceContainer` oluşturur; `QueryProviders` ve core context’leri compose eder.
-- `ServiceBase`/`HttpClient` token ekleme, refresh ve 401 retry davranışını merkezileştirir.
-- `@my/ui` i18n’i export eder; `useToastBridge` imperative `toastEmitter` olaylarını UI toast’una bağlar.
