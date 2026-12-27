@@ -22,6 +22,7 @@ SOURCE_DOMAIN = "https://township.fandom.com"
 TARGET_DOMAIN = "https://townshipmarket.vercel.com"
 
 OUTPUT_DIR = Path("markdown_v2")
+PROFILE_DIR = "chatgpt_profile"
 ERROR_FILE = Path("errors.json")
 
 PROMPT_SELECTOR = '[name="prompt"]'
@@ -90,6 +91,7 @@ REWRITING RULES:
 8. Maintain an informative and engaging gaming guide tone.
 9. Preserve useful details.
 10. Never invent information.
+11. Verdiğim contenti özetle ve 7000 karakteri geçme.
 
 FACTUAL ACCURACY:
 
@@ -122,6 +124,8 @@ Inside the code block use real Markdown syntax:
 
 Never return HTML or JSON.
 Preserve useful links. Do not invent links or images.
+Keep EVERY image from the source as ![alt](URL), with the
+URL copied exactly, next to the text it belongs to.
 Rewrite the complete article.
 """
 
@@ -259,7 +263,7 @@ def clean_html(html):
         .mw-editsection, .navbox,
         .metadata, .noprint,
         .reference, .mw-references-wrap,
-        .toc, .gallery, .thumb,
+        .toc, .magnify,
         .hatnote, .ambox,
         .sistersitebox
     """):
@@ -280,8 +284,19 @@ def clean_html(html):
 
         src = img.get("data-src") or img.get("src")
 
-        if src:
-            img["src"] = urljoin(SOURCE_DOMAIN, src)
+        if not src or src.startswith("data:"):
+            img.decompose()
+            continue
+
+        # Kucuk resim yerine orijinal boyut
+        src = re.sub(r"/scale-to-width(-down)?/\d+", "", src)
+        img["src"] = urljoin(SOURCE_DOMAIN, src)
+
+        # Resmi saran linki kaldir, sadece resim kalsin
+        link = img.find_parent("a")
+
+        if link:
+            link.unwrap()
 
     return content
 
@@ -504,7 +519,7 @@ def process_page(page, item, index, total):
     page.goto(BROWSER_URL, wait_until="domcontentloaded")
 
     prompt_box = page.locator(PROMPT_SELECTOR)
-    prompt_box.wait_for(state="visible")
+    prompt_box.wait_for(state="visible", timeout=300000)
     prompt_box.fill(prompt)
 
     send_button = page.locator(SEND_SELECTOR)
@@ -518,6 +533,16 @@ def process_page(page, item, index, total):
     result = extract_markdown(page)
 
     print("[MARKDOWN]", len(result), "characters")
+
+    # ChatGPT'nin atladigi resimleri sona ekle
+    images = re.findall(r"!\[([^\]]*)\]\((https?://[^\s)]+)", source_markdown)
+    missing = {src: alt for alt, src in images if src not in result}
+
+    if missing:
+        result += "\n\n## Images\n\n" + "\n\n".join(
+            f"![{alt}]({src})" for src, alt in missing.items()
+        )
+        print("[IMAGES] Eksik resim eklendi:", len(missing))
 
     # Save immediately
     save_markdown(filename, result)
@@ -550,24 +575,18 @@ def main():
 
     with sync_playwright() as p:
 
-        browser = p.chromium.launch(
-            headless=False
-        )
+        # Oturum bu klasorde saklanir, her seferinde giris gerekmez
+        def open_browser():
+            return p.chromium.launch_persistent_context(
+                PROFILE_DIR,
+                headless=False
+            )
 
-        context = browser.new_context()
-
-        page = context.new_page()
-
-        page.set_default_timeout(60000)
-
-        page.goto(
-            BROWSER_URL,
-            wait_until="domcontentloaded"
-        )
-
-        print("\n[LOGIN] Log in to ChatGPT if necessary.")
-
-        input("[READY] Press ENTER to start: ")
+        if not Path(PROFILE_DIR).exists():
+            context = open_browser()
+            context.pages[0].goto(BROWSER_URL)
+            input("[LOGIN] ChatGPT'ye giris yap, sonra ENTER: ")
+            context.close()
 
         for index, item in enumerate(items, 1):
 
@@ -575,14 +594,22 @@ def main():
 
             title = item.get("title") or item.get("text") or "Untitled"
 
+            output_file = OUTPUT_DIR / (safe_filename(url or "") + ".md")
+
+            if url and SKIP_EXISTING and output_file.exists():
+                print("[SKIP] Existing file:", output_file)
+                skipped += 1
+                continue
+
+            context = None
+
             try:
 
-                result = process_page(
-                    page,
-                    item,
-                    index,
-                    total
-                )
+                context = open_browser()
+                page = context.pages[0]
+                page.set_default_timeout(60000)
+
+                result = process_page(page, item, index, total)
 
                 if result == "success":
                     success += 1
@@ -596,20 +623,18 @@ def main():
 
                 print("[ERROR]", str(e))
 
-                save_error(
-                    url,
-                    title,
-                    e
-                )
+                save_error(url, title, e)
 
                 try:
-                    page.screenshot(
-                        path=f"error_{index}.png"
-                    )
+                    context.pages[0].screenshot(path=f"error_{index}.png")
                 except Exception:
                     pass
 
-                print("[CONTINUE] Next page")
+            finally:
+
+                if context:
+                    context.close()
+                    print("[BROWSER] Kapatildi")
 
             print("\n[PROGRESS]")
             print("Success:", success)
@@ -624,10 +649,6 @@ def main():
         print("Success:", success)
         print("Skipped:", skipped)
         print("Errors:", errors)
-
-        input("Press ENTER to close browser...")
-
-        browser.close()
 
 
 if __name__ == "__main__":
