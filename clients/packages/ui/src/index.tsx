@@ -22,13 +22,12 @@ export type { GoToProps, RefProps, SectionKey, SelectProps } from './components/
 // type augmentation for tamagui custom config
 import type { Conf } from '@my/config'
 declare module 'tamagui' {
-  interface TamaguiCustomConfig extends Conf {}
+  interface TamaguiCustomConfig extends Conf { }
 }
 export * as Home from './components/home'
 export * as TcashCoins from './components/tcash-coins'
 export * as MiniCart from './components/mini-cart'
 export * as HomeCompactOpen from './components/home-compact-open'
-export * as Download from './components/download'
 export * as HomeCompact from './components/home-compact'
 export * as HomeCompactOpen2 from './components/home-compact-open-2'
 export * as Referral from './components/referral'
