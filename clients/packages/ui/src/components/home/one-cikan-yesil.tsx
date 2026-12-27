@@ -7,7 +7,7 @@ export function OneCikanYesil() {
   return (
     <Core.View className="flex flex-col gap-[16px]">
       <Core.View className="flex flex-wrap items-center justify-between gap-[16px] flex-row">
-        <Core.View className="flex flex-col gap-[4px]">
+        <Core.View className="flex flex-col gap-[4px] shrink min-w-0">
           {/* biome-ignore lint/a11y/useSemanticElements: Tamagui Text */}
           <Core.T
             role="heading"
@@ -24,7 +24,7 @@ export function OneCikanYesil() {
             {'Tüm paketler doğrudan mağaza stokundan 7/24 anında hesabınıza tanımlanır.'}
           </Core.T>
         </Core.View>
-        <Core.Pressable className="hover:underline">
+        <Core.Pressable className="hover:underline shrink min-w-0">
           <Core.T
             v="label-md"
             tone="primary"

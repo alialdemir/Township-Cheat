@@ -7,7 +7,7 @@ import { PopulerOyunIciKirmiziBoya25 } from './populer-oyun-ici-kirmizi-boya-25'
 
 function PopulerOyunIciItem({ item }: { item: (typeof POPULER_OYUN_ICI_ITEMS)[number] }) {
   return (
-    <Core.View className="h-full flex flex-col justify-between bg-surface border border-outline-variant rounded p-[16px] gap-[12px]">
+    <Core.View className="h-full flex flex-col justify-between bg-surface border border-outline-variant rounded p-[16px] gap-[12px] shrink min-w-0">
       <Core.View className="flex flex-col gap-[12px]">
         <Core.View className="w-full aspect-square bg-surface-container-low rounded-sm overflow-hidden relative flex items-center justify-center gap-[8px] p-[16px] flex-row">
           <Image
@@ -55,11 +55,11 @@ function PopulerOyunIciItem({ item }: { item: (typeof POPULER_OYUN_ICI_ITEMS)[nu
         <Core.T
           v="mono"
           tone="on-surface"
-          className="tabular-nums"
+          className="shrink min-w-0 tabular-nums"
         >
           {item.step}
         </Core.T>
-        <Core.Pressable className="flex items-center justify-center gap-[6px] rounded-full bg-primary px-[16px] py-[8px] hover:bg-primary-container transition-colors duration-state-change flex-row">
+        <Core.Pressable className="flex items-center justify-center gap-[6px] rounded-full bg-primary px-[16px] py-[8px] hover:bg-primary-container transition-colors duration-state-change flex-row shrink min-w-0">
           <Core.Icon
             name="add_shopping_cart"
             size={20}
@@ -68,6 +68,7 @@ function PopulerOyunIciItem({ item }: { item: (typeof POPULER_OYUN_ICI_ITEMS)[nu
           <Core.T
             v="label-md"
             tone="on-primary"
+            className="shrink min-w-0"
           >
             {'Sepete Ekle'}
           </Core.T>
@@ -81,7 +82,7 @@ export function PopulerOyunIci() {
   return (
     <Core.View className="flex flex-col gap-[16px]">
       <Core.View className="flex flex-wrap items-center justify-between gap-[16px] flex-row">
-        <Core.View className="flex flex-col gap-[4px]">
+        <Core.View className="flex flex-col gap-[4px] shrink min-w-0">
           {/* biome-ignore lint/a11y/useSemanticElements: Tamagui Text */}
           <Core.T
             role="heading"
@@ -98,7 +99,7 @@ export function PopulerOyunIci() {
             {'Ambar büyütme, arazi açma ve maden kazısı için hazır malzeme setleri.'}
           </Core.T>
         </Core.View>
-        <Core.Pressable className="hover:underline">
+        <Core.Pressable className="hover:underline shrink min-w-0">
           <Core.T
             v="label-md"
             tone="primary"

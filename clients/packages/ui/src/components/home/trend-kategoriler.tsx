@@ -6,7 +6,7 @@ import { TREND_KATEGORILER_ITEMS } from './content.generated'
 
 function TrendKategorilerItem({ item }: { item: (typeof TREND_KATEGORILER_ITEMS)[number] }) {
   return (
-    <Core.Pressable className="h-full flex items-center gap-[12px] p-[16px] rounded border border-outline-variant bg-surface hover:bg-surface-container-low transition-colors duration-state-change flex-row">
+    <Core.Pressable className="h-full flex items-center gap-[12px] p-[16px] rounded border border-outline-variant bg-surface hover:bg-surface-container-low transition-colors duration-state-change flex-row shrink min-w-0">
       <Core.View className="flex items-center justify-center w-12 h-12 rounded bg-surface-container-low shrink-0 flex-row">
         <Image
           src={item.src}
@@ -14,7 +14,7 @@ function TrendKategorilerItem({ item }: { item: (typeof TREND_KATEGORILER_ITEMS)
           className={item.cls}
         />
       </Core.View>
-      <Core.View className="flex flex-col">
+      <Core.View className="flex flex-col shrink min-w-0">
         <Core.T
           v="title-md"
           tone="on-surface"
@@ -42,10 +42,11 @@ export function TrendKategoriler() {
           aria-level={2}
           v="headline-md"
           tone="on-surface"
+          className="shrink min-w-0"
         >
           {'TREND KATEGORİLER'}
         </Core.T>
-        <Core.Pressable className="hover:underline">
+        <Core.Pressable className="hover:underline shrink min-w-0">
           <Core.T
             v="label-md"
             tone="primary"

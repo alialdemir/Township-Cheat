@@ -8,7 +8,7 @@ function OneCikanYesil150TCashItem({
   item,
 }: { item: (typeof ONE_CIKAN_YESIL_150_T_CASH_ITEMS)[number] }) {
   return (
-    <Core.View className="h-full flex flex-col justify-between bg-surface border border-outline-variant rounded p-[16px] gap-[12px]">
+    <Core.View className="h-full flex flex-col justify-between bg-surface border border-outline-variant rounded p-[16px] gap-[12px] shrink min-w-0">
       <Core.View className="flex flex-col gap-[12px]">
         <Core.View className="w-full aspect-square bg-surface-container-low rounded-sm overflow-hidden relative">
           <Image
@@ -46,11 +46,11 @@ function OneCikanYesil150TCashItem({
         <Core.T
           v="mono"
           tone="on-surface"
-          className="tabular-nums"
+          className="shrink min-w-0 tabular-nums"
         >
           {item.step}
         </Core.T>
-        <Core.Pressable className="flex items-center justify-center gap-[6px] rounded-full bg-primary px-[16px] py-[8px] hover:bg-primary-container transition-colors duration-state-change flex-row">
+        <Core.Pressable className="flex items-center justify-center gap-[6px] rounded-full bg-primary px-[16px] py-[8px] hover:bg-primary-container transition-colors duration-state-change flex-row shrink min-w-0">
           <Core.Icon
             name="add_shopping_cart"
             size={20}
@@ -59,6 +59,7 @@ function OneCikanYesil150TCashItem({
           <Core.T
             v="label-md"
             tone="on-primary"
+            className="shrink min-w-0"
           >
             {'Sepete Ekle'}
           </Core.T>

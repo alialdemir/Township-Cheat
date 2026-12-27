@@ -6,7 +6,7 @@ import { HOW_IT_WORKS_ITEMS } from './content.generated'
 
 function HowItWorksItem({ item }: { item: (typeof HOW_IT_WORKS_ITEMS)[number] }) {
   return (
-    <Core.View className="flex items-start gap-[12px] flex-row">
+    <Core.View className="flex items-start gap-[12px] flex-row shrink min-w-0">
       <Core.View className={item.cls}>
         <Core.Icon
           name={item.icon}
@@ -14,7 +14,7 @@ function HowItWorksItem({ item }: { item: (typeof HOW_IT_WORKS_ITEMS)[number] })
           color={item.color}
         />
       </Core.View>
-      <Core.View className="flex flex-col gap-[2px]">
+      <Core.View className="flex flex-col gap-[2px] shrink min-w-0">
         {/* biome-ignore lint/a11y/useSemanticElements: Tamagui Text */}
         <Core.T
           role="heading"
@@ -50,7 +50,7 @@ export function HowItWorks() {
         {'Mağaza Güvenceleri'}
       </Core.T>
       <Core.View className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[24px]">
-        <Core.View className="flex items-start gap-[12px] flex-row">
+        <Core.View className="flex items-start gap-[12px] flex-row shrink min-w-0">
           <Core.View className="flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low border border-outline-variant shrink-0 flex-row">
             <Image
               src="/icons/9d8b2d06-8f02-5a21-831d-e009e878c68b.svg"
@@ -58,7 +58,7 @@ export function HowItWorks() {
               className="w-5 h-5 object-contain"
             />
           </Core.View>
-          <Core.View className="flex flex-col gap-[2px]">
+          <Core.View className="flex flex-col gap-[2px] shrink min-w-0">
             {/* biome-ignore lint/a11y/useSemanticElements: Tamagui Text */}
             <Core.T
               role="heading"

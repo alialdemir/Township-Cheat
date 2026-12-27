@@ -38,7 +38,9 @@ VOID = {'img', 'br', 'meta', 'link', 'input', 'hr', 'source'}
 
 class Node:
     def __init__(self, tag, attrs=None, text=''):
-        self.tag, self.attrs, self.text, self.kids = tag, {k: v or '' for k, v in (attrs or [])}, text, []
+        # değersiz özellik (<img alt>) None gelir; boş metne çevrilir
+        self.tag, self.text, self.kids = tag, text, []
+        self.attrs = {k: v or '' for k, v in (attrs or [])}
 
     @property
     def cls(self):
@@ -140,6 +142,12 @@ def exact_spacing(c):
 def split_style(classes, inherited):
     """Sınıfları ayırır: (kutu sınıfları, tipografi {v,tone,extra})."""
     box, typo = [], dict(inherited)
+    responsive = [m.group(1) for m in (re.match(r'(?:sm|md|lg|xl):text-(.+)$', c) for c in classes)
+                  if m and m.group(1) in VARIANTS]
+    if responsive:  # Core.T tek varyant alır: geniş ekran varyantı kullanılır
+        classes = [c for c in classes if not re.match(
+            r'((sm|md|lg|xl):)?text-(%s)(-mobile)?$' % '|'.join(VARIANTS), c)]
+        classes.append('text-' + responsive[-1])
     for c in classes:
         m = TONES.match(c)
         if c.startswith('text-') and c[5:] in VARIANTS:
@@ -192,6 +200,9 @@ class Emitter:
             if k.tag == '#text':
                 segs.append({'t': k.text})
                 continue
+            if k.tag == 'br':
+                segs.append({'t': '\u2028'})
+                continue
             for s in self.segments(k):
                 if k.tag in ('strong', 'b'):
                     s['bold'] = True
@@ -203,11 +214,19 @@ class Emitter:
     def rich(self, n):
         segs = self.segments(n)
         for s in segs:
-            s['t'] = re.sub(r'\s+', ' ', s['t'])
+            s['t'] = re.sub(r'[ \t\r\n]+', ' ', s['t'])
         if segs:
             segs[0]['t'] = segs[0]['t'].lstrip()
             segs[-1]['t'] = segs[-1]['t'].rstrip()
         segs = [s for s in segs if s['t']]
+        for i, s in enumerate(segs):  # satır sonu çevresindeki boşluklar atılır
+            if s['t'] == '\u2028':
+                if i:
+                    segs[i - 1]['t'] = segs[i - 1]['t'].rstrip()
+                if i + 1 < len(segs):
+                    segs[i + 1]['t'] = segs[i + 1]['t'].lstrip()
+        for s in segs:
+            s['t'] = s['t'].replace('\u2028', '\n')
         if n.attrs.get('id') in TEXTS:
             return TEXTS[n.attrs['id']]
         if all(set(s) == {'t'} for s in segs):
@@ -258,6 +277,15 @@ class Emitter:
             self.ctx.warn('<select> otomatik çevrilmiyor; elle ekleyin.')
             return '<Core.View />'
         box, typo = split_style(n.cls, inh)
+        # HTML'de yan yana öğeler daralabilir (flex-shrink: 1); Tamagui View'da varsayılan 0.
+        # Eklenmezse uzun metinler alt satıra geçmeden komşu sütuna taşar.
+        parent_row = typo.pop('_row', False)
+        fixed = any(re.match(r'((flex-)?shrink(-0)?|flex-1|flex-none|w-.+)$', c) for c in box)
+        if (parent_row and not fixed and n.tag not in ('img', 'input')
+                and 'material-symbols-outlined' not in n.cls
+                and any(x.text.strip() for x in n.walk())):
+            box += ['shrink', 'min-w-0']
+        typo['_row'] = 'grid' in box or any(c.split(':')[-1] == 'flex-row' for c in box)
         if 'material-symbols-outlined' in n.cls:
             name = ''.join(k.text for k in n.kids).strip()
             size = {'title-lg': 22, 'title-md': 20}.get(
@@ -592,6 +620,7 @@ class Generator:
         self.app = out / 'clients/packages/app/features' / feature
         self.public = out / 'clients/apps/next/public/icons'
         self.content, self.written, self.images, self.warnings = [], [], {}, []
+        self.missing = []
 
     def write(self, path, text):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -717,7 +746,9 @@ class Generator:
         blocks = [k for k in main.els
                   if k.tag not in ('header', 'footer', 'nav', 'script', 'style')
                   and k.attrs.get('role') != 'status' and 'hidden' not in k.attrs]
-        self.main_cls = ' '.join(split_style([c for c in main.cls if c != 'flex-1'], {})[0]) if main.tag == 'main' else ''
+        # flex-1 kabı ekran yüksekliğine sabitleyip footer'ı içeriğin üstüne bindirir
+        self.main_cls = ' '.join(c for c in split_style(main.cls, {})[0]
+                                 if c not in ('flex-1', 'grow', 'h-full')) if main.tag == 'main' else ''
         sections, used = [], set()
         for i, sec in enumerate(blocks):
             heading = next((x for x in sec.walk() if re.match(r'h[1-6]$', x.tag)), None)
@@ -740,10 +771,50 @@ class Generator:
                 code = e.node(sec, {}, False)
                 self.write_component(f, fill(code, e.slots))
             except Exception as error:  # bir bölüm bozuksa diğerleri yine üretilsin
-                self.warnings.append(f'"{key}" bölümü çevrilemedi: {error!r}')
+                self.missing.append(f'"{key}" bölümü çevrilemedi: {error!r}')
                 continue
             sections.append((key, stem, name))
         self.support(sections)
+        self.check(blocks)
+        self.check_tones()
+
+    def check_tones(self):
+        """Core'da tanımlı olmayan ton sessizce koyu yazıya döner; bunu bildir."""
+        table = self.out / 'clients/packages/ui/src/components/core/typography.tsx'
+        if not table.is_file():
+            return
+        source = table.read_text(encoding='utf-8')
+        used = set()
+        for x in self.written:
+            if x.suffix in ('.ts', '.tsx'):
+                used.update(re.findall(r'''(?:tone=["']|tone: ')([a-z-]+)''',
+                                       x.read_text(encoding='utf-8')))
+        lost = sorted(t for t in used if f'text-{t}' not in source)
+        if lost:
+            self.warnings.append(f'{table} içindeki TONE_CLASS tablosuna ekleyin: ' + ', '.join(
+                f"'{t}': 'text-{t}'" for t in lost))
+
+    def check(self, blocks):
+        """Kaynaktaki her görünür metin üretilen kodda var mı? (bölüm atlanmasın)"""
+        output = ' '.join(x.read_text(encoding='utf-8') for x in self.written
+                          if x.suffix in ('.ts', '.tsx'))
+        output = ' '.join(output.replace('\\', '').split())
+
+        def texts(node):
+            if node.tag in ('script', 'style', 'select') or 'hidden' in node.attrs \
+                    or node.attrs.get('id') in TEXTS \
+                    or any(c.startswith('material-symbols') for c in node.cls):
+                return
+            if node.tag == '#text':
+                yield ' '.join(node.text.split())
+            for child in node.kids:
+                yield from texts(child)
+
+        lost = [t for block in blocks for t in texts(block)
+                if t and t.replace('\\', '') not in output]
+        if lost:
+            self.missing.append('Kodda bulunamayan metinler:\n    '
+                                + '\n    '.join(dict.fromkeys(lost)))
 
     def support(self, sections):
         self.write(self.ui / 'rich.tsx', RICH)
@@ -964,6 +1035,9 @@ def convert(html, args, feature):
     print(f'{len(set(g.images.values()))} görsel -> {g.public}')
     for w in g.warnings:
         print('UYARI:', w)
+    if g.missing:
+        raise RuntimeError('EKSİK ÇEVİRİ:\n  ' + '\n  '.join(g.missing))
+    print('Kontrol tamam: tüm bölümler ve metinler kodda.')
 
 
 def assign_names(pages, root, override):
@@ -1063,7 +1137,7 @@ def main():
         seen = [str(x) for s in sources for x in ([s] if s.is_file() else list(s.rglob('*'))[:15])]
         sys.exit('HTML bulunamadı. Taranan yerde bunlar var:\n  ' + '\n  '.join(seen[:25]))
     print(f'Hedef: {(args.repo or args.out).resolve()}')
-    print(f'stitch2tamagui v11 | {len(pages)} sayfa')
+    print(f'stitch2tamagui v15 | {len(pages)} sayfa')
     failed = []
     for html, feature in assign_names(pages, root, args.feature).items():
         print(f'\n=== {html.relative_to(root)} -> {feature} ===')
