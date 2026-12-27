@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="watchGold" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE44D"/>
+      <stop offset="50%" stop-color="#F5B200"/>
+      <stop offset="100%" stop-color="#B86E00"/>
+    </linearGradient>
+    <linearGradient id="watchDial" x1="18" y1="20" x2="46" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCEEFF"/>
+    </linearGradient>
+  </defs>
+  <!-- Top ring & crown -->
+  <circle cx="24" cy="12" r="7" stroke="#A65E00" stroke-width="4" fill="none"/>
+  <circle cx="24" cy="12" r="7" stroke="#FFD21F" stroke-width="2" fill="none"/>
+  <rect x="36" y="13" width="6" height="7" rx="2" transform="rotate(28 36 13)" fill="#D98A00" stroke="#8C4E00" stroke-width="1.5"/>
+  <!-- Outer watch body -->
+  <circle cx="32" cy="36" r="23" fill="url(#watchGold)" stroke="#8C4E00" stroke-width="2.5"/>
+  <!-- Dial -->
+  <circle cx="32" cy="36" r="17" fill="url(#watchDial)" stroke="#B87300" stroke-width="2"/>
+  <!-- Clock hands -->
+  <path d="M32 36L41 26" stroke="#2D3739" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M32 36L21 37" stroke="#2D3739" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="32" cy="36" r="3" fill="#E59A00" stroke="#8C4E00" stroke-width="1.2"/>
+</svg>

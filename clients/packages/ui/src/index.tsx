@@ -22,3 +22,4 @@ import type { Conf } from '@my/config'
 declare module 'tamagui' {
   interface TamaguiCustomConfig extends Conf {}
 }
+export * as Home from './components/home'
