@@ -24,3 +24,5 @@ declare module 'tamagui' {
 }
 export * as Home from './components/home'
 export * as TcashCoins from './components/tcash-coins'
+export * as MiniCart from './components/mini-cart'
+export * as HomeCompactOpen from './components/home-compact-open'

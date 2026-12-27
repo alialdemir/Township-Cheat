@@ -1,3 +1,0 @@
-export * from './hero'
-export * from './one-cikan-yesil'
-export * from './populer-oyun-ici'
