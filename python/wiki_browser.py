@@ -36,6 +36,12 @@ REQUEST_TIMEOUT = 60
 
 SKIP_EXISTING = True
 
+# Wiki metni bu boyutta parcalara bolunur (cevap silinirse kucult)
+MAX_CHARS = 4000
+
+# Makalenin toplam hedef uzunlugu (yaklasik)
+TARGET_CHARS = 7500
+
 OUTPUT_DIR.mkdir(exist_ok=True)
 
 
@@ -91,7 +97,7 @@ REWRITING RULES:
 8. Maintain an informative and engaging gaming guide tone.
 9. Preserve useful details.
 10. Never invent information.
-11. Summarize the content I provide in a minimum of 7,000 and a maximum of 8,000 characters.
+11. Summarize the content. Obey the LENGTH RULE at the end.
 
 FACTUAL ACCURACY:
 
@@ -126,7 +132,7 @@ Never return HTML or JSON.
 Preserve useful links. Do not invent links or images.
 Keep EVERY image from the source as ![alt](URL), with the
 URL copied exactly, next to the text it belongs to.
-Rewrite the complete article.
+Cover all main topics of the source.
 """
 
 
@@ -364,6 +370,46 @@ def create_prompt(item, markdown):
 
 
 # =====================================================
+# UZUN METNI PARCALARA BOL
+# =====================================================
+
+def split_markdown(text, limit):
+
+    chunks = []
+    current = ""
+
+    # Once paragraflardan, gerekirse satirlardan bol
+    for block in text.split("\n\n"):
+
+        pieces = [block] if len(block) <= limit else block.split("\n")
+
+        for i, piece in enumerate(pieces):
+
+            sep = "\n\n" if i == 0 else "\n"
+
+            while len(piece) > limit:
+                cut = piece.rfind(" ", 0, limit)
+                cut = cut if cut > 0 else limit
+                if current:
+                    chunks.append(current)
+                    current = ""
+                chunks.append(piece[:cut])
+                piece = piece[cut:].lstrip()
+
+            if current and len(current) + len(sep) + len(piece) > limit:
+                chunks.append(current)
+                current = ""
+
+            current = current + sep + piece if current else piece
+
+    if current:
+        chunks.append(current)
+
+    return chunks
+
+
+
+# =====================================================
 # SAVE MARKDOWN IMMEDIATELY
 # =====================================================
 
@@ -411,6 +457,8 @@ def wait_for_completion(page):
     last_text = ""
     stable = 0
     debug_saved = False
+    longest = 0
+    gone = 0
 
     stop_button = page.locator(
         'button[data-testid="stop-button"], '
@@ -420,6 +468,15 @@ def wait_for_completion(page):
     while time.time() - start < AI_TIMEOUT:
 
         text = read_code_block(page)
+
+        longest = max(longest, len(text))
+        gone = gone + 1 if longest and not text else 0
+
+        if gone >= 10:
+            raise Exception(
+                f"ChatGPT cevabi sildi ({longest} karakterden sonra). "
+                "MAX_CHARS degerini kucult veya daha sonra dene"
+            )
 
         if text and text == last_text and not stop_button.first.is_visible():
             stable += 1
@@ -459,7 +516,7 @@ def extract_markdown(page):
     text = read_code_block(page)
 
     # Ilk "# " basligindan oncesini at ("Copy code" gibi yazilar)
-    title = re.search(r"(?<!#)# (?!#).+", text)
+    title = re.search(r"(?<!#)#{1,3} (?!#).+", text)
 
     if not title:
         Path("debug_page.html").write_text(
@@ -512,25 +569,64 @@ def process_page(page, item, index, total):
 
     print("[EXTRACTED]", len(source_markdown), "characters")
 
-    # Create prompt
-    prompt = create_prompt(item, source_markdown)
+    chunks = split_markdown(source_markdown, MAX_CHARS)
+    limit = TARGET_CHARS // len(chunks)
+    results = []
 
-    # Her makale icin yeni sohbet
-    page.goto(BROWSER_URL, wait_until="domcontentloaded")
+    parts_dir = Path("parcalar")
+    parts_dir.mkdir(exist_ok=True)
 
-    prompt_box = page.locator(PROMPT_SELECTOR)
-    prompt_box.wait_for(state="visible", timeout=300000)
-    prompt_box.fill(prompt)
+    for number, chunk in enumerate(chunks, 1):
 
-    send_button = page.locator(SEND_SELECTOR)
-    send_button.wait_for(state="visible")
-    send_button.click()
+        part_file = parts_dir / f"{filename}_{number}_{len(chunks)}.md"
 
-    print("[SEND] Prompt submitted")
+        # Daha once yazilmis parcayi tekrar isteme
+        if part_file.exists():
+            results.append(part_file.read_text(encoding="utf-8"))
+            continue
 
-    wait_for_completion(page)
+        print(f"[PARCA {number}/{len(chunks)}] {len(chunk)} karakter")
 
-    result = extract_markdown(page)
+        prompt = create_prompt(item, chunk)
+
+        prompt += (
+            f"\n\nLENGTH RULE: Your whole Markdown answer must be about "
+            f"{limit} characters and never more than {limit + 500}."
+        )
+
+        if len(chunks) > 1:
+            prompt += (
+                f"\nThe content above is PART {number} of {len(chunks)} "
+                "of one article. Rewrite only this part. "
+            )
+            if number == 1:
+                prompt += "Start with the # title. Do not write a conclusion."
+            else:
+                prompt += (
+                    "Do not write a # title or an introduction. "
+                    "Begin with a ## heading."
+                )
+
+        # Her parca icin yeni sohbet
+        page.goto(BROWSER_URL, wait_until="domcontentloaded")
+
+        prompt_box = page.locator(PROMPT_SELECTOR)
+        prompt_box.wait_for(state="visible", timeout=300000)
+        prompt_box.fill(prompt)
+
+        send_button = page.locator(SEND_SELECTOR)
+        send_button.wait_for(state="visible")
+        send_button.click()
+
+        print("[SEND] Prompt submitted")
+
+        wait_for_completion(page)
+
+        part = extract_markdown(page)
+        part_file.write_text(part, encoding="utf-8")
+        results.append(part)
+
+    result = "\n\n".join(results)
 
     print("[MARKDOWN]", len(result), "characters")
 
