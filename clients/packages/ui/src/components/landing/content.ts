@@ -1,14 +1,21 @@
 import type { IconColor } from '@my/ui'
 import type { SectionKey } from './types'
 
-export const SECTION_KEYS: SectionKey[] = ['how', 'connect', 'download', 'security', 'faq']
+export const SECTION_KEYS: SectionKey[] = [
+  'how',
+  'connect',
+  'download',
+  'security',
+  'faq',
+  'township-wiki',
+]
 
 export const NAV: [string, SectionKey][] = [
   ['Nasıl Çalışır?', 'how'],
-  ['Kolay Bağlantı', 'connect'],
-  ['Desktop App', 'download'],
-  ['Güvenlik', 'security'],
-  ['Yardım', 'faq'],
+  ['Desktop App', 'connect'],
+  ['Güvenlik', 'download'],
+  ['SSS', 'faq'],
+  ['Township Wiki', 'security'],
 ]
 
 export const STEPS = [

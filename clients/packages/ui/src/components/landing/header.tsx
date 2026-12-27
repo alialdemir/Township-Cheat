@@ -68,7 +68,7 @@ const HeaderDownload = ({ onPress }: { onPress: () => void }) => (
         size="sm"
         onPress={onPress}
       >
-        Desktop App İndir
+        Ücretsiz İndir
       </Core.Button>
     </Core.View>
   </>
