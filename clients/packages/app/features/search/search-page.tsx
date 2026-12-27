@@ -1,14 +1,11 @@
 'use client'
 
-import { Core, Landing, Search } from '@my/ui'
-import { useSectionScroll } from './use-section-scroll'
+import { Header, Core, Landing, Search } from '@my/ui'
 
 export function SearchPage() {
-  const { goTo } = useSectionScroll()
-
   return (
     <Core.View className="min-h-screen bg-surface">
-      <Landing.Header goTo={goTo} />
+      <Header />
       <Core.View className="max-w-7xl w-full mx-auto px-[24px] py-[24px] flex flex-col gap-[24px]">
         <Search.Hero />
         <Search.Section2 />

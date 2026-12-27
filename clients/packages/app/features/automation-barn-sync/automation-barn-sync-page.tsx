@@ -1,6 +1,6 @@
 'use client'
 
-import { AutomationBarnSync, Core, Landing } from '@my/ui'
+import { Header, AutomationBarnSync, Core, Landing } from '@my/ui'
 import { useSectionScroll } from './use-section-scroll'
 
 export function AutomationBarnSyncPage() {
@@ -8,7 +8,7 @@ export function AutomationBarnSyncPage() {
 
   return (
     <Core.View className="min-h-screen bg-surface">
-      <Landing.Header goTo={goTo} />
+      <Header />
       <Core.View className="w-full">
         <AutomationBarnSync.SyncConfirmDialog goTo={goTo} />
       </Core.View>

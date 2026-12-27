@@ -74,7 +74,7 @@ const HeaderDownload = ({ onPress }: { onPress: () => void }) => (
   </>
 )
 
-export const Header = ({ goTo }: GoToProps) => (
+export const LandingHeader = ({ goTo }: GoToProps) => (
   <Core.View
     className="w-full bg-surface border-b border-outline-variant px-page-margin py-[14px]"
     style={{ position: 'sticky', top: 0, zIndex: 30 }}

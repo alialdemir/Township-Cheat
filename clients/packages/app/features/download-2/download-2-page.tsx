@@ -1,6 +1,6 @@
 'use client'
 
-import { Core, Download2, Landing } from '@my/ui'
+import { Header, Core, Download2, Landing } from '@my/ui'
 import { useSectionScroll } from './use-section-scroll'
 
 export function Download2Page() {
@@ -8,7 +8,7 @@ export function Download2Page() {
 
   return (
     <Core.View className="min-h-screen bg-surface">
-      <Landing.Header goTo={goTo} />
+      <Header />
       <Core.View className="w-full">
         <Download2.Hero goTo={goTo} />
         <Download2.HowItWorks />

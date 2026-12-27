@@ -8,20 +8,21 @@ function SeviyeAtlamaTablosuPart9Item({
   item,
 }: { item: (typeof SEVIYE_ATLAMA_TABLOSU_PART_9_ITEMS)[number] }) {
   return (
-    <Core.T
-      v="body-md"
-      tone="on-surface"
-      className="py-[12px] px-[16px] align-top"
-    >
-      {item.description}
-    </Core.T>
+    <td className="py-[12px] px-[16px] align-top">
+      <Core.T
+        v="body-md"
+        tone="on-surface"
+      >
+        {item.description}
+      </Core.T>
+    </td>
   )
 }
 
 export function SeviyeAtlamaTablosuPart9() {
   return (
-    <Core.View className="wiki-row hover:bg-surface-container-low transition-colors">
-      <Core.View className="py-[12px] px-[16px] align-top">
+    <tr className="wiki-row hover:bg-surface-container-low transition-colors">
+      <td className="py-[12px] px-[16px] align-top">
         <Core.View className="flex items-center gap-[6px] flex-row">
           <Image
             src="/icons/7012e0fe-ce70-5fc6-a98f-e9c33d8694f0.svg"
@@ -35,8 +36,8 @@ export function SeviyeAtlamaTablosuPart9() {
             {'Lv. 13'}
           </Core.T>
         </Core.View>
-      </Core.View>
-      <Core.View className="py-[12px] px-[16px] align-top">
+      </td>
+      <td className="py-[12px] px-[16px] align-top">
         <Core.View className="flex flex-col gap-[4px]">
           <Core.View className="flex items-center gap-[4px] flex-row">
             <Image
@@ -52,8 +53,8 @@ export function SeviyeAtlamaTablosuPart9() {
             </Core.T>
           </Core.View>
         </Core.View>
-      </Core.View>
-      <Core.View className="py-[12px] px-[16px] align-top">
+      </td>
+      <td className="py-[12px] px-[16px] align-top">
         <Core.View className="flex items-center gap-[4px] flex-row">
           <Image
             src="/icons/9fc02f16-6d1a-5826-adfc-0883f019b468.svg"
@@ -67,13 +68,13 @@ export function SeviyeAtlamaTablosuPart9() {
             {'+700 Altın'}
           </Core.T>
         </Core.View>
-      </Core.View>
+      </td>
       {SEVIYE_ATLAMA_TABLOSU_PART_9_ITEMS.map((item) => (
         <SeviyeAtlamaTablosuPart9Item
           key={String(item.description)}
           item={item}
         />
       ))}
-    </Core.View>
+    </tr>
   )
 }

@@ -1,17 +1,14 @@
 'use client'
 
-import { Cart, Core, Landing } from '@my/ui'
-import { useSectionScroll } from './use-section-scroll'
+import { Header, Cart, Core, Landing } from '@my/ui'
 
 export function CartPage() {
-  const { goTo } = useSectionScroll()
-
   return (
     <Core.View className="min-h-screen bg-surface">
-      <Landing.Header goTo={goTo} />
+      <Header />
       <Core.View className="max-w-7xl w-full mx-auto px-[24px] py-[24px] flex flex-col gap-[24px]">
         <Cart.Hero />
-        <Cart.SepettekiPlansVe goTo={goTo} />
+        <Cart.SepettekiPlansVe />
       </Core.View>
       <Landing.Footer />
     </Core.View>

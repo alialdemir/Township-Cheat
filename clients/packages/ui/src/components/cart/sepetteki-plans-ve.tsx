@@ -1,12 +1,11 @@
 'use client'
 
-import * as Core from '../core'
 import { useState } from 'react'
-import { SEPETTEKI_PLANS_VE_ITEMS } from './content.generated'
 import { Input } from 'tamagui'
-import { SepettekiPlansVe1200T } from './sepetteki-plans-ve-1-200-t'
-import { SepettekiPlansVeAmbarMegaSet } from './sepetteki-plans-ve-ambar-mega-set'
-import { SepettekiPlansVeTeslimEdilecekTownship } from './sepetteki-plans-ve-teslim-edilecek-township'
+import { CartRow } from './cart-row'
+import { formatTL, useCart } from './cart-store'
+import { SEPETTEKI_PLANS_VE_ITEMS } from './content.generated'
+import * as Core from '../core'
 
 function SepettekiPlansVeItem({ item }: { item: (typeof SEPETTEKI_PLANS_VE_ITEMS)[number] }) {
   return (
@@ -29,11 +28,24 @@ function SepettekiPlansVeItem({ item }: { item: (typeof SEPETTEKI_PLANS_VE_ITEMS
   )
 }
 
-export function SepettekiPlansVe({ goTo }: { goTo: (id: string) => void }) {
-  const [choice, setChoice] = useState<string | null>(null)
-  const select = (value: string, target: string) => {
-    setChoice(value)
-    if (target) requestAnimationFrame(() => goTo(target))
+export function SepettekiPlansVe() {
+  const {
+    cartItems,
+    cartCount,
+    cartSubtotal,
+    couponApplied,
+    discount,
+    cartTotal,
+    setCouponApplied,
+  } = useCart()
+  const [couponInput, setCouponInput] = useState('')
+  const [couponCode, setCouponCode] = useState('TOWNSHIP50')
+
+  const applyCoupon = () => {
+    const code = couponInput.trim().toUpperCase()
+    if (!code) return
+    setCouponCode(code)
+    setCouponApplied(true)
   }
 
   return (
@@ -56,18 +68,31 @@ export function SepettekiPlansVe({ goTo }: { goTo: (id: string) => void }) {
               tone="on-surface-variant"
               className="shrink min-w-0"
             >
-              {'2 Ürün'}
+              {`${cartCount} Ürün`}
             </Core.T>
           </Core.View>
           <Core.View
             className="divide-y divide-outline-variant"
             id="cart-list"
           >
-            <SepettekiPlansVe1200T />
-            <SepettekiPlansVeAmbarMegaSet />
+            {cartItems.length > 0 ? (
+              cartItems.map((item) => (
+                <CartRow
+                  key={item.id}
+                  item={item}
+                />
+              ))
+            ) : (
+              <Core.T
+                v="body-md"
+                tone="on-surface-variant"
+                className="p-[24px] text-center"
+              >
+                {'Sepetiniz boş.'}
+              </Core.T>
+            )}
           </Core.View>
         </Core.View>
-        <SepettekiPlansVeTeslimEdilecekTownship />
       </Core.View>
       <Core.View className="bg-surface-container-low border border-outline-variant rounded p-[24px] flex flex-col gap-[16px] sticky top-[144px] shrink min-w-0">
         {/* biome-ignore lint/a11y/useSemanticElements: Tamagui Text */}
@@ -80,13 +105,29 @@ export function SepettekiPlansVe({ goTo }: { goTo: (id: string) => void }) {
           {'Sipariş Özeti'}
         </Core.T>
         <Core.View className="flex flex-col gap-[10px] border-y border-outline-variant py-[16px]">
-          {SEPETTEKI_PLANS_VE_ITEMS.map((item) => (
+          <Core.View className="flex items-center justify-between flex-row">
+            <Core.T
+              v="body-md"
+              tone="on-surface-variant"
+              className="shrink min-w-0"
+            >
+              {'Ara Toplam'}
+            </Core.T>
+            <Core.T
+              v="mono"
+              tone="on-surface"
+              className="shrink min-w-0 tabular-nums"
+            >
+              {formatTL(cartSubtotal)}
+            </Core.T>
+          </Core.View>
+          {SEPETTEKI_PLANS_VE_ITEMS.slice(1).map((item) => (
             <SepettekiPlansVeItem
-              key={String(item.description)}
+              key={item.description}
               item={item}
             />
           ))}
-          {choice === 'sepet-coupon-apply' && (
+          {couponApplied && (
             <Core.View
               className="flex items-center justify-between flex-row"
               id="coupon-discount-row"
@@ -102,7 +143,7 @@ export function SepettekiPlansVe({ goTo }: { goTo: (id: string) => void }) {
                   v="mono"
                   tone="primary"
                 >
-                  {'TOWNSHIP50'}
+                  {couponCode}
                 </Core.T>
                 <Core.T
                   v="body-md"
@@ -116,7 +157,7 @@ export function SepettekiPlansVe({ goTo }: { goTo: (id: string) => void }) {
                 tone="primary"
                 className="shrink min-w-0 tabular-nums"
               >
-                {'-50,00 TL'}
+                {`-${formatTL(discount)}`}
               </Core.T>
             </Core.View>
           )}
@@ -130,27 +171,31 @@ export function SepettekiPlansVe({ goTo }: { goTo: (id: string) => void }) {
           </Core.T>
           <Core.View className="flex items-center gap-[8px] flex-row">
             <Input
+              value={couponInput}
+              onChangeText={setCouponInput}
               className="flex-1 min-w-0 rounded bg-surface border border-outline-variant px-[12px] py-[8px] placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary"
               placeholder="Örn: TOWNSHIP50"
             />
             <Core.Pressable
               className={
-                choice === 'sepet-coupon-apply'
+                couponApplied
                   ? 'px-[16px] py-[8px] rounded-full bg-inverse-surface text-inverse-on-surface shrink-0 hover:opacity-90 transition-opacity ring-2 ring-primary ring-offset-2'
                   : 'px-[16px] py-[8px] rounded-full bg-inverse-surface text-inverse-on-surface shrink-0 hover:opacity-90 transition-opacity'
               }
-              aria-pressed={choice === 'sepet-coupon-apply'}
-              onPress={() => select('sepet-coupon-apply', '')}
+              aria-pressed={couponApplied}
+              onPress={applyCoupon}
             >
               <Core.T v="label-md">{'Uygula'}</Core.T>
             </Core.Pressable>
           </Core.View>
-          <Core.T
-            v="label-sm"
-            tone="primary"
-          >
-            {'50,00 TL kupon indirimi uygulandı.'}
-          </Core.T>
+          {couponApplied && (
+            <Core.T
+              v="label-sm"
+              tone="primary"
+            >
+              {`${couponCode} ile 50,00 TL kupon indirimi uygulandı.`}
+            </Core.T>
+          )}
         </Core.View>
         <Core.View className="flex items-baseline justify-between flex-row">
           <Core.T
@@ -165,7 +210,7 @@ export function SepettekiPlansVe({ goTo }: { goTo: (id: string) => void }) {
             tone="primary"
             className="shrink min-w-0 tabular-nums"
           >
-            {'658,00 TL'}
+            {formatTL(cartTotal)}
           </Core.T>
         </Core.View>
         <Core.View className="bg-surface border border-outline-variant rounded p-[12px] flex items-center gap-[10px] flex-row">

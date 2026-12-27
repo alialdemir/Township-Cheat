@@ -11,7 +11,7 @@ function SeviyeAtlamaTablosuPart13Item({
   item,
 }: { item: (typeof SEVIYE_ATLAMA_TABLOSU_PART_13_ITEMS)[number] }) {
   return (
-    <Core.View className="py-[12px] px-[16px] align-top">
+    <td className="py-[12px] px-[16px] align-top">
       <Core.View className={item.cls2}>
         <Image
           src={item.src}
@@ -25,7 +25,7 @@ function SeviyeAtlamaTablosuPart13Item({
           {item.step}
         </Core.T>
       </Core.View>
-    </Core.View>
+    </td>
   )
 }
 
@@ -33,19 +33,20 @@ function SeviyeAtlamaTablosuPart13Item2({
   item,
 }: { item: (typeof SEVIYE_ATLAMA_TABLOSU_PART_13_ITEMS_2)[number] }) {
   return (
-    <Core.T
-      v="body-md"
-      tone="on-surface"
-      className="py-[12px] px-[16px] align-top"
-    >
-      {item.description}
-    </Core.T>
+    <td className="py-[12px] px-[16px] align-top">
+      <Core.T
+        v="body-md"
+        tone="on-surface"
+      >
+        {item.description}
+      </Core.T>
+    </td>
   )
 }
 
 export function SeviyeAtlamaTablosuPart13() {
   return (
-    <Core.View className="wiki-row hover:bg-surface-container-low transition-colors">
+    <tr className="wiki-row hover:bg-surface-container-low transition-colors">
       {SEVIYE_ATLAMA_TABLOSU_PART_13_ITEMS.map((item) => (
         <SeviyeAtlamaTablosuPart13Item
           key={String(item.src)}
@@ -58,6 +59,6 @@ export function SeviyeAtlamaTablosuPart13() {
           item={item}
         />
       ))}
-    </Core.View>
+    </tr>
   )
 }

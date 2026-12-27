@@ -24,13 +24,17 @@ import { SeviyeAtlamaTablosuPart19 } from './seviye-atlama-tablosu-part-19'
 
 function SeviyeAtlamaTablosuItem({ item }: { item: (typeof SEVIYE_ATLAMA_TABLOSU_ITEMS)[number] }) {
   return (
-    <Core.T
-      v="label-md"
-      tone="on-surface"
+    <th
+      scope="col"
       className={item.cls}
     >
-      {item.label}
-    </Core.T>
+      <Core.T
+        v="label-md"
+        tone="on-surface"
+      >
+        {item.label}
+      </Core.T>
+    </th>
   )
 }
 
@@ -38,13 +42,14 @@ function SeviyeAtlamaTablosuItem2({
   item,
 }: { item: (typeof SEVIYE_ATLAMA_TABLOSU_ITEMS_2)[number] }) {
   return (
-    <Core.T
-      v="label-md"
-      tone="on-surface"
-      className="py-[12px] px-[16px]"
-    >
-      {item.label}
-    </Core.T>
+    <td className="py-[12px] px-[16px]">
+      <Core.T
+        v="label-md"
+        tone="on-surface"
+      >
+        {item.label}
+      </Core.T>
+    </td>
   )
 }
 
@@ -99,18 +104,18 @@ export function SeviyeAtlamaTablosu() {
           </Core.View>
         </Core.View>
         <Core.View className="overflow-x-auto border border-outline-variant rounded bg-surface">
-          <Core.View className="w-full text-left border-collapse">
-            <Core.View>
-              <Core.View className="bg-surface-container-low border-b border-outline-variant">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-surface-container-low border-b border-outline-variant">
                 {SEVIYE_ATLAMA_TABLOSU_ITEMS.map((item) => (
                   <SeviyeAtlamaTablosuItem
                     key={String(item.label)}
                     item={item}
                   />
                 ))}
-              </Core.View>
-            </Core.View>
-            <Core.View className="divide-y divide-outline-variant">
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-outline-variant">
               <SeviyeAtlamaTablosuPart2 />
               <SeviyeAtlamaTablosuPart3 />
               <SeviyeAtlamaTablosuPart4 />
@@ -125,8 +130,8 @@ export function SeviyeAtlamaTablosu() {
               <SeviyeAtlamaTablosuPart13 />
               <SeviyeAtlamaTablosuPart14 />
               <SeviyeAtlamaTablosuPart15 />
-            </Core.View>
-          </Core.View>
+            </tbody>
+          </table>
         </Core.View>
       </Core.View>
       <Core.View
@@ -272,19 +277,19 @@ export function SeviyeAtlamaTablosu() {
           </Core.View>
         </Core.View>
         <Core.View className="overflow-x-auto border border-outline-variant rounded bg-surface">
-          <Core.View className="w-full text-left border-collapse">
-            <Core.View>
-              <Core.View className="bg-surface-container-low border-b border-outline-variant">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-surface-container-low border-b border-outline-variant">
                 {SEVIYE_ATLAMA_TABLOSU_ITEMS_2.map((item) => (
                   <SeviyeAtlamaTablosuItem2
                     key={String(item.label)}
                     item={item}
                   />
                 ))}
-              </Core.View>
-            </Core.View>
+              </tr>
+            </thead>
             <SeviyeAtlamaTablosuPart18 />
-          </Core.View>
+          </table>
         </Core.View>
       </Core.View>
       <Core.View

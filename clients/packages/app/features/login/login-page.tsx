@@ -1,14 +1,11 @@
 'use client'
 
-import { Core, Landing, Login } from '@my/ui'
-import { useSectionScroll } from './use-section-scroll'
+import { Header, Core, Landing, Login } from '@my/ui'
 
 export function LoginPage() {
-  const { goTo } = useSectionScroll()
-
   return (
     <Core.View className="min-h-screen bg-surface">
-      <Landing.Header goTo={goTo} />
+      <Header />
       <Core.View className="w-full">
         <Login.Hero />
       </Core.View>

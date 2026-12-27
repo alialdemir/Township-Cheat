@@ -1,6 +1,6 @@
 'use client'
 
-import { Core, Landing, Marketplace } from '@my/ui'
+import { Header, Core, Landing, Marketplace } from '@my/ui'
 import { useSectionScroll } from './use-section-scroll'
 
 export function MarketplacePage() {
@@ -8,7 +8,7 @@ export function MarketplacePage() {
 
   return (
     <Core.View className="min-h-screen bg-surface">
-      <Landing.Header goTo={goTo} />
+      <Header />
       <Core.View className="max-w-7xl w-full mx-auto px-[24px] py-[24px] flex flex-col gap-[24px]">
         <Marketplace.Hero />
         <Marketplace.Filtrele goTo={goTo} />

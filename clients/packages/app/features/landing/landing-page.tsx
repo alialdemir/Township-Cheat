@@ -16,7 +16,7 @@ export const LandingPage = () => {
 
   return (
     <Core.YStack className="w-full bg-surface">
-      <Landing.Header goTo={goTo} />
+      <Landing.LandingHeader goTo={goTo} />
       <Landing.Hero goTo={goTo} />
       <Landing.HowItWorks sectionRef={refs.how} />
       <Landing.ConnectGame

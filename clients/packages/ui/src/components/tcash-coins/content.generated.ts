@@ -1,7 +1,7 @@
 import type { Tone } from '../core'
 
 export const HERO_TOWNSHIP_T_CASH_ITEMS: { label: string }[] = [
-  { label: 'Platform: iOS & Android' },
+  { label: 'Platform: Web & Desktop & iOS & Android' },
   { label: 'Bölge: TR / Global' },
   { label: 'Teslimat: 7/24 Anında' },
 ]

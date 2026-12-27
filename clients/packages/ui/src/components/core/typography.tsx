@@ -8,8 +8,11 @@ export const TONE_CLASS = {
   'on-surface-variant': 'text-on-surface-variant',
   primary: 'text-primary',
   secondary: 'text-secondary',
+  tertiary: 'text-tertiary',
   info: 'text-info',
   'on-primary': 'text-on-primary',
+  'on-secondary': 'text-on-secondary',
+  'on-tertiary': 'text-on-tertiary',
   'secondary-container': 'text-secondary-container',
   'inverse-on-surface': 'text-inverse-on-surface',
 } as const

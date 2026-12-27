@@ -3,6 +3,8 @@ export { config, type Conf } from '@my/config'
 export * from './SwitchThemeButton'
 export * as Core from './components/core'
 export * as Common from './components/common'
+export { Header, type HeaderProps } from './components/header'
+export { CartProvider, useCart } from './components/cart/cart-store'
 export * as Landing from './components/landing'
 export * from './i18n'
 export type {
