@@ -1,22 +1,31 @@
-import { useColorScheme } from 'react-native'
 import { TamaguiProvider, type TamaguiProviderProps } from 'tamagui'
 import { config } from '@my/config'
+import { DEFAULT_THEME, type Provider as LeProvider } from '@my/core'
+import { LeCommonProviders } from '@my/common'
+import { I18nextProvider, i18n, initI18n } from '@my/ui'
 
 export function Provider({
   children,
-  defaultTheme = 'light',
+  defaultTheme = DEFAULT_THEME,
+  providerContainer,
   ...rest
-}: Omit<TamaguiProviderProps, 'config' | 'defaultTheme'> & { defaultTheme?: string }) {
-  const colorScheme = useColorScheme()
-  const theme = defaultTheme || (colorScheme === 'dark' ? 'dark' : 'light')
+}: Omit<TamaguiProviderProps, 'config' | 'defaultTheme'> & {
+  defaultTheme?: string
+  providerContainer: LeProvider
+}) {
+  initI18n()
 
   return (
     <TamaguiProvider
       config={config}
-      defaultTheme={theme}
+      defaultTheme={defaultTheme || DEFAULT_THEME}
       {...rest}
     >
-      {children}
+      <I18nextProvider i18n={i18n}>
+        <LeCommonProviders providerContainer={providerContainer}>
+          {children}
+        </LeCommonProviders>
+      </I18nextProvider>
     </TamaguiProvider>
   )
 }

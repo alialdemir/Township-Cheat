@@ -19,6 +19,8 @@
   "dependencies": {
     "@my/config": "0.0.1",
     "@tamagui/toast": "2.0.0-rc.16",
+    "i18next": "^26.4.2",
+    "react-i18next": "^17.0.15",
     "tamagui": "2.0.0-rc.16"
   },
   "devDependencies": {

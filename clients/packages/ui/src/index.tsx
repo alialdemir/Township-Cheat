@@ -9,6 +9,7 @@ export * from './GalleryImage'
 export * from './components'
 export * from './landing'
 export * from './utils'
+export * from './i18n'
 
 // type augmentation for tamagui custom config
 import type { Conf } from '@my/config'

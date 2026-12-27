@@ -1,6 +1,8 @@
 import { criticalCss } from './critical-css'
 import type { Metadata } from 'next'
 import { NextTamaguiProvider } from 'app/provider/NextTamaguiProvider'
+import { providerContainer } from '../utils/provider-container'
+import { RuntimeEnvScript } from '../utils/runtime-env'
 
 export const metadata: Metadata = {
   title: 'Township Market — Township',
@@ -12,6 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="tr" suppressHydrationWarning>
       <head>
+        <RuntimeEnvScript />
         <style dangerouslySetInnerHTML={{ __html: criticalCss }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -21,7 +24,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <NextTamaguiProvider>{children}</NextTamaguiProvider>
+        <NextTamaguiProvider providerContainer={providerContainer}>
+          {children}
+        </NextTamaguiProvider>
       </body>
     </html>
   )
