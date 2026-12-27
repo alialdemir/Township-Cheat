@@ -11,7 +11,7 @@ export function HomeCompactOpenPage() {
       <Core.View className="max-w-7xl w-full mx-auto px-[24px] py-[32px] flex flex-col gap-[24px]">
         <HomeCompactOpen.Header />
         <HomeCompactOpen.Section2 />
-        <HomeCompactOpen.TownshipKasabaniAninda />
+        {/* <HomeCompactOpen.TownshipKasabaniAninda /> */}
         <HomeCompactOpen.Section4 />
       </Core.View>
     </Core.View>

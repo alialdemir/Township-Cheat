@@ -60,7 +60,7 @@ export function DownloadSection() {
                 </Core.T>
               </Core.View>
             </Core.View>
-            {choice === 'copy-link-btn' && <DownloadSectionCardMobileNotice />}
+            {/* {choice === 'copy-link-btn' && <DownloadSectionCardMobileNotice />} */}
             <Core.View className="pt-[8px] border-t border-outline-variant flex flex-wrap items-center justify-between gap-[8px] flex-row">
               <Core.T
                 v="label-sm"
