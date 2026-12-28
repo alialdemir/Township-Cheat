@@ -1,8 +1,13 @@
 'use client'
 
+import { isMacOrWindows } from '@my/core';
 import * as Core from '../core'
 
 export function DownloadSectionCardMobileNotice() {
+  if (isMacOrWindows()) {
+    return <></>
+  }
+
   return (
     <Core.View
       className="bg-surface-container-low border border-secondary rounded p-[12px] flex flex-col gap-[8px]"

@@ -1,7 +1,9 @@
 'use client'
 
+import { Platform } from 'react-native';
 import * as Core from '../core'
 import { HERO_TOWNSHIP_ICIN_IHTIYACINIZ_ITEMS } from './content.generated'
+import { getBrowserOS } from '@my/core';
 
 function HeroTownshipIcinIhtiyacinizItem({
   item,
@@ -24,6 +26,8 @@ function HeroTownshipIcinIhtiyacinizItem({
 }
 
 export function HeroTownshipIcinIhtiyaciniz({ goTo }: { goTo: (id: string) => void }) {
+  const platformOs = Platform.OS;
+
   return (
     <Core.View className="lg:col-span-6 flex flex-col gap-[20px] shrink min-w-0">
       <Core.View className="flex self-start items-center gap-[6px] px-[12px] py-[4px] rounded-full bg-surface-container-low border border-outline-variant flex-row">
@@ -34,7 +38,6 @@ export function HeroTownshipIcinIhtiyaciniz({ goTo }: { goTo: (id: string) => vo
           {'Windows & macOS Desktop App v2.4.1'}
         </Core.T>
       </Core.View>
-      {/* biome-ignore lint/a11y/useSemanticElements: Tamagui Text */}
       <Core.T
         role="heading"
         aria-level={1}
@@ -77,7 +80,13 @@ export function HeroTownshipIcinIhtiyaciniz({ goTo }: { goTo: (id: string) => vo
             tone="on-surface-variant"
             className="shrink min-w-0"
           >
-            {'Windows 10/11 için otomatik algılandı (.exe • 48.2 MB)'}
+            {
+              getBrowserOS() === 'windows'
+                ? 'Windows 10/11 için otomatik algılandı (.exe • 48.2 MB)'
+                : getBrowserOS() === 'macos'
+                  ? 'macOS için otomatik algılandı (.dmg)'
+                  : 'Cihazınız için uygun sürümü seçin.'
+            }
           </Core.T>
           <Core.T
             tone="on-surface-variant"

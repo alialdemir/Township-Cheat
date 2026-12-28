@@ -1,4 +1,4 @@
-export * from './type'
+// export * from './type'
 export * from './constants'
 export * from './contexts'
 export * from './hooks'

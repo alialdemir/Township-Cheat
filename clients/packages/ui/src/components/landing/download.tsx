@@ -6,6 +6,7 @@ import { useRef, useState } from 'react'
 import { DownloadSectionTownshipMarketDesktop } from './download-township-market-desktop'
 import { DownloadSectionCardMobileNotice } from './download-card-mobile-notice'
 import { DownloadSectionPart3 } from './download-part-3'
+import { getBrowserOS } from '@my/core';
 
 export function DownloadSection() {
   const [file, setFile] = useState<string | null>(null)
@@ -49,21 +50,20 @@ export function DownloadSection() {
                   tone="on-surface-variant"
                   className="shrink min-w-0"
                 >
-                  {'TownshipMarket-Setup-v2.4.1.exe'}
-                </Core.T>
-                <Core.T
-                  v="mono"
-                  tone="on-surface-variant"
-                  className="shrink min-w-0 tabular-nums"
-                >
-                  {'48.2 MB'}
+                  {
+                    getBrowserOS() === 'windows'
+                      ? 'Windows 10/11 için otomatik algılandı (.exe)'
+                      : getBrowserOS() === 'macos'
+                        ? 'macOS için otomatik algılandı (.dmg)'
+                        : 'Cihazınız için uygun sürümü seçin.'
+                  }
                 </Core.T>
               </Core.View>
             </Core.View>
             {/* {choice === 'copy-link-btn' && <DownloadSectionCardMobileNotice />
             } */}
             <DownloadSectionCardMobileNotice />
-            
+
             <Core.View className="pt-[8px] border-t border-outline-variant flex flex-wrap items-center justify-between gap-[8px] flex-row">
               <Core.T
                 v="label-sm"
