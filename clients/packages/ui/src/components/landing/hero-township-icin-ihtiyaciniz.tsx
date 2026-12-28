@@ -54,7 +54,9 @@ export function HeroTownshipIcinIhtiyaciniz({ goTo }: { goTo: (id: string) => vo
       </Core.T>
       <Core.View className="flex flex-col gap-[10px] pt-[4px]">
         <Core.View className="flex flex-wrap items-center gap-[12px] flex-row">
-          <Core.Pressable className="flex items-center gap-[10px] rounded-full bg-primary px-[28px] py-[14px] hover:bg-primary-container transition-colors flex-row shrink min-w-0">
+          <Core.Pressable className="flex items-center gap-[10px] rounded-full bg-primary px-[28px] py-[14px] hover:bg-primary-container transition-colors flex-row shrink min-w-0"
+            onPress={() => goTo('masaustu-indir')}
+          >
             <Core.Icon
               name="download"
               size={22}
@@ -66,20 +68,6 @@ export function HeroTownshipIcinIhtiyaciniz({ goTo }: { goTo: (id: string) => vo
               className="shrink min-w-0"
             >
               {'Ücretsiz İndir'}
-            </Core.T>
-          </Core.Pressable>
-          <Core.Pressable className="flex items-center gap-[6px] rounded-full bg-surface-container-low border border-outline-variant px-[20px] py-[14px] hover:bg-surface-container transition-colors flex-row shrink min-w-0">
-            <Core.Icon
-              name="play_circle"
-              size={20}
-              color="primary"
-            />
-            <Core.T
-              v="label-md"
-              tone="on-surface"
-              className="shrink min-w-0"
-            >
-              {'Kurulum Akışını Gör'}
             </Core.T>
           </Core.Pressable>
         </Core.View>

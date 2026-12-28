@@ -98,7 +98,7 @@ export const LandingHeader = ({ goTo }: GoToProps) => {
             onPress={() => router.push('home')}
           />
         </Core.XStack>
-        <HeaderDownload onPress={() => goTo('download')} />
+        <HeaderDownload onPress={() => goTo('masaustu-indir')} />
       </Core.XStack>
     </Core.View>
   )
