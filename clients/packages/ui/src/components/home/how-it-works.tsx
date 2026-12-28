@@ -39,7 +39,7 @@ export function HowItWorks() {
   return (
     <Core.View
       className="bg-surface-container-low border border-outline-variant rounded p-[24px]"
-      id="nasil-calisir"
+      id="how-it-works"
     >
       {/* biome-ignore lint/a11y/useSemanticElements: Tamagui Text */}
       <Core.T

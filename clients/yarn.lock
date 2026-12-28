@@ -3311,6 +3311,7 @@ __metadata:
     "@tamagui/tailwind": "npm:3.3.3"
     "@tamagui/toast": "npm:3.3.3"
     i18next: "npm:^26.4.2"
+    react-hook-form: "npm:^7.94.0"
     react-i18next: "npm:^17.0.15"
     tamagui: "npm:3.3.3"
   languageName: unknown
@@ -16806,6 +16807,19 @@ __metadata:
   peerDependencies:
     react: ">=17.0.0"
   checksum: 10/1dc433319341ec3dca84513c4197ef4f4c8232604d35f83546a8abfb41d9591f934b66aaaa4dc3dc8b1b65f488705a2a48ae6c1d9792660119a9cdedeab4ca8f
+  languageName: node
+  linkType: hard
+
+"react-hook-form@npm:^7.94.0":
+  version: 7.94.0
+  resolution: "react-hook-form@npm:7.94.0"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8.0 || ^17 || ^18 || ^19
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10/c62045ccded404edadbf62962dfcefe74c88a5907de1db85e21ff515fda9c99c2d6dd6d162f21e8a83092ac9ead06be03f14e701e482bd29c2b900b24dd0366d
   languageName: node
   linkType: hard
 

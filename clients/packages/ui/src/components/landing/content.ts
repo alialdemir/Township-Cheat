@@ -2,37 +2,34 @@ import type { IconColor } from '@my/ui'
 import type { SectionKey } from './types'
 
 export const SECTION_KEYS: SectionKey[] = [
-  'how',
-  'connect',
-  'download',
+  'how-it-works',
+  'desktop-download',
   'security',
   'faq',
-  'township-wiki',
 ]
 
 export const NAV: [string, SectionKey][] = [
-  ['Nasıl Çalışır?', 'how'],
-  ['Desktop App', 'connect'],
-  ['Güvenlik', 'download'],
-  ['SSS', 'faq'],
-  ['Township Wiki', 'security'],
+  ['How It Works?', 'how-it-works'],
+  ['Desktop App', 'desktop-download'],
+  ['Security', 'security'],
+  ['FAQ', 'faq'],
 ]
 
 export const STEPS = [
   {
     icon: 'link',
-    title: 'Hesabınızı bağlayın',
-    text: 'Telefonunuzdaki oyunu bir sosyal medya hesabına bağlayarak ilerlemenizi güvenceye alın.',
+    title: 'Connect your account',
+    text: 'Secure your progress by linking the game on your phone to a social media account.',
   },
   {
     icon: 'laptop_mac',
-    title: 'Bilgisayarınızda hazırlayın',
-    text: 'Windows veya macOS bilgisayarınızda aynı hesaba giriş yapıp oyunu tüm cihazlarda tamamen kapatın.',
+    title: 'Prepare on your computer',
+    text: 'Log in to the same account on your Windows or macOS computer and completely close the game on all devices.',
   },
   {
     icon: 'download_for_offline',
-    title: 'Desktop App ile Sync edin',
-    text: 'Township Market uygulamasını indirin; hesabınızı otomatik tanısın ve paketlerinizi güvenle aktarsın.',
+    title: 'Sync with Desktop App',
+    text: 'Download the Township Market app; it will automatically recognize your account and securely transfer your packages.',
   },
 ]
 
@@ -40,62 +37,62 @@ export const SECURITY: { icon: string; color: IconColor; text: string }[] = [
   {
     icon: 'lock',
     color: 'secondary',
-    text: 'Sosyal medya şifrenizi veya hesap parolanızı kesinlikle istemiyoruz.',
+    text: 'We never ask for your social media password or account password.',
   },
   {
     icon: 'desktop_windows',
     color: 'primary',
-    text: 'Tüm senkronizasyon işlemleri yalnızca resmi uygulama üzerinden yapılır.',
+    text: 'All synchronization operations are performed only through the official app.',
   },
   {
     icon: 'check_circle',
     color: 'primary',
-    text: 'Köyünüzün aktarım ve doğrulama durumunu uygulama içinden anlık izlersiniz.',
+    text: 'You can monitor your village\'s transfer and validation status in real time from within the app.',
   },
   {
     icon: 'notifications_active',
     color: 'info',
-    text: 'Sync sırasında oyunun hem telefonda hem bilgisayarda kapalı olması gerektiğini hatırlatırız.',
+    text: 'We remind you that the game must be completely closed on both phone and computer during Sync.',
   },
 ]
 
 export const FAQS: [string, string][] = [
   [
-    'Telefonumdaki oyunu bir hesaba bağlamak zorunda mıyım?',
-    'Evet, ilerlemenizin kaybolmaması ve uygulamanın köyünüzü tanıyabilmesi için telefonunuzdaki oyunun Facebook veya Apple hesabına bağlı olması gerekir.',
+    'Do I have to link my phone game to an account?',
+    'Yes, your game on your phone must be linked to a Facebook or Apple account so that your progress is not lost and the app can recognize your village.',
   ],
   [
-    'Neden Township Market uygulamasını indirmem gerekiyor?',
-    'Uygulama köy verilerinizi otomatik algılar, manuel dosya yükleme ihtiyacını ortadan kaldırır ve depodaki biriken ürünleri güvenli şekilde köyünüze senkronize eder.',
+    'Why do I need to download the Township Market app?',
+    'The app automatically detects your village data, eliminates the need for manual file uploads, and securely syncs the accumulated products in the warehouse to your village.',
   ],
   [
-    'Mac ve Windows dışında kullanabilir miyim?',
-    'Şu an Windows 10/11 ve macOS 12+ bilgisayarlarda kullanılabilir. Web ve mobil uygulamalar yakında.',
+    'Can I use it outside of Mac and Windows?',
+    'Currently available on Windows 10/11 and macOS 12+ computers. Web and mobile apps coming soon.',
   ],
   [
-    'Oyun hesabımın şifresini vermem gerekiyor mu?',
-    'Kesinlikle hayır. Sosyal medya veya mağaza şifrenizi hiçbir aşamada paylaşmazsınız.',
+    'Do I need to provide my game account password?',
+    'Absolutely not. You never share your social media or store password at any stage.',
   ],
   [
-    'Sync işlemi sırasında oyunum açık kalabilir mi?',
-    'Hayır. Sync işlemi yapılırken Township oyununun telefon, tablet ve bilgisayar dahil tüm cihazlarınızda tamamen kapalı olması gerekir.',
+    'Can my game stay open during the Sync process?',
+    'No. During the Sync process, Township game must be completely closed on all your devices including phone, tablet and computer.',
   ],
 ]
 
 export const FOOTER: Record<string, string[]> = {
-  MAĞAZA: [
-    'Mağaza Ana Sayfası',
-    'T-Cash & Altın Paketleri',
-    'Otomasyon & Ambar',
-    'Desktop App Arayüzü',
+  STORE: [
+    'Home',
+    'T-Cash & Gold Packages',
+    'Automation & Barn',
+    'Desktop App Interface',
   ],
-  YASAL: [
-    'Hakkımızda',
-    'Mesafeli Satış Sözleşmesi',
-    'Ön Bilgilendirme Formu',
-    'Gizlilik Sözleşmesi',
-    'Teslimat ve İade Şartları',
-    'Çerez Politikası',
-    'Çerez Ayarları',
+  LEGAL: [
+    'About Us',
+    'Distance Sales Agreement',
+    'Pre-disclosure Form',
+    'Privacy Agreement',
+    'Delivery and Return Terms',
+    'Cookie Policy',
+    'Cookie Settings',
   ],
 }

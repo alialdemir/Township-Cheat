@@ -27,7 +27,7 @@ const Logo = () => {
             v="label-sm"
             className="text-on-surface-variant"
           >
-            Oyun İçi Mağaza
+            In-Game Store
           </Core.T>
         </Core.YStack>
       </Core.XStack>
@@ -58,7 +58,7 @@ const HeaderDownload = ({ onPress }: { onPress: () => void }) => (
         size="sm"
         onPress={onPress}
       >
-        İndir
+        Download
       </Core.Button>
     </Core.View>
     <Core.View className="hidden sm:flex">
@@ -67,7 +67,7 @@ const HeaderDownload = ({ onPress }: { onPress: () => void }) => (
         size="sm"
         onPress={onPress}
       >
-        Ücretsiz İndir
+        Free Download
       </Core.Button>
     </Core.View>
   </>
@@ -92,7 +92,7 @@ export const LandingHeader = ({ goTo }: GoToProps) => {
             />
           ))}
           <NavLink
-            label="Mağaza Vitrin"
+            label="Store Showcase"
             active
 
             onPress={() => router.push('home')}

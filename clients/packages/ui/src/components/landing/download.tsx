@@ -102,7 +102,7 @@ export function DownloadSection() {
         </Core.View>
         <DownloadSectionPart3 />
       </Core.View>
-      <Common.Toast file={file} />
+      {/* <Common.Toast file={file} /> */}
     </Core.View>
   )
 }

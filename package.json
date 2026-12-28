@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@rehookify/datepicker": "^6.6.8"
+  }
+}

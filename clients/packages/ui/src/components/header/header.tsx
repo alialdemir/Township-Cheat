@@ -23,7 +23,7 @@ const NAV_ITEMS = [
   },
   {
     label: 'Otomasyon & Ambar',
-    href: '/automation-barn',
+    href: '/automation/barn',
     icon: 'precision_manufacturing',
     iconTone: 'primary' as const,
   },
