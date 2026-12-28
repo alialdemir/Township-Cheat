@@ -1,8 +1,11 @@
+import { useEffect } from 'react'
 import { TamaguiProvider, type TamaguiProviderProps } from 'tamagui'
 import { config } from '@my/config'
 import { DEFAULT_THEME, type Provider as LeProvider } from '@my/core'
 import { LeCommonProviders } from '@my/common'
 import { I18nextProvider, i18n, initI18n } from '@my/ui'
+
+let i18nInitialized = false
 
 export function Provider({
   children,
@@ -13,7 +16,10 @@ export function Provider({
   defaultTheme?: string
   providerContainer: LeProvider
 }) {
-  initI18n()
+  if (!i18nInitialized) {
+    initI18n()
+    i18nInitialized = true
+  }
 
   return (
     <TamaguiProvider
