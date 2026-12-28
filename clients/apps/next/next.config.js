@@ -20,6 +20,13 @@ module.exports = {
   ],
   experimental: {
     scrollRestoration: true,
+    optimizePackageImports: [
+      '@tamagui/lucide-icons',
+      'lucide-react-native',
+      '@my/ui',
+      '@my/app',
+      'tamagui',
+    ],
   },
   turbopack: {
     resolveAlias: {

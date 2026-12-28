@@ -12,8 +12,13 @@ import { NextThemeProvider, useRootTheme } from '@tamagui/next-theme'
 import { CartProvider, config } from '@my/ui'
 import type { Provider as LeProvider } from '@my/core'
 import { Provider } from 'app/provider'
-import type { Provider as LeProvider } from '@my/core'
 import { StyleSheet } from 'react-native'
+
+// Module-level cache: getCSS() is expensive (full scan) so compute only once.
+// getNewCSS() is incremental/cheap after first drain, so we call it each time
+// but avoid injecting duplicate full CSS when we already have the cached base.
+let cachedBaseCSS: string | null = null
+let didInitialCSSInsert = false
 
 export const NextTamaguiProvider = ({
   providerContainer,
@@ -27,6 +32,23 @@ export const NextTamaguiProvider = ({
   useServerInsertedHTML(() => {
     // @ts-ignore
     const rnwStyle = StyleSheet.getSheet()
+
+    // Drain incremental CSS buffer (cheap when empty). On first render this
+    // may contain the full generated CSS; we still cache getCSS() separately.
+    const newCSS = config.getNewCSS()
+
+    if (cachedBaseCSS === null) {
+      cachedBaseCSS = config.getCSS({
+        exclude: process.env.NODE_ENV === 'production' ? 'design-system' : null,
+      })
+    }
+
+    // First insert: include base CSS. Subsequent inserts: only include any
+    // newly generated CSS (rare, but keeps SSR correct for late-rendered styles).
+    const cssToInject = !didInitialCSSInsert
+      ? ((didInitialCSSInsert = true), cachedBaseCSS)
+      : newCSS
+
     return (
       <>
         <link
@@ -37,21 +59,13 @@ export const NextTamaguiProvider = ({
           dangerouslySetInnerHTML={{ __html: rnwStyle.textContent }}
           id={rnwStyle.id}
         />
-        <style
-          dangerouslySetInnerHTML={{
-            // the first time this runs you'll get the full CSS including all themes
-            // after that, it will only return CSS generated since the last call
-            __html: config.getNewCSS(),
-          }}
-        />
-
-        <style
-          dangerouslySetInnerHTML={{
-            __html: config.getCSS({
-              exclude: process.env.NODE_ENV === 'production' ? 'design-system' : null,
-            }),
-          }}
-        />
+        {cssToInject ? (
+          <style
+            dangerouslySetInnerHTML={{
+              __html: cssToInject,
+            }}
+          />
+        ) : null}
 
         <script
           dangerouslySetInnerHTML={{
